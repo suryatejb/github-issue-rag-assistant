@@ -31,3 +31,15 @@ pytest
 - `tests/fixtures/github_issues_page.json` contains a small raw GitHub-style page with a pull-request record so the filter can be tested.
 
 The next step will be a real ingestion script, but only after this offline base is stable.
+
+## Phase 1: real ingestion
+
+The collector now lives in `scripts/collect_issues.py`. It fetches issues and comments from GitHub, filters out pull requests, and writes a timestamped snapshot under `data/snapshots/`.
+
+Run it like this:
+
+```powershell
+python scripts/collect_issues.py --repository fastapi/fastapi --max-issues 100
+```
+
+The run writes `issues.json`, `comments.json`, `passages.json`, and `snapshot_manifest.json` into a folder named with the repository and UTC collection time.
