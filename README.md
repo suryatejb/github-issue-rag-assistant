@@ -1,0 +1,33 @@
+# GitHub Issue RAG Assistant
+
+This repository starts with a small offline slice of the larger project: typed issue/comment/passage models, a synthetic fixture, and tests that prove we can parse the fixture and filter pull-request records before we add retrieval or LangGraph.
+
+## Local setup on Windows PowerShell
+
+1. Create and activate a virtual environment.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+2. Install the project in editable mode with the test extras.
+
+```powershell
+python -m pip install -e .[dev]
+```
+
+3. Run the offline tests.
+
+```powershell
+pytest
+```
+
+## What is in this first milestone
+
+- `app/models.py` defines the typed data models.
+- `app/fixture_loader.py` loads the tiny synthetic fixture and turns issues/comments into searchable passages.
+- `data/sample_fixture.json` contains two issues and two comments.
+- `tests/fixtures/github_issues_page.json` contains a small raw GitHub-style page with a pull-request record so the filter can be tested.
+
+The next step will be a real ingestion script, but only after this offline base is stable.
