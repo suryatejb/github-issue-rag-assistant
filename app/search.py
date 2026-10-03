@@ -29,12 +29,13 @@ class SearchIndex:
     bm25: BM25Index
     issue_lookup: dict[int, dict[str, Any]]
     semantic: DenseIndex | None = None
+    stats: dict[str, Any] | None = None
 
     @classmethod
     def from_snapshot(cls, snapshot_root: Path | None = None) -> "SearchIndex":
-        passages, issue_lookup, snapshot_dir = load_search_documents(snapshot_root)
+        passages, issue_lookup, snapshot_dir, stats = load_search_documents(snapshot_root)
         semantic = _load_semantic_index(snapshot_dir, passages) if snapshot_dir is not None else None
-        return cls(passages=passages, bm25=BM25Index(passages), issue_lookup=issue_lookup, semantic=semantic)
+        return cls(passages=passages, bm25=BM25Index(passages), issue_lookup=issue_lookup, semantic=semantic, stats=stats)
 
     @property
     def enabled_modes(self) -> list[str]:
@@ -66,12 +67,12 @@ class SearchIndex:
         return self.semantic
 
 
-def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passage], dict[int, dict[str, Any]], Path | None]:
+def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passage], dict[int, dict[str, Any]], Path | None, dict[str, Any]]:
     if snapshot_root is not None:
         snapshot = _latest_snapshot(snapshot_root)
         if snapshot is not None:
             passages, issue_lookup = _load_passages_from_snapshot(snapshot)
-            return passages, issue_lookup, snapshot
+            return passages, issue_lookup, snapshot, _load_snapshot_stats(snapshot, passages, issue_lookup)
 
     sample_fixture_path = Path("data/sample_fixture.json")
     issues, comments = load_sample_fixture(sample_fixture_path)
@@ -84,7 +85,16 @@ def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passa
         }
         for issue in issues
     }
-    return passages, issue_lookup, None
+    stats = {
+        "source": "sample_fixture",
+        "repository": "fastapi/fastapi",
+        "snapshot_timestamp_utc": None,
+        "issue_count": len(issues),
+        "comment_count": len(comments),
+        "passage_count": len(passages),
+        "enabled_modes": ["bm25"],
+    }
+    return passages, issue_lookup, None, stats
 
 
 def group_hits_into_issue_cards(hits: list[SearchHit], issue_lookup: dict[int, dict[str, Any]], *, top_k: int) -> list[IssueCard]:
@@ -147,6 +157,27 @@ def _load_passages_from_snapshot(snapshot_dir: Path) -> tuple[list[Passage], dic
         for issue in issues_payload
     }
     return passages, issue_lookup
+
+
+def _load_snapshot_stats(snapshot_dir: Path, passages: list[Passage], issue_lookup: dict[int, dict[str, Any]]) -> dict[str, Any]:
+    import json
+
+    manifest_path = snapshot_dir / "snapshot_manifest.json"
+    manifest: dict[str, Any] = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+
+    comment_count = sum(1 for passage in passages if passage.kind == "comment")
+    issue_count = len(issue_lookup)
+    return {
+        "source": "snapshot",
+        "repository": manifest.get("repository", "fastapi/fastapi"),
+        "snapshot_timestamp_utc": manifest.get("collected_at_utc"),
+        "issue_count": manifest.get("issue_count", issue_count),
+        "comment_count": manifest.get("comment_count", comment_count),
+        "passage_count": len(passages),
+        "enabled_modes": ["bm25", "semantic", "hybrid"] if (snapshot_dir / "semantic_index.json").exists() else ["bm25"],
+    }
 
 
 def _load_semantic_index(snapshot_dir: Path, passages: list[Passage]) -> DenseIndex | None:

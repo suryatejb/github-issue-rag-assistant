@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from fastapi import HTTPException
 
-from app.main import health, index, search
+from app.main import health, index, search, stats
 from app.schemas import SearchRequest
 
 
@@ -30,6 +30,16 @@ def test_search_endpoint_rejects_unsupported_modes() -> None:
 
     assert exc_info.value.status_code == 503
     assert exc_info.value.detail == "Semantic index is unavailable. Run the index build command first."
+
+
+def test_stats_endpoint_reports_snapshot_summary() -> None:
+    payload = stats()
+
+    assert payload.repository == "fastapi/fastapi"
+    assert payload.issue_count >= 2
+    assert payload.comment_count >= 2
+    assert payload.passage_count >= 4
+    assert payload.enabled_modes == ["bm25"]
 
 
 def test_index_returns_html() -> None:

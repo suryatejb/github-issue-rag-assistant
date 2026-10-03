@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
 from app.generation import AnswerServiceUnavailableError, UnavailableAnswerProvider, ask_question
-from app.schemas import AskRequest, AskResponse, CitationResponse, HealthResponse, IssueCardResponse, SearchRequest, SearchResponse
+from app.schemas import AskRequest, AskResponse, CitationResponse, HealthResponse, IssueCardResponse, SearchRequest, SearchResponse, StatsResponse
 from app.search import SearchIndex
 
 
@@ -23,6 +23,20 @@ def health() -> HealthResponse:
         indexed_passages=len(search_index.passages),
     enabled_modes=search_index.enabled_modes,
     )
+
+
+@app.get("/api/stats", response_model=StatsResponse)
+def stats() -> StatsResponse:
+  stats_payload = search_index.stats or {
+    "source": "sample_fixture",
+    "repository": "fastapi/fastapi",
+    "snapshot_timestamp_utc": None,
+    "issue_count": 0,
+    "comment_count": 0,
+    "passage_count": len(search_index.passages),
+    "enabled_modes": search_index.enabled_modes,
+  }
+  return StatsResponse(**stats_payload)
 
 
 @app.post("/api/search", response_model=SearchResponse)
@@ -80,17 +94,21 @@ def _index_html() -> str:
     <style>
       body { font-family: sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; background: #faf7f2; color: #1f2937; }
       .card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1rem; margin: 1rem 0; box-shadow: 0 8px 24px rgba(0,0,0,0.04); }
+      .card.compact { padding: 0.75rem 1rem; margin-top: 0.5rem; }
       input, button { font-size: 1rem; padding: 0.75rem 1rem; }
       input { width: min(100%, 640px); }
       button { cursor: pointer; }
       .meta { color: #6b7280; font-size: 0.95rem; }
       .snippet { margin-top: 0.5rem; line-height: 1.5; }
       .results { margin-top: 1rem; }
+      .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; }
+      .stat-value { font-size: 1.2rem; font-weight: 700; }
     </style>
   </head>
   <body>
     <h1>GitHub Issue RAG Assistant</h1>
     <p class="meta">Phase 3 search MVP: BM25, semantic search, and hybrid rank fusion over the current snapshot or sample fixture.</p>
+    <div id="stats" class="card stats"></div>
     <form id="search-form">
       <input id="question" name="question" placeholder="Describe a developer problem" />
       <select id="mode" name="mode">
@@ -108,6 +126,20 @@ def _index_html() -> str:
       const results = document.getElementById('results');
       const answer = document.getElementById('answer');
       const askButton = document.getElementById('ask-button');
+      const stats = document.getElementById('stats');
+
+      async function loadStats() {
+        const response = await fetch('/api/stats');
+        const data = await response.json();
+        stats.innerHTML = `
+          <div class="card compact"><div class="meta">Repository</div><div class="stat-value">${data.repository}</div></div>
+          <div class="card compact"><div class="meta">Issues</div><div class="stat-value">${data.issue_count}</div></div>
+          <div class="card compact"><div class="meta">Comments</div><div class="stat-value">${data.comment_count}</div></div>
+          <div class="card compact"><div class="meta">Passages</div><div class="stat-value">${data.passage_count}</div></div>
+          <div class="card compact"><div class="meta">Modes</div><div class="stat-value">${data.enabled_modes.join(', ')}</div></div>
+          <div class="card compact"><div class="meta">Snapshot</div><div class="stat-value">${data.snapshot_timestamp_utc || 'sample fixture'}</div></div>
+        `;
+      }
 
       async function runSearch(endpoint) {
         const question = document.getElementById('question').value.trim();
@@ -166,6 +198,8 @@ def _index_html() -> str:
           </div>
         `).join('');
       });
+
+      loadStats();
     </script>
   </body>
 </html>

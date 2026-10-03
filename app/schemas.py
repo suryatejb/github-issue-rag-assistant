@@ -52,3 +52,13 @@ class HealthResponse(BaseModel):
     status: str
     indexed_passages: int
     enabled_modes: list[str]
+
+
+class StatsResponse(BaseModel):
+    source: str
+    repository: str
+    snapshot_timestamp_utc: str | None
+    issue_count: int
+    comment_count: int
+    passage_count: int
+    enabled_modes: list[str]

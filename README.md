@@ -116,6 +116,19 @@ pytest tests/test_graph.py
 
 Those tests cover a first-search success, a successful rewrite, and an abstention after the second search still fails to find evidence.
 
+## Phase 7: delivery polish
+
+The app now exposes `GET /api/stats` and shows a compact snapshot summary on the home page. This makes the demo easier to explain because the UI can show the repository, issue count, comment count, passage count, enabled modes, and whether the current data came from a real snapshot or the tiny sample fixture.
+
+To package the app for a demo host, use the included Dockerfile:
+
+```powershell
+docker build -t github-issue-rag-assistant .
+docker run --rm -p 8000:8000 github-issue-rag-assistant
+```
+
+For local development, the regular `uvicorn app.main:app --reload` command still works.
+
 ## Phase 6: evaluation set and metrics
 
 The evaluation files live under `evaluation/`:
