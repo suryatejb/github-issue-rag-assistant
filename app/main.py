@@ -19,16 +19,19 @@ def health() -> HealthResponse:
     return HealthResponse(
         status="ok",
         indexed_passages=len(search_index.passages),
-        enabled_modes=["bm25"],
+    enabled_modes=search_index.enabled_modes,
     )
 
 
 @app.post("/api/search", response_model=SearchResponse)
 def search(request: SearchRequest) -> SearchResponse:
-    if request.mode != "bm25":
-        raise HTTPException(status_code=400, detail="Only bm25 is available in this milestone")
+    try:
+        results = search_index.search(request.question, mode=request.mode, top_k=request.top_k)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
-    results = search_index.search(request.question, mode=request.mode, top_k=request.top_k)
     return SearchResponse(results=[IssueCardResponse(**asdict(card)) for card in results])
 
 
@@ -58,9 +61,14 @@ def _index_html() -> str:
   </head>
   <body>
     <h1>GitHub Issue RAG Assistant</h1>
-    <p class="meta">Phase 2 search MVP: BM25 over the current snapshot or sample fixture.</p>
+    <p class="meta">Phase 3 search MVP: BM25, semantic search, and hybrid rank fusion over the current snapshot or sample fixture.</p>
     <form id="search-form">
       <input id="question" name="question" placeholder="Describe a developer problem" />
+      <select id="mode" name="mode">
+        <option value="bm25">BM25</option>
+        <option value="semantic">Semantic</option>
+        <option value="hybrid">Hybrid</option>
+      </select>
       <button type="submit">Search</button>
     </form>
     <div id="results" class="results"></div>
@@ -70,11 +78,12 @@ def _index_html() -> str:
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
         const question = document.getElementById('question').value.trim();
+        const mode = document.getElementById('mode').value;
         if (!question) return;
         const response = await fetch('/api/search', {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify({question, mode: 'bm25', top_k: 5})
+          body: JSON.stringify({question, mode, top_k: 5})
         });
         const data = await response.json();
         results.innerHTML = data.results.map((item) => `

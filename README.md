@@ -59,3 +59,27 @@ uvicorn app.main:app --reload
 ```
 
 If you have not collected a real snapshot yet, the app falls back to the tiny sample fixture in `data/sample_fixture.json` so the search demo still works offline.
+
+## Phase 3: semantic and hybrid search
+
+The project now supports a semantic dense index and reciprocal-rank fusion hybrid search.
+
+To use a sentence-transformers model, install the semantic extra first:
+
+```powershell
+python -m pip install -e .[dev,semantic]
+```
+
+Then build the semantic index for the latest snapshot:
+
+```powershell
+python scripts/build_index.py --backend sentence-transformers --model sentence-transformers/all-MiniLM-L6-v2
+```
+
+If you want a fully offline deterministic build for development, use the hashing backend instead:
+
+```powershell
+python scripts/build_index.py --backend hashing
+```
+
+The search page now has a mode selector for `bm25`, `semantic`, and `hybrid`. Semantic and hybrid modes require a built semantic index; if one is not present yet, the app still runs in BM25 mode.

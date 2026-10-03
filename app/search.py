@@ -7,6 +7,8 @@ from typing import Any
 from app.fixture_loader import build_passages, load_sample_fixture
 from app.models import Passage
 from app.retrieval.bm25 import BM25Index, SearchHit
+from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend
+from app.retrieval.hybrid import reciprocal_rank_fusion
 
 
 @dataclass(slots=True)
@@ -26,22 +28,48 @@ class SearchIndex:
     passages: list[Passage]
     bm25: BM25Index
     issue_lookup: dict[int, dict[str, Any]]
+    semantic: DenseIndex | None = None
 
     @classmethod
     def from_snapshot(cls, snapshot_root: Path | None = None) -> "SearchIndex":
-        passages, issue_lookup = load_search_documents(snapshot_root)
-        return cls(passages=passages, bm25=BM25Index(passages), issue_lookup=issue_lookup)
+        passages, issue_lookup, snapshot_dir = load_search_documents(snapshot_root)
+        semantic = _load_semantic_index(snapshot_dir, passages) if snapshot_dir is not None else None
+        return cls(passages=passages, bm25=BM25Index(passages), issue_lookup=issue_lookup, semantic=semantic)
+
+    @property
+    def enabled_modes(self) -> list[str]:
+        modes = ["bm25"]
+        if self.semantic is not None:
+            modes.extend(["semantic", "hybrid"])
+        return modes
 
     def search(self, query: str, *, mode: str = "bm25", top_k: int = 5) -> list[IssueCard]:
-        hits = self.bm25.search(query, top_k=max(top_k * 3, top_k))
+        candidate_count = max(top_k * 3, top_k)
+
+        if mode == "bm25":
+            hits = self.bm25.search(query, top_k=candidate_count)
+        elif mode == "semantic":
+            hits = self._require_semantic().search(query, top_k=candidate_count)
+        elif mode == "hybrid":
+            semantic_hits = self._require_semantic().search(query, top_k=candidate_count)
+            hits = reciprocal_rank_fusion([self.bm25.search(query, top_k=candidate_count), semantic_hits])
+        else:
+            raise ValueError(f"Unsupported search mode: {mode}")
+
         return group_hits_into_issue_cards(hits, self.issue_lookup, top_k=top_k)
 
+    def _require_semantic(self) -> DenseIndex:
+        if self.semantic is None:
+            raise RuntimeError("Semantic index is unavailable. Run the index build command first.")
+        return self.semantic
 
-def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passage], dict[int, dict[str, Any]]]:
+
+def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passage], dict[int, dict[str, Any]], Path | None]:
     if snapshot_root is not None:
         snapshot = _latest_snapshot(snapshot_root)
         if snapshot is not None:
-            return _load_passages_from_snapshot(snapshot)
+            passages, issue_lookup = _load_passages_from_snapshot(snapshot)
+            return passages, issue_lookup, snapshot
 
     sample_fixture_path = Path("data/sample_fixture.json")
     issues, comments = load_sample_fixture(sample_fixture_path)
@@ -54,7 +82,7 @@ def load_search_documents(snapshot_root: Path | None = None) -> tuple[list[Passa
         }
         for issue in issues
     }
-    return passages, issue_lookup
+    return passages, issue_lookup, None
 
 
 def group_hits_into_issue_cards(hits: list[SearchHit], issue_lookup: dict[int, dict[str, Any]], *, top_k: int) -> list[IssueCard]:
@@ -117,3 +145,15 @@ def _load_passages_from_snapshot(snapshot_dir: Path) -> tuple[list[Passage], dic
         for issue in issues_payload
     }
     return passages, issue_lookup
+
+
+def _load_semantic_index(snapshot_dir: Path, passages: list[Passage]) -> DenseIndex | None:
+    semantic_path = snapshot_dir / "semantic_index.json"
+    if not semantic_path.exists():
+        return None
+
+    try:
+        return DenseIndex.load(snapshot_dir)
+    except (ImportError, RuntimeError, FileNotFoundError, KeyError):
+        # Keep BM25 usable if semantic support is not installed or the index is incomplete.
+        return None
