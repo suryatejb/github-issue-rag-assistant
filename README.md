@@ -115,3 +115,26 @@ pytest tests/test_graph.py
 ```
 
 Those tests cover a first-search success, a successful rewrite, and an abstention after the second search still fails to find evidence.
+
+## Phase 6: evaluation set and metrics
+
+The evaluation files live under `evaluation/`:
+
+- `rubric.md` explains the relevance labels.
+- `queries.jsonl` contains fresh developer questions for the frozen corpus.
+- `judgments.csv` is the pooled judgment template.
+- `answer_review.csv` is the template for manual answer support review.
+
+Use the evaluation script to generate a pooled candidate list before judging:
+
+```powershell
+python scripts/evaluate.py --command pool --pool-output evaluation/pool.csv
+```
+
+After filling `evaluation/judgments.csv`, run the metric report:
+
+```powershell
+python scripts/evaluate.py --command metrics --metrics-output evaluation/metrics.csv
+```
+
+The script reports Precision@5, nDCG@5, and Success@5 for each enabled retrieval mode on the same frozen corpus.

@@ -1,0 +1,269 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from collections import defaultdict
+from dataclasses import dataclass
+from math import log2
+from pathlib import Path
+from typing import Any, Iterable
+
+from app.search import SearchIndex
+
+
+DEFAULT_MODES = ("bm25", "semantic", "hybrid")
+
+
+@dataclass(slots=True)
+class EvalQuery:
+    query_id: str
+    question: str
+
+
+@dataclass(slots=True)
+class Judgment:
+    query_id: str
+    issue_number: int
+    relevance: int
+    supports_answer: bool
+    judge: str
+    notes: str
+
+
+@dataclass(slots=True)
+class PoolRow:
+    query_id: str
+    question: str
+    mode: str
+    rank: int
+    issue_number: int
+    title: str
+    state: str
+    url: str
+    matched_passage_id: str
+    source_url: str
+    snippet: str
+
+
+@dataclass(slots=True)
+class ModeMetrics:
+    mode: str
+    precision_at_5: float
+    ndcg_at_5: float
+    success_at_5: float
+    query_count: int
+    judged_items: int
+
+
+def load_queries(path: Path) -> list[EvalQuery]:
+    queries: list[EvalQuery] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        payload = json.loads(line)
+        queries.append(EvalQuery(query_id=payload["query_id"], question=payload["question"]))
+    return queries
+
+
+def load_judgments(path: Path) -> list[Judgment]:
+    if not path.exists():
+        return []
+
+    judgments: list[Judgment] = []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        for row in reader:
+            if not row.get("query_id"):
+                continue
+            judgments.append(
+                Judgment(
+                    query_id=row["query_id"],
+                    issue_number=int(row["issue_number"]),
+                    relevance=int(row["relevance"]),
+                    supports_answer=_parse_bool(row.get("supports_answer", "false")),
+                    judge=row.get("judge", ""),
+                    notes=row.get("notes", ""),
+                )
+            )
+    return judgments
+
+
+def build_judgment_map(judgments: Iterable[Judgment]) -> dict[str, dict[int, Judgment]]:
+    mapped: dict[str, dict[int, Judgment]] = defaultdict(dict)
+    for judgment in judgments:
+        mapped[judgment.query_id][judgment.issue_number] = judgment
+    return mapped
+
+
+def build_pool_rows(search_index: SearchIndex, queries: Iterable[EvalQuery], *, top_k: int = 10, modes: Iterable[str] | None = None) -> list[PoolRow]:
+    available_modes = list(modes or search_index.enabled_modes)
+    rows: list[PoolRow] = []
+    seen: set[tuple[str, int]] = set()
+
+    for query in queries:
+        for mode in available_modes:
+            cards = search_index.search(query.question, mode=mode, top_k=top_k)
+            for rank, card in enumerate(cards, start=1):
+                key = (query.query_id, card.issue_number)
+                if key in seen:
+                    continue
+                seen.add(key)
+                rows.append(
+                    PoolRow(
+                        query_id=query.query_id,
+                        question=query.question,
+                        mode=mode,
+                        rank=rank,
+                        issue_number=card.issue_number,
+                        title=card.title,
+                        state=card.state,
+                        url=card.url,
+                        matched_passage_id=card.matched_passage_id,
+                        source_url=card.source_url,
+                        snippet=card.snippet,
+                    )
+                )
+
+    return rows
+
+
+def evaluate_mode(search_index: SearchIndex, queries: Iterable[EvalQuery], judgments_by_query: dict[str, dict[int, Judgment]], *, mode: str, top_k: int = 5) -> ModeMetrics:
+    queries = list(queries)
+    precision_values: list[float] = []
+    ndcg_values: list[float] = []
+    success_values: list[float] = []
+    judged_items = 0
+
+    for query in queries:
+        results = search_index.search(query.question, mode=mode, top_k=top_k)
+        query_judgments = judgments_by_query.get(query.query_id, {})
+        gains = [query_judgments.get(card.issue_number).relevance if query_judgments.get(card.issue_number) else 0 for card in results]
+        judged_items += sum(1 for gain in gains if gain > 0)
+        precision_values.append(precision_at_k(gains, top_k))
+        ndcg_values.append(ndcg_at_k(gains, top_k))
+        success_values.append(1.0 if any(gain == 2 for gain in gains[:top_k]) else 0.0)
+
+    return ModeMetrics(
+        mode=mode,
+        precision_at_5=_mean(precision_values),
+        ndcg_at_5=_mean(ndcg_values),
+        success_at_5=_mean(success_values),
+        query_count=len(queries),
+        judged_items=judged_items,
+    )
+
+
+def precision_at_k(gains: list[int], k: int = 5) -> float:
+    if k <= 0:
+        return 0.0
+    return sum(1 for gain in gains[:k] if gain >= 1) / k
+
+
+def ndcg_at_k(gains: list[int], k: int = 5) -> float:
+    actual = gains[:k]
+    ideal = sorted(actual, reverse=True)
+    return _dcg(actual) / _dcg(ideal) if _dcg(ideal) else 0.0
+
+
+def success_at_k(gains: list[int], k: int = 5) -> float:
+    return 1.0 if any(gain == 2 for gain in gains[:k]) else 0.0
+
+
+def write_pool_csv(path: Path, rows: Iterable[PoolRow]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow([
+            "query_id",
+            "question",
+            "mode",
+            "rank",
+            "issue_number",
+            "title",
+            "state",
+            "url",
+            "matched_passage_id",
+            "source_url",
+            "snippet",
+        ])
+        for row in rows:
+            writer.writerow([
+                row.query_id,
+                row.question,
+                row.mode,
+                row.rank,
+                row.issue_number,
+                row.title,
+                row.state,
+                row.url,
+                row.matched_passage_id,
+                row.source_url,
+                row.snippet,
+            ])
+
+
+def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["mode", "precision_at_5", "ndcg_at_5", "success_at_5", "query_count", "judged_items"])
+        for metric in metrics:
+            writer.writerow([
+                metric.mode,
+                f"{metric.precision_at_5:.4f}",
+                f"{metric.ndcg_at_5:.4f}",
+                f"{metric.success_at_5:.4f}",
+                metric.query_count,
+                metric.judged_items,
+            ])
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run retrieval evaluation helpers for the GitHub issue assistant")
+    parser.add_argument("--queries", type=Path, default=Path("evaluation/queries.jsonl"))
+    parser.add_argument("--judgments", type=Path, default=Path("evaluation/judgments.csv"))
+    parser.add_argument("--snapshot-root", type=Path, default=Path("data/snapshots"))
+    parser.add_argument("--pool-output", type=Path, default=Path("evaluation/pool.csv"))
+    parser.add_argument("--metrics-output", type=Path, default=Path("evaluation/metrics.csv"))
+    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--pool-top-k", type=int, default=10)
+    parser.add_argument("--command", choices=["pool", "metrics"], default="metrics")
+    args = parser.parse_args()
+
+    search_index = SearchIndex.from_snapshot(args.snapshot_root)
+    queries = load_queries(args.queries)
+
+    if args.command == "pool":
+        rows = build_pool_rows(search_index, queries, top_k=args.pool_top_k)
+        write_pool_csv(args.pool_output, rows)
+        print(f"Wrote {len(rows)} pooled rows to {args.pool_output}")
+        return
+
+    judgments = load_judgments(args.judgments)
+    judgments_by_query = build_judgment_map(judgments)
+    metrics = [evaluate_mode(search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k) for mode in search_index.enabled_modes]
+    write_metrics_csv(args.metrics_output, metrics)
+
+    for metric in metrics:
+        print(
+            f"{metric.mode}: Precision@{args.top_k}={metric.precision_at_5:.4f} "
+            f"nDCG@{args.top_k}={metric.ndcg_at_5:.4f} Success@{args.top_k}={metric.success_at_5:.4f}"
+        )
+    print(f"Wrote metrics to {args.metrics_output}")
+
+
+def _dcg(gains: list[int]) -> float:
+    return sum((2**gain - 1) / log2(index + 2) for index, gain in enumerate(gains))
+
+
+def _mean(values: list[float]) -> float:
+    return sum(values) / len(values) if values else 0.0
+
+
+def _parse_bool(value: str) -> bool:
+    return str(value).strip().lower() in {"1", "true", "yes", "y"}
+
+
+if __name__ == "__main__":
+    main()
