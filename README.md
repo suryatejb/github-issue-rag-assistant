@@ -95,3 +95,23 @@ The answer path does three things:
 3. Validates every returned citation against the stored passage metadata before marking the answer as grounded.
 
 The browser page also includes an `Answer with sources` button that shows the answer, trace, attempts, and citations when a provider is configured.
+
+## Phase 5: bounded LangGraph workflow
+
+The answer path is now driven by a LangGraph state machine with these steps:
+
+1. Retrieve passages.
+2. Assess whether the evidence is sufficient.
+3. Rewrite the query once if the evidence is weak.
+4. Retrieve again.
+5. Generate an answer, validate citations, or abstain.
+
+The workflow hard-caps retrieval to two calls per question and records a short trace such as `retrieved → insufficient_evidence → rewritten → retrieved → sufficient_evidence → generated_answer → validated_citations`.
+
+The easiest way to see the two branches is to run the tests:
+
+```powershell
+pytest tests/test_graph.py
+```
+
+Those tests cover a first-search success, a successful rewrite, and an abstention after the second search still fails to find evidence.

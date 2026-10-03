@@ -40,8 +40,8 @@ def test_supported_answer_returns_grounded_citations() -> None:
 
     assert result.answered is True
     assert result.answer.startswith("The comments suggest")
-    assert result.attempts == 1
-    assert result.trace == ["retrieved", "generated_answer", "validated_citations"]
+    assert result.attempts == 0
+    assert result.trace == ["retrieved", "sufficient_evidence", "generated_answer", "validated_citations"]
     assert result.citations[0].passage_id == "comment-9001"
     assert result.citations[0].issue_number == 101
     assert result.citations[0].url.endswith("#issuecomment-9001")
@@ -62,12 +62,13 @@ def test_missing_evidence_abstains_without_calling_provider() -> None:
         mode="bm25",
         top_k=5,
         provider=FailingProvider(),
+        query_rewriter=lambda state: state["original_question"],
     )
 
     assert result.answered is False
     assert result.citations == []
-    assert result.trace == ["retrieved", "insufficient_evidence", "abstained"]
-    assert "could not confirm" in result.answer
+    assert result.trace == ["retrieved", "insufficient_evidence", "rewritten", "retrieved", "insufficient_evidence", "abstained"]
+    assert "No relevant passages" in result.answer
 
 
 def test_invalid_citation_id_rejected() -> None:
@@ -87,7 +88,7 @@ def test_invalid_citation_id_rejected() -> None:
 
     assert result.answered is False
     assert result.citations == []
-    assert result.trace == ["retrieved", "generated_answer", "citation_validation_failed", "abstained"]
+    assert result.trace == ["retrieved", "sufficient_evidence", "generated_answer", "citation_validation_failed", "abstained"]
     assert "could not validate" in result.answer
 
 

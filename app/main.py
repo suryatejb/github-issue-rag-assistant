@@ -6,8 +6,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
-from app.generation import AnswerServiceUnavailableError, ask_question
-from app.generation import UnavailableAnswerProvider
+from app.generation import AnswerServiceUnavailableError, UnavailableAnswerProvider, ask_question
 from app.schemas import AskRequest, AskResponse, CitationResponse, HealthResponse, IssueCardResponse, SearchRequest, SearchResponse
 from app.search import SearchIndex
 
