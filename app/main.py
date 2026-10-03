@@ -6,12 +6,15 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 
-from app.schemas import HealthResponse, IssueCardResponse, SearchRequest, SearchResponse
+from app.generation import AnswerServiceUnavailableError, ask_question
+from app.generation import UnavailableAnswerProvider
+from app.schemas import AskRequest, AskResponse, CitationResponse, HealthResponse, IssueCardResponse, SearchRequest, SearchResponse
 from app.search import SearchIndex
 
 
 app = FastAPI(title="GitHub Issue RAG Assistant")
 search_index = SearchIndex.from_snapshot(Path("data/snapshots"))
+answer_provider = UnavailableAnswerProvider()
 
 
 @app.get("/api/health", response_model=HealthResponse)
@@ -33,6 +36,33 @@ def search(request: SearchRequest) -> SearchResponse:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     return SearchResponse(results=[IssueCardResponse(**asdict(card)) for card in results])
+
+
+@app.post("/api/ask", response_model=AskResponse)
+def ask(request: AskRequest) -> AskResponse:
+    try:
+        result = ask_question(
+            search_index,
+            question=request.question,
+            mode=request.mode,
+            top_k=request.top_k,
+            provider=answer_provider,
+        )
+    except AnswerServiceUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except RuntimeError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    return AskResponse(
+        answer=result.answer,
+        answered=result.answered,
+        citations=[CitationResponse(**asdict(citation)) for citation in result.citations],
+        results=[IssueCardResponse(**asdict(card)) for card in result.results],
+        attempts=result.attempts,
+        trace=result.trace,
+    )
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -70,22 +100,65 @@ def _index_html() -> str:
         <option value="hybrid">Hybrid</option>
       </select>
       <button type="submit">Search</button>
+      <button type="button" id="ask-button">Answer with sources</button>
     </form>
+    <div id="answer" class="card" style="display:none"></div>
     <div id="results" class="results"></div>
     <script>
       const form = document.getElementById('search-form');
       const results = document.getElementById('results');
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
+      const answer = document.getElementById('answer');
+      const askButton = document.getElementById('ask-button');
+
+      async function runSearch(endpoint) {
         const question = document.getElementById('question').value.trim();
         const mode = document.getElementById('mode').value;
         if (!question) return;
-        const response = await fetch('/api/search', {
+        const response = await fetch(endpoint, {
           method: 'POST',
           headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({question, mode, top_k: 5})
         });
-        const data = await response.json();
+        return { ok: response.ok, status: response.status, data: await response.json() };
+      }
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const response = await runSearch('/api/search');
+        if (!response.ok) {
+          answer.style.display = 'none';
+          results.innerHTML = `<div class="card">Search failed: ${response.data.detail || 'unexpected error'}</div>`;
+          return;
+        }
+        const data = response.data;
+        answer.style.display = 'none';
+        results.innerHTML = data.results.map((item) => `
+          <div class="card">
+            <div><strong>#${item.issue_number}</strong> <a href="${item.url}">${item.title}</a></div>
+            <div class="meta">${item.state} · passage ${item.matched_passage_id}</div>
+            <div class="snippet">${item.snippet}</div>
+          </div>
+        `).join('');
+      });
+
+      askButton.addEventListener('click', async () => {
+        const response = await runSearch('/api/ask');
+        if (!response) return;
+        if (!response.ok) {
+          answer.style.display = 'block';
+          answer.innerHTML = `<h2>Answer unavailable</h2><p>${response.data.detail || 'Service unavailable.'}</p>`;
+          results.innerHTML = '';
+          return;
+        }
+        const data = response.data;
+        answer.style.display = 'block';
+        answer.innerHTML = `
+          <h2>${data.answered ? 'Answer' : 'Abstained'}</h2>
+          <p>${data.answer}</p>
+          <p class="meta">Trace: ${data.trace.join(' → ')}</p>
+          <p class="meta">Attempts: ${data.attempts}</p>
+          <p class="meta">Citations: ${data.citations.map((citation) => `#${citation.issue_number} (${citation.passage_id})`).join(', ')}</p>
+        `;
         results.innerHTML = data.results.map((item) => `
           <div class="card">
             <div><strong>#${item.issue_number}</strong> <a href="${item.url}">${item.title}</a></div>

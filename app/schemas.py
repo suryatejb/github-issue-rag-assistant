@@ -26,6 +26,28 @@ class SearchResponse(BaseModel):
     results: list[IssueCardResponse]
 
 
+class AskRequest(BaseModel):
+    question: str = Field(min_length=1, max_length=500)
+    mode: Literal["bm25", "semantic", "hybrid"] = Field(default="hybrid")
+    top_k: int = Field(default=5, ge=1, le=20)
+
+
+class CitationResponse(BaseModel):
+    passage_id: str
+    issue_number: int
+    url: str
+    quoted_excerpt: str
+
+
+class AskResponse(BaseModel):
+    answer: str
+    answered: bool
+    citations: list[CitationResponse]
+    results: list[IssueCardResponse]
+    attempts: int
+    trace: list[str]
+
+
 class HealthResponse(BaseModel):
     status: str
     indexed_passages: int

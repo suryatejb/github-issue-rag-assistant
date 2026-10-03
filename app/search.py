@@ -44,19 +44,21 @@ class SearchIndex:
         return modes
 
     def search(self, query: str, *, mode: str = "bm25", top_k: int = 5) -> list[IssueCard]:
+        hits = self.search_passages(query, mode=mode, top_k=top_k)
+        return group_hits_into_issue_cards(hits, self.issue_lookup, top_k=top_k)
+
+    def search_passages(self, query: str, *, mode: str = "bm25", top_k: int = 5) -> list[SearchHit]:
         candidate_count = max(top_k * 3, top_k)
 
         if mode == "bm25":
-            hits = self.bm25.search(query, top_k=candidate_count)
-        elif mode == "semantic":
-            hits = self._require_semantic().search(query, top_k=candidate_count)
-        elif mode == "hybrid":
+            return self.bm25.search(query, top_k=candidate_count)
+        if mode == "semantic":
+            return self._require_semantic().search(query, top_k=candidate_count)
+        if mode == "hybrid":
             semantic_hits = self._require_semantic().search(query, top_k=candidate_count)
-            hits = reciprocal_rank_fusion([self.bm25.search(query, top_k=candidate_count), semantic_hits])
-        else:
-            raise ValueError(f"Unsupported search mode: {mode}")
+            return reciprocal_rank_fusion([self.bm25.search(query, top_k=candidate_count), semantic_hits])
 
-        return group_hits_into_issue_cards(hits, self.issue_lookup, top_k=top_k)
+        raise ValueError(f"Unsupported search mode: {mode}")
 
     def _require_semantic(self) -> DenseIndex:
         if self.semantic is None:

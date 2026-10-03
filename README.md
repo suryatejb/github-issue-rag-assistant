@@ -83,3 +83,15 @@ python scripts/build_index.py --backend hashing
 ```
 
 The search page now has a mode selector for `bm25`, `semantic`, and `hybrid`. Semantic and hybrid modes require a built semantic index; if one is not present yet, the app still runs in BM25 mode.
+
+## Phase 4: grounded answers
+
+The app now exposes `POST /api/ask` for evidence-grounded answers. The default configuration keeps search working even when no answer provider is installed; in that case, `/api/ask` returns a clear service-unavailable response instead of inventing an answer.
+
+The answer path does three things:
+
+1. Retrieves passages with the selected search mode.
+2. Passes only those passages to the answer provider.
+3. Validates every returned citation against the stored passage metadata before marking the answer as grounded.
+
+The browser page also includes an `Answer with sources` button that shows the answer, trace, attempts, and citations when a provider is configured.
