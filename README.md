@@ -43,3 +43,19 @@ python scripts/collect_issues.py --repository fastapi/fastapi --max-issues 100
 ```
 
 The run writes `issues.json`, `comments.json`, `passages.json`, and `snapshot_manifest.json` into a folder named with the repository and UTC collection time.
+
+## Phase 2: BM25 search MVP
+
+The app now has a minimal search layer in `app/search.py`, BM25 scoring in `app/retrieval/bm25.py`, and a FastAPI app in `app/main.py` with:
+
+- `GET /api/health`
+- `POST /api/search` for BM25 results
+- a small browser page at `/`
+
+Run the app with:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+If you have not collected a real snapshot yet, the app falls back to the tiny sample fixture in `data/sample_fixture.json` so the search demo still works offline.
