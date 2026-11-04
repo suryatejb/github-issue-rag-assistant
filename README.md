@@ -151,3 +151,26 @@ python scripts/evaluate.py --command metrics --metrics-output evaluation/metrics
 ```
 
 The script reports Precision@5, nDCG@5, and Success@5 for each enabled retrieval mode on the same frozen corpus.
+
+## Paired answer experiment
+
+To test whether issue retrieval helps answer quality, compare the same model with and without retrieved passages. The runner uses one OpenAI-compatible chat-completions endpoint and the same prompt and model for both conditions. It writes the model responses and retrieved evidence to JSONL, plus a two-row-per-question CSV for human review.
+
+First, collect a real snapshot. Choose a repository and questions about project-specific issue discussions; recent issues can reduce, but do not guarantee elimination of, pretraining contamination.
+
+```powershell
+python scripts/collect_issues.py --repository owner/repo --max-issues 100
+```
+
+The current local snapshot is from `Textualize/textual` and contains 30 issues and 76 comments. Its matching candidate query set is `evaluation/textual_queries.jsonl`: 20 questions about the collected discussions and 5 questions intended to have no answer in this snapshot. Review the questions before treating them as a final benchmark.
+
+For a local Ollama model, start the Ollama server and set the endpoint and model in the same PowerShell session:
+
+```powershell
+$env:OPENAI_API_KEY = "ollama"
+$env:OPENAI_MODEL = "qwen3:8b"
+$env:OPENAI_BASE_URL = "http://localhost:11434/v1/"
+python scripts/compare_answers.py --queries evaluation/textual_queries.jsonl --mode bm25 --top-k 1
+```
+
+The command makes two local model requests per question. Start with one passage per retrieval prompt because the Qwen3 8B model in the local setup has a 4K context window; you can raise `--top-k` after increasing its configured context if needed. The command refuses to run against the sample fixture, and tests use a fake provider so they make no network calls. Review both rows for each question in `evaluation/answer_comparison_review.csv`, filling in correctness, evidence support, citation support, and abstention judgments. The CSV includes retrieved passage text for judging the retrieval condition; keep the raw JSONL and review CSV with the frozen snapshot and record the model name, snapshot date, and prompt version when reporting results. The experiment runner creates outputs only; it does not calculate answer-quality metrics or establish that a citation semantically supports a claim.

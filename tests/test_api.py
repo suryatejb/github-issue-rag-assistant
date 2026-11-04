@@ -3,8 +3,15 @@ from __future__ import annotations
 import pytest
 from fastapi import HTTPException
 
+import app.main as app_main
 from app.main import health, index, search, stats
 from app.schemas import SearchRequest
+from app.search import SearchIndex
+
+
+@pytest.fixture(autouse=True)
+def use_sample_search_index(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(app_main, "search_index", SearchIndex.from_snapshot())
 
 
 def test_health_endpoint_reports_indexed_passages_and_modes() -> None:

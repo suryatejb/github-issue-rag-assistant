@@ -8,7 +8,7 @@ from app.models import Passage
 from app.retrieval.bm25 import BM25Index, SearchHit, tokenize
 from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend
 from app.retrieval.hybrid import reciprocal_rank_fusion
-from app.search import SearchIndex, group_hits_into_issue_cards
+from app.search import SearchIndex, _latest_snapshot, group_hits_into_issue_cards
 
 
 @dataclass
@@ -143,3 +143,20 @@ def test_search_index_supports_semantic_and_hybrid_modes() -> None:
     assert hybrid_cards
     assert hybrid_cards[0].issue_number == 101
     assert len({card.issue_number for card in hybrid_cards}) == len(hybrid_cards)
+
+
+def test_latest_snapshot_finds_newest_timestamp_nested_by_repository(tmp_path: Path) -> None:
+    older = tmp_path / "owner_repo" / "20260101T000000Z"
+    newer = tmp_path / "another_repo" / "20261101T000000Z"
+    older.mkdir(parents=True)
+    newer.mkdir(parents=True)
+    (older / "snapshot_manifest.json").write_text(
+        '{"collected_at_utc":"2026-01-01T00:00:00Z"}', encoding="utf-8"
+    )
+    (newer / "snapshot_manifest.json").write_text(
+        '{"collected_at_utc":"2026-11-01T00:00:00Z"}', encoding="utf-8"
+    )
+    (older / "passages.json").write_text("[]", encoding="utf-8")
+    (newer / "passages.json").write_text("[]", encoding="utf-8")
+
+    assert _latest_snapshot(tmp_path) == newer

@@ -134,11 +134,31 @@ def _latest_snapshot(snapshot_root: Path) -> Path | None:
     if not snapshot_root.exists():
         return None
 
-    candidates = [path for path in snapshot_root.iterdir() if path.is_dir()]
-    if not candidates:
+    if (snapshot_root / "passages.json").is_file():
+        return snapshot_root
+
+    manifests = list(snapshot_root.rglob("snapshot_manifest.json"))
+    if manifests:
+        snapshots = [manifest.parent for manifest in manifests]
+        return max(snapshots, key=_snapshot_sort_key)
+
+    passages_files = list(snapshot_root.rglob("passages.json"))
+    if not passages_files:
         return None
 
-    return sorted(candidates)[-1]
+    return max((path.parent for path in passages_files), key=_snapshot_sort_key)
+
+
+def _snapshot_sort_key(snapshot_dir: Path) -> tuple[str, str]:
+    import json
+
+    manifest_path = snapshot_dir / "snapshot_manifest.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        collected_at = manifest.get("collected_at_utc", "")
+    else:
+        collected_at = ""
+    return collected_at, snapshot_dir.as_posix()
 
 
 def _load_passages_from_snapshot(snapshot_dir: Path) -> tuple[list[Passage], dict[int, dict[str, Any]]]:

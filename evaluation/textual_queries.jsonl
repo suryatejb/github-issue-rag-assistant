@@ -1,0 +1,25 @@
+{"query_id":"t01","question":"Why can the Markdown widget fail to navigate to the last heading when duplicate heading slugs are followed by a literal heading with the same slug?"}
+{"query_id":"t02","question":"What happens when Textual parses Kitty key reports with sub-parameters such as `key:shifted:base` or `mods:event`?"}
+{"query_id":"t03","question":"Why can DataTable rows remain clipped after reloading the same data?"}
+{"query_id":"t04","question":"Under what display conditions was unbounded memory growth reported for divided strips, and what reference-cycle behavior was involved?"}
+{"query_id":"t05","question":"What does the Linux input thread do when the terminal input stream reaches EOF, and what is the consequence for CPU use?"}
+{"query_id":"t06","question":"Why can moving the cursor cause DataTable row caches to miss even for rows the cursor did not touch?"}
+{"query_id":"t07","question":"Why can centering content produce more cells than the requested output width?"}
+{"query_id":"t08","question":"What parsing problem occurs when Rich-style markup uses an explicit closing tag for a click action?"}
+{"query_id":"t09","question":"Which SGR mouse mode is left enabled after Textual exits, and why is that a terminal cleanup problem?"}
+{"query_id":"t10","question":"How can calling prevent from a deferred callback affect messages later posted by a background worker?"}
+{"query_id":"t11","question":"How can filtering a SelectionList leave its highlighted index inconsistent with the remaining options?"}
+{"query_id":"t12","question":"What happens when Kitty keyboard reports exceed the parser's maximum sequence length, particularly for input-method commits?"}
+{"query_id":"t13","question":"Why can immediately adding panes after clearing them cause duplicate IDs if the clear operation is not awaited?"}
+{"query_id":"t14","question":"Why might WebDriver continue enabling mouse reporting even when an app is run with mouse support disabled?"}
+{"query_id":"t15","question":"What stale state can remain in a Tree's node lookup index after clearing or resetting the tree?"}
+{"query_id":"t16","question":"Why can a tuple-valued BINDINGS declaration work at runtime but fail static type checking?"}
+{"query_id":"t17","question":"At what selection boundary can Selection.extract raise an IndexError in a built-in widget?"}
+{"query_id":"t18","question":"What terminal geometry values can cause pixel mouse-event parsing to divide by zero?"}
+{"query_id":"t19","question":"How can results arriving asynchronously in a command palette cause Enter to run a different command from the one the user selected?"}
+{"query_id":"t20","question":"Why can RichLog keep an oversized horizontal scrollbar after the longest line has been trimmed from its buffer?"}
+{"query_id":"t21","question":"How can a Textual application persist authentication credentials securely across restarts?"}
+{"query_id":"t22","question":"What is the recommended way to configure HTTP retries with exponential backoff in a Textual application?"}
+{"query_id":"t23","question":"How should a Textual application be deployed to Kubernetes with production-ready health checks and autoscaling?"}
+{"query_id":"t24","question":"How can I add OAuth2 login and server-side session management to a Textual application?"}
+{"query_id":"t25","question":"What is the supported configuration for live WebSocket updates in a Textual DataTable?"}
