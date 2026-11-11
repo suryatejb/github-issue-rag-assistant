@@ -12,6 +12,7 @@ from app.experiment import (
 )
 from app.generation import EvidencePassage, GeneratedAnswer
 from app.search import SearchIndex
+from scripts.render_comparison import render_comparison_html
 
 
 class RecordingAnswerProvider:
@@ -74,6 +75,39 @@ def test_write_review_csv_creates_two_paired_review_rows(tmp_path: Path) -> None
     assert "answer_supported" in content
     assert "appropriate_abstention" in content
     assert content.count("q1") == 2
+
+
+def test_comparison_report_shows_both_conditions_and_escapes_content() -> None:
+    rows = [
+        {
+            "query_id": "q1",
+            "question": "How does <script> affect this?",
+            "model": "local-model",
+            "retrieval_mode": "bm25",
+            "top_k": 1,
+            "no_retrieval": {"answer": "<script>alert('x')</script>", "citation_ids": []},
+            "with_retrieval": {"answer": "Evidence says <safe>.", "citation_ids": ["passage-1"]},
+            "retrieved_evidence": [
+                {
+                    "passage_id": "passage-1",
+                    "issue_number": 12,
+                    "kind": "issue_body",
+                    "source_url": "https://github.com/owner/repo/issues/12",
+                    "text": "<img src=x onerror=alert(1)>",
+                }
+            ],
+        }
+    ]
+
+    report = render_comparison_html(rows)
+
+    assert "No retrieval" in report
+    assert "With retrieval" in report
+    assert "Retrieved evidence (1)" in report
+    assert "&lt;script&gt;" in report
+    assert "&lt;img src=x onerror=alert(1)&gt;" in report
+    assert "<script>alert('x')</script>" not in report
+    assert "Filter questions" in report
 
 
 def test_openai_compatible_provider_sends_question_and_evidence() -> None:

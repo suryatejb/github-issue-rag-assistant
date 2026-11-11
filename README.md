@@ -174,3 +174,11 @@ python scripts/compare_answers.py --queries evaluation/textual_queries.jsonl --m
 ```
 
 The command makes two local model requests per question. Start with one passage per retrieval prompt because the Qwen3 8B model in the local setup has a 4K context window; you can raise `--top-k` after increasing its configured context if needed. The command refuses to run against the sample fixture, and tests use a fake provider so they make no network calls. Review both rows for each question in `evaluation/answer_comparison_review.csv`, filling in correctness, evidence support, citation support, and abstention judgments. The CSV includes retrieved passage text for judging the retrieval condition; keep the raw JSONL and review CSV with the frozen snapshot and record the model name, snapshot date, and prompt version when reporting results. The experiment runner creates outputs only; it does not calculate answer-quality metrics or establish that a citation semantically supports a claim.
+
+To make a standalone, read-only presentation report from the saved JSONL (no model calls are made):
+
+```powershell
+python scripts/render_comparison.py
+```
+
+Open `evaluation/answer_comparison.html` in a browser. The report shows the two answers side by side, expandable retrieved passages, citations, and a question filter.
