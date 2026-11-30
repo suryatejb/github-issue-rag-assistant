@@ -11,6 +11,7 @@ from app.retrieval.bm25 import BM25Index, SearchHit, tokenize
 from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend, SentenceTransformerEmbeddingBackend
 from app.retrieval.hybrid import reciprocal_rank_fusion
 from app.search import SearchIndex, _latest_snapshot, group_hits_into_issue_cards
+from scripts.build_index import main as build_index_main
 
 
 @dataclass
@@ -77,6 +78,47 @@ def test_sentence_transformer_backend_reuses_loaded_model(monkeypatch) -> None:
     assert backend.encode(["first"]) == [[1.0]]
     assert backend.encode(["second"]) == [[1.0]]
     assert loads == ["test-model"]
+
+
+def test_dense_index_preserves_pinned_model_revision(tmp_path: Path, monkeypatch) -> None:
+    loads = []
+
+    class FakeModel:
+        def __init__(self, name, *, revision):
+            loads.append((name, revision))
+
+        def encode(self, texts, **kwargs):
+            return [[1.0] for _ in texts]
+
+    monkeypatch.setitem(__import__("sys").modules, "sentence_transformers", SimpleNamespace(SentenceTransformer=FakeModel))
+    issues, comments = load_sample_fixture(Path("data/sample_fixture.json"))
+    backend = SentenceTransformerEmbeddingBackend("test-model", revision="test-revision")
+    dense = DenseIndex.build(build_passages(issues, comments), backend=backend)
+    dense.save(tmp_path)
+    loaded = DenseIndex.load(tmp_path)
+    loaded.search("question")
+    assert loads == [("test-model", "test-revision"), ("test-model", "test-revision")]
+
+
+def test_build_index_rejects_mismatched_chunking_model(tmp_path: Path, monkeypatch) -> None:
+    import pytest
+
+    issues, comments = load_sample_fixture(Path("data/sample_fixture.json"))
+    passages = build_passages(issues, comments)
+    (tmp_path / "passages.json").write_text(
+        json.dumps([passage.model_dump(mode="json") for passage in passages]), encoding="utf-8"
+    )
+    (tmp_path / "issues.json").write_text(
+        json.dumps([issue.model_dump(mode="json") for issue in issues]), encoding="utf-8"
+    )
+    (tmp_path / "snapshot_manifest.json").write_text(
+        json.dumps({"embedding_model": "expected-model", "model_revision": "revision"}), encoding="utf-8"
+    )
+    monkeypatch.setattr("sys.argv", [
+        "build_index.py", "--snapshot-root", str(tmp_path), "--model", "different-model",
+    ])
+    with pytest.raises(SystemExit, match="must match"):
+        build_index_main()
 
 
 def test_dense_index_roundtrip_persists_embeddings_and_metadata(tmp_path: Path) -> None:

@@ -1,10 +1,14 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import pytest
 from fastapi import HTTPException
 
 import app.main as app_main
 from app.main import health, index, search, stats
+from app.fixture_loader import build_passages, load_sample_fixture
 from app.schemas import SearchRequest
 from app.search import SearchIndex
 
@@ -53,3 +57,28 @@ def test_index_returns_html() -> None:
     html = index()
 
     assert "GitHub Issue RAG Assistant" in html
+
+
+def test_configured_snapshot_root_loads_requested_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    issues, comments = load_sample_fixture(Path("data/sample_fixture.json"))
+    (tmp_path / "issues.json").write_text(
+        json.dumps([issue.model_dump(mode="json") for issue in issues]), encoding="utf-8"
+    )
+    (tmp_path / "passages.json").write_text(
+        json.dumps([passage.model_dump(mode="json") for passage in build_passages(issues, comments)]),
+        encoding="utf-8",
+    )
+    (tmp_path / "snapshot_manifest.json").write_text(
+        json.dumps({"repository": "test/repo", "issue_count": 2, "comment_count": 2}), encoding="utf-8"
+    )
+    monkeypatch.setenv("SNAPSHOT_ROOT", str(tmp_path))
+    result = app_main._configured_search_index()
+    assert result.stats is not None
+    assert result.stats["repository"] == "test/repo"
+    assert len(result.passages) == 4
+
+
+def test_configured_snapshot_root_rejects_missing_snapshot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SNAPSHOT_ROOT", str(tmp_path / "missing"))
+    with pytest.raises(ValueError, match="No snapshot found"):
+        app_main._configured_search_index()

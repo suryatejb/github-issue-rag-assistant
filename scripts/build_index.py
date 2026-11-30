@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend, SentenceTransformerEmbeddingBackend
@@ -26,7 +27,17 @@ def main() -> None:
         raise SystemExit(f"No snapshot directories found under {args.snapshot_root}")
 
     passages, _ = _load_passages_from_snapshot(snapshot_dir)
-    backend = _build_backend(args.backend, args.model)
+    revision = None
+    manifest_path = snapshot_dir / "snapshot_manifest.json"
+    if args.backend == "sentence-transformers" and manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if "embedding_model" in manifest:
+            if args.model != manifest["embedding_model"]:
+                raise SystemExit("The embedding model must match the model used to chunk the snapshot.")
+            revision = manifest.get("model_revision")
+            if not revision:
+                raise SystemExit("The chunked snapshot does not record an embedding model revision.")
+    backend = _build_backend(args.backend, args.model, revision=revision)
     index = DenseIndex.build(passages, backend=backend)
     path = index.save(snapshot_dir)
 
@@ -34,10 +45,10 @@ def main() -> None:
     print(f"Saved semantic index to {path}")
 
 
-def _build_backend(backend_name: str, model_name: str):
+def _build_backend(backend_name: str, model_name: str, *, revision: str | None = None):
     if backend_name == "hashing":
         return HashingEmbeddingBackend()
-    return SentenceTransformerEmbeddingBackend(model_name=model_name)
+    return SentenceTransformerEmbeddingBackend(model_name=model_name, revision=revision)
 
 
 if __name__ == "__main__":

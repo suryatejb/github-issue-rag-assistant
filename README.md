@@ -52,6 +52,30 @@ python scripts/collect_issues.py --resume "data\snapshots\.checkpoints\owner_rep
 
 Resuming before issue selection completes restarts selection; after selection, already checkpointed issues and comments are reused. Collection spans time rather than representing an atomic GitHub state. Incomplete checkpoints are excluded from automatic snapshot discovery. Verify the final issue count (the requested maximum is not a guaranteed count) and retain the completed snapshot separately for reproducibility; snapshots and checkpoints are gitignored.
 
+### Create a separate chunked snapshot
+
+Install the semantic extra, then choose a frozen snapshot and a new output directory:
+
+```powershell
+python -m pip install -e .[dev,semantic]
+$raw = "data\snapshots\owner_repo\TIMESTAMP"
+$derived = "data\derived_snapshots\owner_repo\TIMESTAMP-minilm"
+python scripts\chunk_snapshot.py --snapshot $raw --output $derived
+```
+
+The script verifies the source hashes, pins the embedding model revision, and writes a separate manifest with source and derived hashes, model details, and split counts. It keeps short passage IDs unchanged and splits only longer passages into lossless, non-overlapping chunks named with `#c1`, `#c2`, and so on. Every passage has fewer than 256 model tokens including special tokens. Both raw and derived snapshots are gitignored; preserve copies for reproduction.
+
+Use the derived path explicitly for downstream commands:
+
+```powershell
+python scripts\build_index.py --snapshot-root $derived --backend sentence-transformers
+python scripts\evaluate.py --snapshot-root $derived --command pool
+$env:SNAPSHOT_ROOT = $derived
+uvicorn app.main:app --reload
+```
+
+The semantic index uses the model revision recorded in the derived manifest and rejects a different model. The browser app uses `SNAPSHOT_ROOT` when set; otherwise it retains its default snapshot behavior. The paired experiment also accepts `--snapshot-root $derived`.
+
 ## Phase 2: BM25 search MVP
 
 The app now has a minimal search layer in `app/search.py`, BM25 scoring in `app/retrieval/bm25.py`, and a FastAPI app in `app/main.py` with:

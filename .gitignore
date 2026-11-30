@@ -11,3 +11,4 @@ data/*.sqlite
 data/*.db
 data/embeddings/
 data/snapshots/
+data/derived_snapshots/

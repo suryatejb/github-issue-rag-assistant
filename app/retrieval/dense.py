@@ -43,6 +43,7 @@ class HashingEmbeddingBackend:
 @dataclass(slots=True)
 class SentenceTransformerEmbeddingBackend:
     model_name: str
+    revision: str | None = None
     _model: SentenceTransformer | None = field(default=None, init=False, repr=False)
 
     def encode(self, texts: Sequence[str]) -> list[list[float]]:
@@ -53,7 +54,10 @@ class SentenceTransformerEmbeddingBackend:
                 raise RuntimeError(
                     "sentence-transformers is not installed. Install the semantic extra to build a model-backed index."
                 ) from exc
-            self._model = SentenceTransformer(self.model_name)
+            if self.revision is None:
+                self._model = SentenceTransformer(self.model_name)
+            else:
+                self._model = SentenceTransformer(self.model_name, revision=self.revision)
 
         vectors = self._model.encode(list(texts), normalize_embeddings=True, convert_to_numpy=False, show_progress_bar=False)
         return [[float(value) for value in vector] for vector in vectors]
@@ -90,7 +94,7 @@ class DenseIndex:
         passages_payload = json.loads((index_dir / "passages.json").read_text(encoding="utf-8"))
         passage_by_id = {item["passage_id"]: Passage.model_validate(item) for item in passages_payload}
         ordered_passages = [passage_by_id[passage_id] for passage_id in payload["passage_ids"]]
-        backend = backend or SentenceTransformerEmbeddingBackend(payload["model_name"])
+        backend = backend or SentenceTransformerEmbeddingBackend(payload["model_name"], revision=payload.get("model_revision"))
         return cls(
             passages=ordered_passages,
             vectors=[[float(value) for value in vector] for vector in payload["vectors"]],
@@ -110,6 +114,7 @@ class DenseIndex:
             passages_path.write_text(json.dumps(passages_payload, indent=2, ensure_ascii=False), encoding="utf-8")
         payload = {
             "model_name": self.model_name,
+            "model_revision": getattr(self.backend, "revision", None),
             "passage_preparation": self.passage_preparation,
             "passage_ids": [passage.passage_id for passage in self.passages],
             "vectors": self.vectors,

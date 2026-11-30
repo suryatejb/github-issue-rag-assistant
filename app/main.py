@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from dataclasses import asdict
 from pathlib import Path
 
@@ -12,7 +13,20 @@ from app.search import SearchIndex
 
 
 app = FastAPI(title="GitHub Issue RAG Assistant")
-search_index = SearchIndex.from_snapshot(Path("data/snapshots"))
+
+
+def _configured_search_index() -> SearchIndex:
+    configured_root = os.getenv("SNAPSHOT_ROOT")
+    if configured_root is not None and not configured_root.strip():
+        raise ValueError("SNAPSHOT_ROOT must not be empty.")
+    root = Path(configured_root) if configured_root is not None else Path("data/snapshots")
+    index = SearchIndex.from_snapshot(root)
+    if configured_root is not None and (not index.stats or index.stats.get("source") != "snapshot"):
+        raise ValueError(f"No snapshot found at SNAPSHOT_ROOT: {root}")
+    return index
+
+
+search_index = _configured_search_index()
 answer_provider = UnavailableAnswerProvider()
 
 
