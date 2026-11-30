@@ -15,6 +15,7 @@ def test_load_sample_fixture_parses_issues_comments_and_passages() -> None:
     assert [comment.issue_number for comment in comments] == [101, 202]
     assert len(passages) == 4
     assert passages[0].kind == "issue_body"
+    assert passages[0].text == f"{issues[0].title}\n\n{issues[0].body}"
     assert passages[2].kind == "comment"
     assert passages[0].source_url == "https://github.com/fastapi/fastapi/issues/101"
     assert passages[2].source_url == "https://github.com/fastapi/fastapi/issues/101#issuecomment-9001"

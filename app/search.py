@@ -137,12 +137,18 @@ def _latest_snapshot(snapshot_root: Path) -> Path | None:
     if (snapshot_root / "passages.json").is_file():
         return snapshot_root
 
-    manifests = list(snapshot_root.rglob("snapshot_manifest.json"))
+    manifests = [
+        path for path in snapshot_root.rglob("snapshot_manifest.json")
+        if ".checkpoints" not in path.relative_to(snapshot_root).parts
+    ]
     if manifests:
         snapshots = [manifest.parent for manifest in manifests]
         return max(snapshots, key=_snapshot_sort_key)
 
-    passages_files = list(snapshot_root.rglob("passages.json"))
+    passages_files = [
+        path for path in snapshot_root.rglob("passages.json")
+        if ".checkpoints" not in path.relative_to(snapshot_root).parts
+    ]
     if not passages_files:
         return None
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -61,6 +62,7 @@ def collect_issues(
     per_page: int = 100,
 ) -> list[Issue]:
     issues: list[Issue] = []
+    seen_numbers: set[int] = set()
     page = 1
 
     while len(issues) < max_issues:
@@ -72,7 +74,11 @@ def collect_issues(
             break
 
         for record in filtered_records:
-            issues.append(Issue.model_validate(_prepare_issue_record(repository, record)))
+            issue = Issue.model_validate(_prepare_issue_record(repository, record))
+            if issue.number in seen_numbers:
+                continue
+            seen_numbers.add(issue.number)
+            issues.append(issue)
             if len(issues) >= max_issues:
                 break
 
@@ -121,42 +127,101 @@ def collect_snapshot(
     max_issues: int,
     output_root: Path,
     clock: SnapshotClock | None = None,
+    resume_from: Path | None = None,
 ) -> SnapshotBundle:
-    current_time = clock() if clock is not None else datetime.now(UTC)
-    collected_at_utc = current_time.replace(tzinfo=UTC).isoformat().replace("+00:00", "Z")
+    if max_issues < 1:
+        raise ValueError("max_issues must be at least 1")
+    if resume_from is None:
+        current_time = clock() if clock is not None else datetime.now(UTC)
+        collected_at_utc = current_time.astimezone(UTC).isoformat().replace("+00:00", "Z")
+        checkpoint = _snapshot_output_dir(output_root / ".checkpoints", repository, collected_at_utc)
+        output_dir = _snapshot_output_dir(output_root, repository, collected_at_utc)
+        if output_dir.exists():
+            raise FileExistsError(f"Snapshot already exists: {output_dir}")
+        checkpoint.mkdir(parents=True, exist_ok=False)
+        metadata = {
+            "repository": repository,
+            "max_issues": max_issues,
+            "collected_at_utc": collected_at_utc,
+        }
+        _write_json(checkpoint / "collection.json", metadata)
+    else:
+        checkpoint = resume_from
+        metadata = json.loads((checkpoint / "collection.json").read_text(encoding="utf-8"))
+        if metadata["repository"] != repository or metadata["max_issues"] != max_issues:
+            raise ValueError("Checkpoint repository and max_issues must match the requested collection")
+        collected_at_utc = metadata["collected_at_utc"]
+        output_dir = _snapshot_output_dir(output_root, repository, collected_at_utc)
+        if output_dir.exists():
+            raise FileExistsError(f"Snapshot already exists: {output_dir}")
 
-    issues = collect_issues(repository, client=client, max_issues=max_issues)
+    print(f"Collection checkpoint: {checkpoint}", flush=True)
+    issues_path = checkpoint / "issues.json"
+    if issues_path.exists():
+        issues = [Issue.model_validate(item) for item in json.loads(issues_path.read_text(encoding="utf-8"))]
+        print(f"Resuming {len(issues)} frozen issues.", flush=True)
+    else:
+        issues = collect_issues(repository, client=client, max_issues=max_issues)
+        _write_json(issues_path, [issue.model_dump(mode="json") for issue in issues])
+        print(f"Selected and checkpointed {len(issues)} issues.", flush=True)
 
+    comment_dir = checkpoint / "comments"
+    comment_dir.mkdir(exist_ok=True)
     comments: list[Comment] = []
-    for issue in issues:
-        comments.extend(collect_comments_for_issue(repository, issue.number, client=client))
+    for index, issue in enumerate(issues, start=1):
+        comment_path = comment_dir / f"{issue.number}.json"
+        if comment_path.exists():
+            issue_comments = [
+                Comment.model_validate(item) for item in json.loads(comment_path.read_text(encoding="utf-8"))
+            ]
+            if any(comment.issue_number != issue.number for comment in issue_comments):
+                raise ValueError(f"Checkpoint contains comments for the wrong issue: {comment_path}")
+        else:
+            issue_comments = collect_comments_for_issue(repository, issue.number, client=client)
+            _write_json(comment_path, [comment.model_dump(mode="json") for comment in issue_comments])
+        comments.extend(issue_comments)
+        print(f"Comments checkpointed: {index}/{len(issues)} (issue #{issue.number})", flush=True)
 
     passages = build_passages(issues, comments)
-
-    output_dir = _snapshot_output_dir(output_root, repository, collected_at_utc)
-    output_dir.mkdir(parents=True, exist_ok=True)
+    staging_dir = checkpoint / "snapshot"
+    staging_dir.mkdir(exist_ok=True)
+    payloads = {
+        "issues.json": [issue.model_dump(mode="json") for issue in issues],
+        "comments.json": [comment.model_dump(mode="json") for comment in comments],
+        "passages.json": [passage.model_dump(mode="json") for passage in passages],
+    }
+    for name, payload in payloads.items():
+        _write_json(staging_dir / name, payload)
 
     manifest = {
         "repository": repository,
         "collected_at_utc": collected_at_utc,
+        "completed_at_utc": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
         "issue_count": len(issues),
         "comment_count": len(comments),
+        "passage_count": len(passages),
+        "api_parameters": {
+            "state": "all",
+            "sort": "created",
+            "direction": "desc",
+            "per_page": 100,
+            "max_issues": max_issues,
+        },
         "filtering_rules": [
             "state=all",
             "exclude records with pull_request field",
             f"first {max_issues} issues after filtering",
         ],
         "selection_rule": (
-            f"Take the first {max_issues} issue records from the repository issues endpoint after filtering pull_request records; "
-            "collect comments for each retained issue."
+            f"Take the first {max_issues} issues sorted by creation time descending after filtering pull requests; "
+            "freeze the selection, then collect comments for each retained issue."
         ),
+        "sha256": {name: hashlib.sha256((staging_dir / name).read_bytes()).hexdigest() for name in payloads},
         "code_version": "0.1.0",
     }
-
-    _write_json(output_dir / "issues.json", [issue.model_dump(mode="json") for issue in issues])
-    _write_json(output_dir / "comments.json", [comment.model_dump(mode="json") for comment in comments])
-    _write_json(output_dir / "passages.json", [passage.model_dump(mode="json") for passage in passages])
-    _write_json(output_dir / "snapshot_manifest.json", manifest)
+    _write_json(staging_dir / "snapshot_manifest.json", manifest)
+    output_dir.parent.mkdir(parents=True, exist_ok=True)
+    staging_dir.rename(output_dir)
 
     return SnapshotBundle(
         repository=repository,
@@ -176,7 +241,9 @@ def _snapshot_output_dir(output_root: Path, repository: str, collected_at_utc: s
 
 
 def _write_json(path: Path, payload: Any) -> None:
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    temporary_path = path.with_name(path.name + ".tmp")
+    temporary_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    temporary_path.replace(path)
 
 
 def _prepare_issue_record(repository: str, record: dict[str, Any]) -> dict[str, Any]:
@@ -184,6 +251,10 @@ def _prepare_issue_record(repository: str, record: dict[str, Any]) -> dict[str, 
     prepared["repository"] = repository
     prepared["title"] = normalize_text(prepared.get("title"))
     prepared["body"] = normalize_text(prepared.get("body"))
+    prepared["labels"] = [
+        label["name"] if isinstance(label, dict) else label
+        for label in prepared.get("labels", [])
+    ]
     return prepared
 
 

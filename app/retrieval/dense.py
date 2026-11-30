@@ -3,9 +3,12 @@ from __future__ import annotations
 import json
 import math
 import hashlib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol, Sequence
+from typing import TYPE_CHECKING, Protocol, Sequence
+
+if TYPE_CHECKING:
+    from sentence_transformers import SentenceTransformer
 
 from app.models import Passage
 
@@ -40,17 +43,19 @@ class HashingEmbeddingBackend:
 @dataclass(slots=True)
 class SentenceTransformerEmbeddingBackend:
     model_name: str
+    _model: SentenceTransformer | None = field(default=None, init=False, repr=False)
 
     def encode(self, texts: Sequence[str]) -> list[list[float]]:
-        try:
-            from sentence_transformers import SentenceTransformer
-        except ImportError as exc:  # pragma: no cover - exercised when optional dependency is missing
-            raise RuntimeError(
-                "sentence-transformers is not installed. Install the semantic extra to build a model-backed index."
-            ) from exc
+        if self._model is None:
+            try:
+                from sentence_transformers import SentenceTransformer
+            except ImportError as exc:  # pragma: no cover - exercised when optional dependency is missing
+                raise RuntimeError(
+                    "sentence-transformers is not installed. Install the semantic extra to build a model-backed index."
+                ) from exc
+            self._model = SentenceTransformer(self.model_name)
 
-        model = SentenceTransformer(self.model_name)
-        vectors = model.encode(list(texts), normalize_embeddings=True, convert_to_numpy=False, show_progress_bar=False)
+        vectors = self._model.encode(list(texts), normalize_embeddings=True, convert_to_numpy=False, show_progress_bar=False)
         return [[float(value) for value in vector] for vector in vectors]
 
 
@@ -96,6 +101,13 @@ class DenseIndex:
 
     def save(self, index_dir: Path) -> Path:
         index_dir.mkdir(parents=True, exist_ok=True)
+        passages_path = index_dir / "passages.json"
+        passages_payload = [passage.model_dump(mode="json") for passage in self.passages]
+        if passages_path.exists():
+            if json.loads(passages_path.read_text(encoding="utf-8")) != passages_payload:
+                raise ValueError("Existing snapshot passages do not match the index passages.")
+        else:
+            passages_path.write_text(json.dumps(passages_payload, indent=2, ensure_ascii=False), encoding="utf-8")
         payload = {
             "model_name": self.model_name,
             "passage_preparation": self.passage_preparation,
@@ -104,10 +116,6 @@ class DenseIndex:
         }
         path = index_dir / "semantic_index.json"
         path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
-        (index_dir / "passages.json").write_text(
-            json.dumps([passage.model_dump(mode="json") for passage in self.passages], indent=2, ensure_ascii=False),
-            encoding="utf-8",
-        )
         return path
 
     def search(self, query: str, *, top_k: int = 5) -> list[SearchHit]:

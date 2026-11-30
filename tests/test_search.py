@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from pathlib import Path
+from types import SimpleNamespace
 
 from app.fixture_loader import build_passages, load_sample_fixture
 from app.models import Passage
 from app.retrieval.bm25 import BM25Index, SearchHit, tokenize
-from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend
+from app.retrieval.dense import DenseIndex, HashingEmbeddingBackend, SentenceTransformerEmbeddingBackend
 from app.retrieval.hybrid import reciprocal_rank_fusion
 from app.search import SearchIndex, _latest_snapshot, group_hits_into_issue_cards
 
@@ -60,6 +62,23 @@ def test_dense_search_uses_precomputed_embeddings_once_per_query() -> None:
     assert backend.encode_calls == calls_after_build + 1
 
 
+def test_sentence_transformer_backend_reuses_loaded_model(monkeypatch) -> None:
+    loads = []
+
+    class FakeModel:
+        def __init__(self, name):
+            loads.append(name)
+
+        def encode(self, texts, **kwargs):
+            return [[1.0] for _ in texts]
+
+    monkeypatch.setitem(__import__("sys").modules, "sentence_transformers", SimpleNamespace(SentenceTransformer=FakeModel))
+    backend = SentenceTransformerEmbeddingBackend("test-model")
+    assert backend.encode(["first"]) == [[1.0]]
+    assert backend.encode(["second"]) == [[1.0]]
+    assert loads == ["test-model"]
+
+
 def test_dense_index_roundtrip_persists_embeddings_and_metadata(tmp_path: Path) -> None:
     issues, comments = load_sample_fixture(Path("data/sample_fixture.json"))
     passages = build_passages(issues, comments)
@@ -75,6 +94,16 @@ def test_dense_index_roundtrip_persists_embeddings_and_metadata(tmp_path: Path) 
     assert reloaded.model_name == dense.model_name
     assert reloaded.passage_preparation == dense.passage_preparation
     assert hits[0].passage.issue_number == 101
+
+
+def test_building_index_preserves_existing_snapshot_passage_bytes(tmp_path: Path) -> None:
+    issues, comments = load_sample_fixture(Path("data/sample_fixture.json"))
+    passages = build_passages(issues, comments)
+    passages_path = tmp_path / "passages.json"
+    original = json.dumps([passage.model_dump(mode="json") for passage in passages], ensure_ascii=False)
+    passages_path.write_text(original, encoding="utf-8")
+    DenseIndex.build(passages, backend=CountingBackend()).save(tmp_path)
+    assert passages_path.read_text(encoding="utf-8") == original
 
 
 def test_reciprocal_rank_fusion_and_issue_grouping_remove_duplicates() -> None:
@@ -160,3 +189,11 @@ def test_latest_snapshot_finds_newest_timestamp_nested_by_repository(tmp_path: P
     (newer / "passages.json").write_text("[]", encoding="utf-8")
 
     assert _latest_snapshot(tmp_path) == newer
+
+
+def test_latest_snapshot_ignores_incomplete_checkpoint(tmp_path: Path) -> None:
+    incomplete = tmp_path / ".checkpoints" / "owner_repo" / "20261101T000000Z" / "snapshot"
+    incomplete.mkdir(parents=True)
+    (incomplete / "snapshot_manifest.json").write_text('{"collected_at_utc":"2026-11-01T00:00:00Z"}', encoding="utf-8")
+    (incomplete / "passages.json").write_text("[]", encoding="utf-8")
+    assert _latest_snapshot(tmp_path) is None

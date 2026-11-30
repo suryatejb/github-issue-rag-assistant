@@ -42,7 +42,15 @@ Run it like this:
 python scripts/collect_issues.py --repository fastapi/fastapi --max-issues 100
 ```
 
-The run writes `issues.json`, `comments.json`, `passages.json`, and `snapshot_manifest.json` into a folder named with the repository and UTC collection time.
+The collector requests all issue states, sorted by creation time descending, and excludes pull requests. Issue titles and bodies are indexed together; comments are separate passages. The completed snapshot contains `issues.json`, `comments.json`, `passages.json`, and `snapshot_manifest.json`. The manifest records counts, API parameters, collection timestamps, and SHA-256 hashes of the three data files.
+
+Set `GITHUB_TOKEN` in the same PowerShell session to reduce the chance of hitting GitHub's unauthenticated API rate limit. Do not commit the token. The collector prints its checkpoint directory before downloading issues. Once the issue selection has completed, it is frozen in the checkpoint; comments are saved after each issue. If interrupted, resume with the printed path:
+
+```powershell
+python scripts/collect_issues.py --resume "data\snapshots\.checkpoints\owner_repo\TIMESTAMP"
+```
+
+Resuming before issue selection completes restarts selection; after selection, already checkpointed issues and comments are reused. Collection spans time rather than representing an atomic GitHub state. Incomplete checkpoints are excluded from automatic snapshot discovery. Verify the final issue count (the requested maximum is not a guaranteed count) and retain the completed snapshot separately for reproducibility; snapshots and checkpoints are gitignored.
 
 ## Phase 2: BM25 search MVP
 

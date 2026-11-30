@@ -28,7 +28,7 @@ def build_passages(issues: list[Issue], comments: list[Comment]) -> list[Passage
                 issue_number=issue.number,
                 kind="issue_body",
                 source_url=issue.html_url,
-                text=issue.body.strip(),
+                text="\n\n".join(part.strip() for part in (issue.title, issue.body) if part.strip()),
                 position=0,
             )
         )
