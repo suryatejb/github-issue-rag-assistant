@@ -54,6 +54,7 @@ class ModeMetrics:
     success_at_5: float
     query_count: int
     judged_items: int
+    unjudged_items: int
 
 
 def load_queries(path: Path) -> list[EvalQuery]:
@@ -67,9 +68,6 @@ def load_queries(path: Path) -> list[EvalQuery]:
 
 
 def load_judgments(path: Path) -> list[Judgment]:
-    if not path.exists():
-        return []
-
     judgments: list[Judgment] = []
     with path.open("r", encoding="utf-8", newline="") as handle:
         reader = csv.DictReader(handle)
@@ -92,11 +90,15 @@ def load_judgments(path: Path) -> list[Judgment]:
 def build_judgment_map(judgments: Iterable[Judgment]) -> dict[str, dict[int, Judgment]]:
     mapped: dict[str, dict[int, Judgment]] = defaultdict(dict)
     for judgment in judgments:
+        if judgment.relevance not in {0, 1, 2}:
+            raise ValueError(f"Invalid relevance for {judgment.query_id}, issue {judgment.issue_number}: {judgment.relevance}")
+        if judgment.issue_number in mapped[judgment.query_id]:
+            raise ValueError(f"Duplicate judgment for {judgment.query_id}, issue {judgment.issue_number}")
         mapped[judgment.query_id][judgment.issue_number] = judgment
     return mapped
 
 
-def build_pool_rows(search_index: SearchIndex, queries: Iterable[EvalQuery], *, top_k: int = 10, modes: Iterable[str] | None = None) -> list[PoolRow]:
+def build_pool_rows(search_index: SearchIndex, queries: Iterable[EvalQuery], *, top_k: int = 5, modes: Iterable[str] | None = None) -> list[PoolRow]:
     available_modes = list(modes or search_index.enabled_modes)
     rows: list[PoolRow] = []
     seen: set[tuple[str, int]] = set()
@@ -134,15 +136,20 @@ def evaluate_mode(search_index: SearchIndex, queries: Iterable[EvalQuery], judgm
     ndcg_values: list[float] = []
     success_values: list[float] = []
     judged_items = 0
+    unjudged_items = 0
 
     for query in queries:
         results = search_index.search(query.question, mode=mode, top_k=top_k)
         query_judgments = judgments_by_query.get(query.query_id, {})
+        if not query_judgments:
+            raise ValueError(f"No relevance judgments for query {query.query_id}")
         gains = [query_judgments.get(card.issue_number).relevance if query_judgments.get(card.issue_number) else 0 for card in results]
-        judged_items += sum(1 for gain in gains if gain > 0)
+        judged_count = sum(card.issue_number in query_judgments for card in results)
+        judged_items += judged_count
+        unjudged_items += len(results) - judged_count
         precision_values.append(precision_at_k(gains, top_k))
-        ndcg_values.append(ndcg_at_k(gains, top_k))
-        success_values.append(1.0 if any(gain == 2 for gain in gains[:top_k]) else 0.0)
+        ndcg_values.append(ndcg_at_k(gains, [item.relevance for item in query_judgments.values()], top_k))
+        success_values.append(success_at_k(gains, top_k))
 
     return ModeMetrics(
         mode=mode,
@@ -151,6 +158,7 @@ def evaluate_mode(search_index: SearchIndex, queries: Iterable[EvalQuery], judgm
         success_at_5=_mean(success_values),
         query_count=len(queries),
         judged_items=judged_items,
+        unjudged_items=unjudged_items,
     )
 
 
@@ -160,10 +168,13 @@ def precision_at_k(gains: list[int], k: int = 5) -> float:
     return sum(1 for gain in gains[:k] if gain >= 1) / k
 
 
-def ndcg_at_k(gains: list[int], k: int = 5) -> float:
+def ndcg_at_k(gains: list[int], judged_gains: list[int], k: int = 5) -> float:
+    if k <= 0:
+        return 0.0
     actual = gains[:k]
-    ideal = sorted(actual, reverse=True)
-    return _dcg(actual) / _dcg(ideal) if _dcg(ideal) else 0.0
+    ideal = sorted(judged_gains, reverse=True)[:k]
+    ideal_dcg = _dcg(ideal)
+    return _dcg(actual) / ideal_dcg if ideal_dcg else 0.0
 
 
 def success_at_k(gains: list[int], k: int = 5) -> float:
@@ -203,11 +214,14 @@ def write_pool_csv(path: Path, rows: Iterable[PoolRow]) -> None:
             ])
 
 
-def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics]) -> None:
+def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics], *, top_k: int = 5) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["mode", "precision_at_5", "ndcg_at_5", "success_at_5", "query_count", "judged_items"])
+        writer.writerow([
+            "mode", f"precision_at_{top_k}", f"ndcg_at_{top_k}", f"success_at_{top_k}",
+            "query_count", "judged_items", "unjudged_items",
+        ])
         for metric in metrics:
             writer.writerow([
                 metric.mode,
@@ -216,6 +230,7 @@ def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics]) -> None:
                 f"{metric.success_at_5:.4f}",
                 metric.query_count,
                 metric.judged_items,
+                metric.unjudged_items,
             ])
 
 
@@ -227,12 +242,16 @@ def main() -> None:
     parser.add_argument("--pool-output", type=Path, default=Path("evaluation/pool.csv"))
     parser.add_argument("--metrics-output", type=Path, default=Path("evaluation/metrics.csv"))
     parser.add_argument("--top-k", type=int, default=5)
-    parser.add_argument("--pool-top-k", type=int, default=10)
+    parser.add_argument("--pool-top-k", type=int, default=5)
     parser.add_argument("--command", choices=["pool", "metrics"], default="metrics")
     args = parser.parse_args()
 
+    if args.top_k < 1 or args.pool_top_k < 1:
+        parser.error("--top-k and --pool-top-k must be at least 1")
     search_index = SearchIndex.from_snapshot(args.snapshot_root)
     queries = load_queries(args.queries)
+    if not queries:
+        parser.error("The query file contains no questions.")
 
     if args.command == "pool":
         rows = build_pool_rows(search_index, queries, top_k=args.pool_top_k)
@@ -240,15 +259,22 @@ def main() -> None:
         print(f"Wrote {len(rows)} pooled rows to {args.pool_output}")
         return
 
-    judgments = load_judgments(args.judgments)
-    judgments_by_query = build_judgment_map(judgments)
+    try:
+        judgments = load_judgments(args.judgments)
+        judgments_by_query = build_judgment_map(judgments)
+    except (OSError, ValueError, KeyError) as exc:
+        parser.error(f"Cannot load judgments: {exc}")
+    missing_queries = [query.query_id for query in queries if not judgments_by_query.get(query.query_id)]
+    if missing_queries:
+        parser.error(f"No relevance judgments for queries: {', '.join(missing_queries)}")
     metrics = [evaluate_mode(search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k) for mode in search_index.enabled_modes]
-    write_metrics_csv(args.metrics_output, metrics)
+    write_metrics_csv(args.metrics_output, metrics, top_k=args.top_k)
 
     for metric in metrics:
         print(
             f"{metric.mode}: Precision@{args.top_k}={metric.precision_at_5:.4f} "
-            f"nDCG@{args.top_k}={metric.ndcg_at_5:.4f} Success@{args.top_k}={metric.success_at_5:.4f}"
+            f"nDCG@{args.top_k}={metric.ndcg_at_5:.4f} Success@{args.top_k}={metric.success_at_5:.4f} "
+            f"unjudged_items={metric.unjudged_items}"
         )
     print(f"Wrote metrics to {args.metrics_output}")
 

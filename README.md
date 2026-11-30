@@ -158,7 +158,7 @@ After filling `evaluation/judgments.csv`, run the metric report:
 python scripts/evaluate.py --command metrics --metrics-output evaluation/metrics.csv
 ```
 
-The script reports Precision@5, nDCG@5, and Success@5 for each enabled retrieval mode on the same frozen corpus.
+The script reports Precision@5, nDCG@5, and Success@5 for each enabled retrieval mode on the same frozen corpus. The default pool contains the top five issues per mode before deduplication. Complete the judgments for every query before calculating metrics. The metrics report counts unjudged retrieved results separately; see `evaluation/rubric.md` for the relevance thresholds, nDCG normalization, and no-answer-query handling.
 
 ## Paired answer experiment
 
@@ -170,7 +170,7 @@ First, collect a real snapshot. Choose a repository and questions about project-
 python scripts/collect_issues.py --repository owner/repo --max-issues 100
 ```
 
-The current local snapshot is from `Textualize/textual` and contains 30 issues and 76 comments. Its matching candidate query set is `evaluation/textual_queries.jsonl`: 20 questions about the collected discussions and 5 questions intended to have no answer in this snapshot. Review the questions before treating them as a final benchmark.
+The earlier Textual paired run used a 30-issue, 76-comment snapshot. Its matching candidate query set is `evaluation/textual_queries.jsonl`: 20 questions about the collected discussions and 5 questions intended to have no answer in that snapshot. Review and rejudge those questions before using them with a different snapshot.
 
 For a local Ollama model, start the Ollama server and set the endpoint and model in the same PowerShell session:
 
