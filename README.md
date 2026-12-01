@@ -184,6 +184,25 @@ python scripts/evaluate.py --command metrics --metrics-output evaluation/metrics
 
 The script reports Precision@5, nDCG@5, and Success@5 for each enabled retrieval mode on the same frozen corpus. The default pool contains the top five issues per mode before deduplication. Complete the judgments for every query before calculating metrics. The metrics report counts unjudged retrieved results separately; see `evaluation/rubric.md` for the relevance thresholds, nDCG normalization, and no-answer-query handling.
 
+### Provisional Textual 1,000-issue evaluation
+
+`evaluation/textual_1000_ai_draft_queries.jsonl` contains 30 AI-drafted questions based on specific issues and 10 plausible near-miss questions. The latter are **unverified hypotheses**, not established no-answer questions. Query authorship, source-issue selection and answerability all require human review. The questions were written from the same corpus and may favor retrieval of their source issues. The 30 source issues were created between June 2025 and November 2026; this does not eliminate model pretraining or other contamination.
+
+The pool in `evaluation/textual_1000_ai_draft_pool.csv` contains the deduplicated top five issue cards from each retrieval mode. It is bound to the derived snapshot and semantic index recorded in `evaluation/textual_1000_ai_draft_provenance.json`. A pool row records the first matching mode and passage only, not every mode that retrieved that issue.
+
+`evaluation/textual_1000_provisional_ai_judgments.csv` contains **AI-generated, excerpt-only drafts**, not independent human judgments. The local `qwen3:8b` model saw at most the first 500 characters of the single matched passage and the issue title, not the complete issue or comments; 217 of the 343 matched passages exceeded that limit. A low grade does not establish that the full issue lacks useful evidence. Seven near-miss questions received at least one grade-2 draft: these flags require review, and do not establish that the questions are answerable. For example, the grade-2 rationale for `td31` and issue 6804 mentions the related bug but does not identify the requested configuration flag. The same model is also used in the existing answer experiment, so these labels are subject to self-grading bias. Do not report metrics computed from them as final human-reviewed results.
+
+For independent review, use `evaluation/textual_1000_human_review_a.csv` and `evaluation/textual_1000_human_review_b.csv`: the rows are shuffled, omit retrieval mode and rank, and have blank labels. Each has 179 rows, including the same 15 query–issue pairs for agreement measurement. Inspect the complete issue and comments in the frozen snapshot, not just the displayed snippet; live GitHub pages may have changed since collection. Do not consult the AI labels or query metadata before independent judging. Record pre-discussion agreement and the number of disagreements, resolve them, and produce a single final judgment per pooled pair. Independently validate answerability across the corpus before reporting results, and report answerable and unanswerable query results separately.
+
+To regenerate the pool against the same snapshot and index:
+
+```powershell
+$derived = "data\derived_snapshots\Textualize_textual\20261130T221009.709454Z-minilm-l6-v2-255"
+python -m scripts.evaluate --snapshot-root $derived --queries evaluation\textual_1000_ai_draft_queries.jsonl --command pool --pool-top-k 5 --pool-output evaluation\textual_1000_ai_draft_pool.csv
+```
+
+Changing the questions, collection, passage text, index, or retrieval settings requires a new pool and fresh judgments. Keep the separately archived frozen snapshot and index available; the snapshot directories are gitignored.
+
 ## Paired answer experiment
 
 To test whether issue retrieval helps answer quality, compare the same model with and without retrieved passages. The runner uses one OpenAI-compatible chat-completions endpoint and the same prompt and model for both conditions. It writes the model responses and retrieved evidence to JSONL, plus a two-row-per-question CSV for human review.
