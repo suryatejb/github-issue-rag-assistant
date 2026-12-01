@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 from math import log2
 from pathlib import Path
 
@@ -19,6 +21,7 @@ from scripts.evaluate import (
     ndcg_at_k,
     precision_at_k,
     success_at_k,
+    verify_v2_inputs,
     write_metrics_csv,
 )
 
@@ -125,3 +128,69 @@ def test_pool_rows_and_metrics_run_on_sample_fixture() -> None:
     assert metrics.precision_at_5 > 0
     assert metrics.ndcg_at_5 > 0
     assert metrics.success_at_5 > 0
+
+
+def test_pool_and_metrics_use_same_explicit_passage_depth(monkeypatch) -> None:
+    index = SearchIndex.from_snapshot()
+    calls = []
+    card = IssueCard(101, "title", "open", "url", "snippet", "passage", "source", 1.0)
+
+    def search(self, question, *, mode, top_k, passage_candidates):
+        calls.append((mode, top_k, passage_candidates))
+        return [card]
+
+    monkeypatch.setattr(SearchIndex, "search", search)
+    queries = [EvalQuery("q1", "question")]
+    counts = []
+    rows = build_pool_rows(index, queries, modes=["bm25"], passage_candidates=50, counts=counts)
+    judgments = build_judgment_map([Judgment("q1", 101, 2, True, "judge", "")])
+    evaluate_mode(index, queries, judgments, mode="bm25", passage_candidates=50)
+    assert calls == [("bm25", 5, 50), ("bm25", 5, 50)]
+    assert len(rows) == 1 and counts[0].card_count == 1
+
+
+def test_v2_query_hash_mismatch_refuses_pool_before_search(tmp_path: Path, monkeypatch, capsys) -> None:
+    queries = tmp_path / "textual_1000_v2_queries.jsonl"
+    queries.write_text('{"query_id":"changed","question":"changed"}\n', encoding="utf-8")
+    provenance = tmp_path / "provenance.json"
+    provenance.write_text('{"query_sha256":"not-the-hash"}', encoding="utf-8")
+    monkeypatch.setattr("scripts.evaluate.V2_PROVENANCE", provenance)
+    monkeypatch.setattr("sys.argv", [
+        "evaluate.py", "--queries", str(queries), "--snapshot-root", str(tmp_path),
+        "--command", "pool", "--pool-output", str(tmp_path / "pool.csv"),
+    ])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 2
+    assert "SHA-256 mismatch" in capsys.readouterr().err
+    assert not (tmp_path / "pool.csv").exists()
+
+
+def test_v2_verifies_snapshot_and_index_content(tmp_path: Path) -> None:
+    def digest(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    query = tmp_path / "queries.jsonl"
+    query.write_text("{}\n", encoding="utf-8")
+    snapshot = tmp_path / "snapshot"
+    snapshot.mkdir()
+    for name in ("issues.json", "comments.json", "passages.json", "semantic_index.json"):
+        (snapshot / name).write_text("[]", encoding="utf-8")
+    manifest = snapshot / "snapshot_manifest.json"
+    manifest.write_text(json.dumps({"sha256": {
+        name: digest(snapshot / name) for name in ("issues.json", "comments.json", "passages.json")
+    }}), encoding="utf-8")
+    index_manifest = tmp_path / "index_manifest.json"
+    index_manifest.write_text(json.dumps({
+        "index_file": "semantic_index.json", "index_sha256": digest(snapshot / "semantic_index.json"),
+    }), encoding="utf-8")
+    provenance = tmp_path / "provenance.json"
+    provenance.write_text(json.dumps({
+        "query_sha256": digest(query), "snapshot_manifest_sha256": digest(manifest),
+        "index_manifest_file": index_manifest.name, "index_manifest_sha256": digest(index_manifest),
+        "semantic_index_sha256": digest(snapshot / "semantic_index.json"),
+    }), encoding="utf-8")
+    verify_v2_inputs(query, snapshot, provenance)
+    (snapshot / "comments.json").write_text('["changed"]', encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256 mismatch"):
+        verify_v2_inputs(query, snapshot, provenance)

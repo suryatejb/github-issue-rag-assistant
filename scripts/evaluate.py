@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 from collections import defaultdict
 from dataclasses import dataclass
@@ -9,10 +10,12 @@ from math import log2
 from pathlib import Path
 from typing import Any, Iterable
 
-from app.search import SearchIndex
+from app.search import IssueCard, SearchIndex
 
 
 DEFAULT_MODES = ("bm25", "semantic", "hybrid")
+V2_QUERY_NAME = "textual_1000_v2_queries.jsonl"
+V2_PROVENANCE = Path(__file__).resolve().parents[1] / "evaluation" / "textual_1000_v2_provenance.json"
 
 
 @dataclass(slots=True)
@@ -44,6 +47,13 @@ class PoolRow:
     matched_passage_id: str
     source_url: str
     snippet: str
+
+
+@dataclass(slots=True)
+class CardCount:
+    query_id: str
+    mode: str
+    card_count: int
 
 
 @dataclass(slots=True)
@@ -98,14 +108,28 @@ def build_judgment_map(judgments: Iterable[Judgment]) -> dict[str, dict[int, Jud
     return mapped
 
 
-def build_pool_rows(search_index: SearchIndex, queries: Iterable[EvalQuery], *, top_k: int = 5, modes: Iterable[str] | None = None) -> list[PoolRow]:
+def _search_cards(
+    search_index: SearchIndex, question: str, *, mode: str, top_k: int, passage_candidates: int | None
+) -> list[IssueCard]:
+    if passage_candidates is None:
+        return search_index.search(question, mode=mode, top_k=top_k)
+    return search_index.search(question, mode=mode, top_k=top_k, passage_candidates=passage_candidates)
+
+
+def build_pool_rows(
+    search_index: SearchIndex, queries: Iterable[EvalQuery], *, top_k: int = 5,
+    modes: Iterable[str] | None = None, passage_candidates: int | None = None,
+    counts: list[CardCount] | None = None,
+) -> list[PoolRow]:
     available_modes = list(modes or search_index.enabled_modes)
     rows: list[PoolRow] = []
     seen: set[tuple[str, int]] = set()
 
     for query in queries:
         for mode in available_modes:
-            cards = search_index.search(query.question, mode=mode, top_k=top_k)
+            cards = _search_cards(search_index, query.question, mode=mode, top_k=top_k, passage_candidates=passage_candidates)
+            if counts is not None:
+                counts.append(CardCount(query.query_id, mode, len(cards)))
             for rank, card in enumerate(cards, start=1):
                 key = (query.query_id, card.issue_number)
                 if key in seen:
@@ -130,7 +154,10 @@ def build_pool_rows(search_index: SearchIndex, queries: Iterable[EvalQuery], *, 
     return rows
 
 
-def evaluate_mode(search_index: SearchIndex, queries: Iterable[EvalQuery], judgments_by_query: dict[str, dict[int, Judgment]], *, mode: str, top_k: int = 5) -> ModeMetrics:
+def evaluate_mode(
+    search_index: SearchIndex, queries: Iterable[EvalQuery], judgments_by_query: dict[str, dict[int, Judgment]],
+    *, mode: str, top_k: int = 5, passage_candidates: int | None = None,
+) -> ModeMetrics:
     queries = list(queries)
     precision_values: list[float] = []
     ndcg_values: list[float] = []
@@ -139,7 +166,7 @@ def evaluate_mode(search_index: SearchIndex, queries: Iterable[EvalQuery], judgm
     unjudged_items = 0
 
     for query in queries:
-        results = search_index.search(query.question, mode=mode, top_k=top_k)
+        results = _search_cards(search_index, query.question, mode=mode, top_k=top_k, passage_candidates=passage_candidates)
         query_judgments = judgments_by_query.get(query.query_id, {})
         if not query_judgments:
             raise ValueError(f"No relevance judgments for query {query.query_id}")
@@ -214,6 +241,37 @@ def write_pool_csv(path: Path, rows: Iterable[PoolRow]) -> None:
             ])
 
 
+def write_card_counts_csv(path: Path, counts: Iterable[CardCount]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["query_id", "mode", "card_count"])
+        writer.writerows((row.query_id, row.mode, row.card_count) for row in counts)
+
+
+def _verify_hash(path: Path, expected: str) -> None:
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual != expected:
+        raise ValueError(f"SHA-256 mismatch for {path}: expected {expected}, got {actual}")
+
+
+def verify_v2_inputs(queries_path: Path, snapshot_root: Path, provenance_path: Path = V2_PROVENANCE) -> dict[str, Any]:
+    provenance = json.loads(provenance_path.read_text(encoding="utf-8"))
+    _verify_hash(queries_path, provenance["query_sha256"])
+    snapshot_manifest_path = snapshot_root / "snapshot_manifest.json"
+    _verify_hash(snapshot_manifest_path, provenance["snapshot_manifest_sha256"])
+    snapshot_manifest = json.loads(snapshot_manifest_path.read_text(encoding="utf-8"))
+    for name in ("issues.json", "comments.json", "passages.json"):
+        _verify_hash(snapshot_root / name, snapshot_manifest["sha256"][name])
+    index_manifest_path = provenance_path.parent / provenance["index_manifest_file"]
+    _verify_hash(index_manifest_path, provenance["index_manifest_sha256"])
+    index_manifest = json.loads(index_manifest_path.read_text(encoding="utf-8"))
+    if index_manifest["index_sha256"] != provenance["semantic_index_sha256"]:
+        raise ValueError("Index manifest and provenance index hashes differ")
+    _verify_hash(snapshot_root / index_manifest["index_file"], provenance["semantic_index_sha256"])
+    return provenance
+
+
 def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics], *, top_k: int = 5) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
@@ -241,21 +299,48 @@ def main() -> None:
     parser.add_argument("--snapshot-root", type=Path, default=Path("data/snapshots"))
     parser.add_argument("--pool-output", type=Path, default=Path("evaluation/pool.csv"))
     parser.add_argument("--metrics-output", type=Path, default=Path("evaluation/metrics.csv"))
+    parser.add_argument("--counts-output", type=Path)
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--pool-top-k", type=int, default=5)
+    parser.add_argument("--passage-candidates", type=int)
     parser.add_argument("--command", choices=["pool", "metrics"], default="metrics")
     args = parser.parse_args()
 
-    if args.top_k < 1 or args.pool_top_k < 1:
-        parser.error("--top-k and --pool-top-k must be at least 1")
+    if args.top_k < 1 or args.pool_top_k < 1 or (args.passage_candidates is not None and args.passage_candidates < 1):
+        parser.error("--top-k, --pool-top-k and --passage-candidates must be at least 1")
+    cutoff = args.pool_top_k if args.command == "pool" else args.top_k
+    if args.passage_candidates is not None and args.passage_candidates < cutoff:
+        parser.error("--passage-candidates must be at least the requested cutoff")
+    provenance = None
+    if args.queries.name == V2_QUERY_NAME:
+        try:
+            provenance = verify_v2_inputs(args.queries, args.snapshot_root, V2_PROVENANCE)
+            search = provenance["search"]
+            cutoff = args.pool_top_k if args.command == "pool" else args.top_k
+            if cutoff != search["top_k"]:
+                raise ValueError(f"v2 requires top_k={search['top_k']}")
+            if args.passage_candidates is not None and args.passage_candidates != search["passage_candidates"]:
+                raise ValueError(f"v2 requires passage_candidates={search['passage_candidates']}")
+            args.passage_candidates = search["passage_candidates"]
+        except (OSError, ValueError, KeyError) as exc:
+            parser.error(f"Cannot verify v2 provenance: {exc}")
     search_index = SearchIndex.from_snapshot(args.snapshot_root)
+    if provenance is not None and search_index.enabled_modes != provenance["search"]["modes"]:
+        parser.error("Available retrieval modes do not match v2 provenance")
     queries = load_queries(args.queries)
     if not queries:
         parser.error("The query file contains no questions.")
 
     if args.command == "pool":
-        rows = build_pool_rows(search_index, queries, top_k=args.pool_top_k)
+        counts: list[CardCount] = []
+        rows = build_pool_rows(
+            search_index, queries, top_k=args.pool_top_k, passage_candidates=args.passage_candidates, counts=counts
+        )
         write_pool_csv(args.pool_output, rows)
+        if args.counts_output:
+            write_card_counts_csv(args.counts_output, counts)
+        short = sum(count.card_count < args.pool_top_k for count in counts)
+        print(f"Lists with fewer than {args.pool_top_k} issue cards: {short}/{len(counts)}")
         print(f"Wrote {len(rows)} pooled rows to {args.pool_output}")
         return
 
@@ -267,7 +352,11 @@ def main() -> None:
     missing_queries = [query.query_id for query in queries if not judgments_by_query.get(query.query_id)]
     if missing_queries:
         parser.error(f"No relevance judgments for queries: {', '.join(missing_queries)}")
-    metrics = [evaluate_mode(search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k) for mode in search_index.enabled_modes]
+    metrics = [
+        evaluate_mode(search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k,
+                      passage_candidates=args.passage_candidates)
+        for mode in search_index.enabled_modes
+    ]
     write_metrics_csv(args.metrics_output, metrics, top_k=args.top_k)
 
     for metric in metrics:

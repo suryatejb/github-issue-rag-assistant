@@ -1,0 +1,31 @@
+{
+  "query_file": "textual_1000_v2_queries.jsonl",
+  "query_sha256": "3f4ff3ee116106f91b7b75b289b28c9a4de652d6bf83bad667356b689fca9bc6",
+  "question_report_sha256": "f100be369cee46d704e5eef1de6e32d71d7c0189d5b5f8245e75077e60738b19",
+  "snapshot_manifest_sha256": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
+  "index_manifest_file": "textual_1000_v2_index_manifest.json",
+  "index_manifest_sha256": "10664691aa067042e6b4f27f56dcb5aad79d03f65b36af27ac2e056cc7a3fd13",
+  "semantic_index_sha256": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c",
+  "pool_sha256": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
+  "card_counts_sha256": "c3b7e3eec9884c4076d45710a4dd5c8ee75d77cb799fe3dbab2a44a01d42b925",
+  "search": {
+    "modes": ["bm25", "semantic", "hybrid"],
+    "top_k": 5,
+    "passage_candidates": 15,
+    "hybrid_rrf_constant": 60.0
+  },
+  "candidate_depth_decision": {
+    "initial_passage_candidates": 15,
+    "lists_below_five": 0,
+    "total_lists": 120,
+    "threshold_percent": 10,
+    "increased": false
+  },
+  "review": {
+    "seed": 20261202,
+    "calibration_pairs": 10,
+    "shared_agreement_pairs": 36,
+    "stratification": "Proportional to pooled pairs per near_miss boolean, rounded to the nearest pair, with at least one pair from each stratum."
+  },
+  "question_status": "AI-drafted questions; answerability and near-miss status remain unverified."
+}

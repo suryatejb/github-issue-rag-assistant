@@ -44,12 +44,18 @@ class SearchIndex:
             modes.extend(["semantic", "hybrid"])
         return modes
 
-    def search(self, query: str, *, mode: str = "bm25", top_k: int = 5) -> list[IssueCard]:
-        hits = self.search_passages(query, mode=mode, top_k=top_k)
+    def search(
+        self, query: str, *, mode: str = "bm25", top_k: int = 5, passage_candidates: int | None = None
+    ) -> list[IssueCard]:
+        hits = self.search_passages(query, mode=mode, top_k=top_k, passage_candidates=passage_candidates)
         return group_hits_into_issue_cards(hits, self.issue_lookup, top_k=top_k)
 
-    def search_passages(self, query: str, *, mode: str = "bm25", top_k: int = 5) -> list[SearchHit]:
-        candidate_count = max(top_k * 3, top_k)
+    def search_passages(
+        self, query: str, *, mode: str = "bm25", top_k: int = 5, passage_candidates: int | None = None
+    ) -> list[SearchHit]:
+        if passage_candidates is not None and passage_candidates < top_k:
+            raise ValueError("passage_candidates must be at least top_k")
+        candidate_count = passage_candidates if passage_candidates is not None else max(top_k * 3, top_k)
 
         if mode == "bm25":
             return self.bm25.search(query, top_k=candidate_count)

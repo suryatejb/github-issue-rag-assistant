@@ -1,0 +1,11 @@
+query_id,question,issue_number,title,viewer_reference,relevance,supports_answer,judge,notes
+tq08,Dragging to select text carries on in the new widgets after I replace the container the drag began in. Why does the safeguard not stop it?,5559,"Textual 2.0.4 plus ghostty ""fakes"" escape press when mouse crosses window border",textual_1000_v2_review.html#tq08-5559,,,,
+tq01,"I have a ListView nested in the first item of another ListView, and popping the outer list's second row deletes the wrong row. What goes wrong?",5416,Cannot return focus to ListView from Select,textual_1000_v2_review.html#tq01-5416,,,,
+tq35,Is it safe to pass force_dismiss=True to pop_screen when a dialog's widgets never finish closing?,4884,InvalidStateError when dismissing Screen,textual_1000_v2_review.html#tq35-4884,,,,
+tq15,"In iTerm, pressing a dead key such as caret and then space in an input field produces only a blank. What was reported?",4403,"Interactive widgets in inline mode appear ""laggy"" as of 0.56.2",textual_1000_v2_review.html#tq15-4403,,,,
+tq18,"Does the Markdown widget honour the colons in a table's separator row for left, centre and right alignment?",6239,Markdown table rendering does not do right-justification,textual_1000_v2_review.html#tq18-6239,,,,
+tq39,What does the strict_styles flag on RichLog.write change for dim 8-bit colours?,5870,Footer with ANSI colors broken in v3.1.0,textual_1000_v2_review.html#tq39-5870,,,,
+tq01,"I have a ListView nested in the first item of another ListView, and popping the outer list's second row deletes the wrong row. What goes wrong?",5391,[BUG] Focused Input Widget inside a composed ListItem immediately loses focus,textual_1000_v2_review.html#tq01-5391,,,,
+tq30,"After I replace an Input's value with a shorter one, what happens to the cursor?",6064,Inline app output after exit is garbled for Input widget,textual_1000_v2_review.html#tq30-6064,,,,
+tq33,What does the kitty_keys argument of App.run() change for Shift combinations?,6192,Alt+<key> do not work,textual_1000_v2_review.html#tq33-6192,,,,
+tq14,Closing a dialog freezes my app and Ctrl-C does nothing. What does the report say is happening?,6612,shift+backspace does nothing in Input and TextArea on terminals reporting separate modifiers,textual_1000_v2_review.html#tq14-6612,,,,

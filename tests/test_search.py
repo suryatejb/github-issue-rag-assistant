@@ -216,6 +216,21 @@ def test_search_index_supports_semantic_and_hybrid_modes() -> None:
     assert len({card.issue_number for card in hybrid_cards}) == len(hybrid_cards)
 
 
+def test_search_passage_depth_is_explicit_and_defaults_to_three_times_cutoff(monkeypatch) -> None:
+    index = SearchIndex.from_snapshot()
+    observed = []
+    original = BM25Index.search
+
+    def search(self, query, *, top_k):
+        observed.append(top_k)
+        return original(self, query, top_k=top_k)
+
+    monkeypatch.setattr(BM25Index, "search", search)
+    index.search("background task", top_k=5)
+    index.search("background task", top_k=5, passage_candidates=50)
+    assert observed == [15, 50]
+
+
 def test_latest_snapshot_finds_newest_timestamp_nested_by_repository(tmp_path: Path) -> None:
     older = tmp_path / "owner_repo" / "20260101T000000Z"
     newer = tmp_path / "another_repo" / "20261101T000000Z"

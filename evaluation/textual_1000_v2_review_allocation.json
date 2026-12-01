@@ -1,0 +1,58 @@
+{
+  "seed": 20261202,
+  "viewer_shuffle_seed": 20261203,
+  "sheet_shuffle_seeds": {
+    "calibration_a": 20261204,
+    "calibration_b": 20261205,
+    "review_a": 20261206,
+    "review_b": 20261207
+  },
+  "pool_pairs": 354,
+  "partitions": {
+    "calibration": {
+      "rows": 10,
+      "near_miss_rows": 3,
+      "near_miss_percent": 30.0
+    },
+    "shared": {
+      "rows": 36,
+      "near_miss_rows": 9,
+      "near_miss_percent": 25.0
+    },
+    "a_only": {
+      "rows": 154,
+      "near_miss_rows": 39,
+      "near_miss_percent": 25.32
+    },
+    "b_only": {
+      "rows": 154,
+      "near_miss_rows": 41,
+      "near_miss_percent": 26.62
+    }
+  },
+  "sheets": {
+    "calibration_a": {
+      "rows": 10,
+      "near_miss_rows": 3,
+      "near_miss_percent": 30.0
+    },
+    "calibration_b": {
+      "rows": 10,
+      "near_miss_rows": 3,
+      "near_miss_percent": 30.0
+    },
+    "review_a": {
+      "rows": 190,
+      "near_miss_rows": 48,
+      "near_miss_percent": 25.26
+    },
+    "review_b": {
+      "rows": 190,
+      "near_miss_rows": 50,
+      "near_miss_percent": 26.32
+    }
+  },
+  "partition_covers_pool_exactly_once": true,
+  "calibration_excluded_from_agreement": true,
+  "near_miss_status": "unverified"
+}

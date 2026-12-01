@@ -1,0 +1,9 @@
+{
+  "description": "Review manifest derived from the embedded semantic_index.json metadata; the index has no separate original manifest.",
+  "index_file": "semantic_index.json",
+  "index_sha256": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c",
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "passage_preparation": "normalized issue and comment text",
+  "passage_count": 8055
+}
