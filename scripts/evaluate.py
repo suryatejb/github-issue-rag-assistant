@@ -67,6 +67,17 @@ class ModeMetrics:
     unjudged_items: int
 
 
+@dataclass(slots=True)
+class QueryMetrics:
+    query_id: str
+    mode: str
+    issue_numbers: list[int]
+    grades: list[int | None]
+    precision_at_5: float
+    ndcg_at_5: float
+    success_at_5: float
+
+
 def load_queries(path: Path) -> list[EvalQuery]:
     queries: list[EvalQuery] = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -157,6 +168,7 @@ def build_pool_rows(
 def evaluate_mode(
     search_index: SearchIndex, queries: Iterable[EvalQuery], judgments_by_query: dict[str, dict[int, Judgment]],
     *, mode: str, top_k: int = 5, passage_candidates: int | None = None,
+    per_query: list[QueryMetrics] | None = None,
 ) -> ModeMetrics:
     queries = list(queries)
     precision_values: list[float] = []
@@ -170,13 +182,32 @@ def evaluate_mode(
         query_judgments = judgments_by_query.get(query.query_id, {})
         if not query_judgments:
             raise ValueError(f"No relevance judgments for query {query.query_id}")
-        gains = [query_judgments.get(card.issue_number).relevance if query_judgments.get(card.issue_number) else 0 for card in results]
+        grades = [
+            query_judgments[card.issue_number].relevance if card.issue_number in query_judgments else None
+            for card in results
+        ]
+        gains = [grade if grade is not None else 0 for grade in grades]
         judged_count = sum(card.issue_number in query_judgments for card in results)
         judged_items += judged_count
         unjudged_items += len(results) - judged_count
-        precision_values.append(precision_at_k(gains, top_k))
-        ndcg_values.append(ndcg_at_k(gains, [item.relevance for item in query_judgments.values()], top_k))
-        success_values.append(success_at_k(gains, top_k))
+        precision = precision_at_k(gains, top_k)
+        ndcg = ndcg_at_k(gains, [item.relevance for item in query_judgments.values()], top_k)
+        success = success_at_k(gains, top_k)
+        precision_values.append(precision)
+        ndcg_values.append(ndcg)
+        success_values.append(success)
+        if per_query is not None:
+            per_query.append(
+                QueryMetrics(
+                    query_id=query.query_id,
+                    mode=mode,
+                    issue_numbers=[card.issue_number for card in results],
+                    grades=grades,
+                    precision_at_5=precision,
+                    ndcg_at_5=ndcg,
+                    success_at_5=success,
+                )
+            )
 
     return ModeMetrics(
         mode=mode,
@@ -292,6 +323,26 @@ def write_metrics_csv(path: Path, metrics: Iterable[ModeMetrics], *, top_k: int 
             ])
 
 
+def write_per_query_csv(path: Path, rows: Iterable[QueryMetrics]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow([
+            "query_id", "mode", "top5_issue_numbers", "top5_grades",
+            "precision_at_5", "ndcg_at_5", "success_at_5",
+        ])
+        for row in rows:
+            writer.writerow([
+                row.query_id,
+                row.mode,
+                ";".join(str(issue) for issue in row.issue_numbers),
+                ";".join("" if grade is None else str(grade) for grade in row.grades),
+                f"{row.precision_at_5:.6f}",
+                f"{row.ndcg_at_5:.6f}",
+                f"{row.success_at_5:.6f}",
+            ])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run retrieval evaluation helpers for the GitHub issue assistant")
     parser.add_argument("--queries", type=Path, default=Path("evaluation/queries.jsonl"))
@@ -303,6 +354,8 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--pool-top-k", type=int, default=5)
     parser.add_argument("--passage-candidates", type=int)
+    parser.add_argument("--mode", choices=DEFAULT_MODES)
+    parser.add_argument("--per-question-output", type=Path)
     parser.add_argument("--command", choices=["pool", "metrics"], default="metrics")
     args = parser.parse_args()
 
@@ -327,6 +380,10 @@ def main() -> None:
     search_index = SearchIndex.from_snapshot(args.snapshot_root)
     if provenance is not None and search_index.enabled_modes != provenance["search"]["modes"]:
         parser.error("Available retrieval modes do not match v2 provenance")
+    modes = [args.mode] if args.mode else list(search_index.enabled_modes)
+    unavailable_modes = [mode for mode in modes if mode not in search_index.enabled_modes]
+    if unavailable_modes:
+        parser.error(f"Unavailable retrieval modes: {', '.join(unavailable_modes)}")
     queries = load_queries(args.queries)
     if not queries:
         parser.error("The query file contains no questions.")
@@ -352,10 +409,14 @@ def main() -> None:
     missing_queries = [query.query_id for query in queries if not judgments_by_query.get(query.query_id)]
     if missing_queries:
         parser.error(f"No relevance judgments for queries: {', '.join(missing_queries)}")
+    per_query: list[QueryMetrics] = []
     metrics = [
-        evaluate_mode(search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k,
-                      passage_candidates=args.passage_candidates)
-        for mode in search_index.enabled_modes
+        evaluate_mode(
+            search_index, queries, judgments_by_query, mode=mode, top_k=args.top_k,
+            passage_candidates=args.passage_candidates,
+            per_query=per_query if args.per_question_output else None,
+        )
+        for mode in modes
     ]
     write_metrics_csv(args.metrics_output, metrics, top_k=args.top_k)
 
@@ -363,9 +424,12 @@ def main() -> None:
         print(
             f"{metric.mode}: Precision@{args.top_k}={metric.precision_at_5:.4f} "
             f"nDCG@{args.top_k}={metric.ndcg_at_5:.4f} Success@{args.top_k}={metric.success_at_5:.4f} "
-            f"unjudged_items={metric.unjudged_items}"
+            f"judged_items={metric.judged_items} unjudged_items={metric.unjudged_items}"
         )
     print(f"Wrote metrics to {args.metrics_output}")
+    if args.per_question_output:
+        write_per_query_csv(args.per_question_output, per_query)
+        print(f"Wrote per-question results to {args.per_question_output}")
 
 
 def _dcg(gains: list[int]) -> float:

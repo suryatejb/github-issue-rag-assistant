@@ -23,6 +23,8 @@ from scripts.evaluate import (
     success_at_k,
     verify_v2_inputs,
     write_metrics_csv,
+    write_per_query_csv,
+    QueryMetrics,
 )
 
 
@@ -52,10 +54,16 @@ def test_metrics_count_zero_grade_as_judged_and_report_unjudged(monkeypatch) -> 
         Judgment("q1", 202, 0, False, "judge", ""),
         Judgment("q1", 404, 2, True, "judge", ""),
     ]
-    metrics = evaluate_mode(index, [EvalQuery("q1", "question")], build_judgment_map(judgments), mode="bm25")
+    per_query = []
+    metrics = evaluate_mode(
+        index, [EvalQuery("q1", "question")], build_judgment_map(judgments),
+        mode="bm25", per_query=per_query,
+    )
     assert metrics.ndcg_at_5 == pytest.approx(1 / (3 + 1 / log2(3)))
     assert metrics.judged_items == 2
     assert metrics.unjudged_items == 1
+    assert per_query[0].issue_numbers == [101, 202, 303]
+    assert per_query[0].grades == [1, 0, None]
 
 
 def test_duplicate_judgments_are_not_silently_overwritten() -> None:
@@ -77,6 +85,17 @@ def test_metrics_csv_names_actual_cutoff_and_reports_unjudged(tmp_path: Path) ->
         row = next(csv.DictReader(handle))
     assert "ndcg_at_3" in row
     assert int(row["unjudged_items"]) == metrics.unjudged_items
+
+
+def test_per_query_csv_preserves_ordered_issue_grades(tmp_path: Path) -> None:
+    path = tmp_path / "per_query.csv"
+    write_per_query_csv(path, [
+        QueryMetrics("q1", "semantic", [101, 202, 303], [2, 0, None], 0.2, 0.5, 1.0)
+    ])
+    with path.open(encoding="utf-8", newline="") as handle:
+        row = next(csv.DictReader(handle))
+    assert row["top5_issue_numbers"] == "101;202;303"
+    assert row["top5_grades"] == "2;0;"
 
 
 def test_metrics_cli_rejects_missing_query_judgments(tmp_path: Path, monkeypatch, capsys) -> None:
