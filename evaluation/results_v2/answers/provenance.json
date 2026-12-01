@@ -1,0 +1,112 @@
+{
+  "configuration": {
+    "model": "qwen3-8b-answer-v2-ctx8192:latest",
+    "base_model": "qwen3:8b",
+    "model_digest": "a68fd3999784d0ff878cb799bfe1a6f19f0ddf405651728609d687604ce10955",
+    "model_parameters": "num_ctx                        8192\nrepeat_penalty                 1\nstop                           \"<|im_start|>\"\nstop                           \"<|im_end|>\"\ntemperature                    0.6\ntop_k                          20\ntop_p                          0.95",
+    "model_template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "model_info": {
+      "general.architecture": "qwen3",
+      "general.basename": "Qwen3",
+      "general.file_type": 15,
+      "general.license": "apache-2.0",
+      "general.parameter_count": 8190735360,
+      "general.quantization_version": 2,
+      "general.size_label": "8B",
+      "general.type": "model",
+      "qwen3.attention.head_count": 32,
+      "qwen3.attention.head_count_kv": 8,
+      "qwen3.attention.key_length": 128,
+      "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+      "qwen3.attention.value_length": 128,
+      "qwen3.block_count": 36,
+      "qwen3.context_length": 40960,
+      "qwen3.embedding_length": 4096,
+      "qwen3.feed_forward_length": 12288,
+      "qwen3.rope.freq_base": 1000000,
+      "tokenizer.ggml.add_bos_token": false,
+      "tokenizer.ggml.bos_token_id": 151643,
+      "tokenizer.ggml.eos_token_id": 151645,
+      "tokenizer.ggml.model": "gpt2",
+      "tokenizer.ggml.padding_token_id": 151643,
+      "tokenizer.ggml.pre": "qwen2"
+    },
+    "prompt_version": "paired-answer-v1",
+    "system_prompt_sha256": "20e92a79847df098bee2db7a3a4a60932cef6f6b42c18072957f08eb98887906",
+    "thinking": "reasoning_effort=none; Ollama Qwen template appends /no_think",
+    "sampling": {
+      "temperature": 0,
+      "max_tokens": 512,
+      "reasoning_effort": "none"
+    },
+    "num_ctx": 8192,
+    "top_k_chunks": 5,
+    "passage_candidates": 15,
+    "retrieval_mode": "hybrid",
+    "rrf_constant": 60.0,
+    "shuffle_seed": 20261206,
+    "endpoint": "http://127.0.0.1:11434/v1/chat/completions",
+    "input_sha256": {
+      "queries": "3f4ff3ee116106f91b7b75b289b28c9a4de652d6bf83bad667356b689fca9bc6",
+      "pool": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
+      "reference_provenance": "a20b8958f1e0ac8377dd418bf44719f02d9ddc9981409daf25af7915a547d3e3",
+      "snapshot_manifest": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
+      "issues": "35c5fa01ee88e2c3202e6498ba3bd3cd108097eb0d748d4cdcd247b4a1af3740",
+      "comments": "f0b99afdb3e15816cc930c74c813e4ee4a5e0991a5e8c2414c52edf71576260b",
+      "passages": "c766d0dfdd87d43f6a1b9103c6aca0bc37e533d0cf3b1ce00ad7081ea921ab54",
+      "index_manifest": "10664691aa067042e6b4f27f56dcb5aad79d03f65b36af27ac2e056cc7a3fd13",
+      "semantic_index": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c"
+    },
+    "git_commit": "882118c1aaec5eeef9e043b54eb4ca48003f2f4f"
+  },
+  "status": "complete",
+  "validation": {
+    "answer_count": 80,
+    "maximum_prompt_tokens": 3488,
+    "close_to_limit_count": 0,
+    "prompt_truncated_count": 0,
+    "abstention_detection": "Explicit uncertainty/insufficient-evidence phrase heuristic; requires human review."
+  },
+  "counts": {
+    "no_retrieval": {
+      "answers": 40,
+      "answers_with_citations": 0,
+      "detected_abstentions": 1,
+      "empty_answers": 0
+    },
+    "with_retrieval": {
+      "answers": 40,
+      "answers_with_citations": 37,
+      "detected_abstentions": 0,
+      "empty_answers": 0
+    }
+  },
+  "output_sha256": {
+    "answers.jsonl": "9c65ca5aafaab2b252bfa64f7a526e09534d94fd29c85a1ddb858bda2f656154",
+    "review.csv": "43af3f1709026a0f605fde1c062190ef2d66ed4f71a0b4b6e69406e02994d6db",
+    "review_key.csv": "dd92bcaaec0a02ebd9fa8b399a08291b6eaa2d7df59c5517e84e340be16f1a8e"
+  },
+  "test_results": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -q",
+    "outcome": "passed",
+    "passed": 67,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 5.51
+  },
+  "execution": {
+    "generation_runner_sha256": "a212d7ea0f83c55741aadff25db4e607414f474ca481eaf3bf69721f60a198ba",
+    "committed_runner_sha256": "d753a21d924bd6064d5bdc7a394f9a30dfd4d377b765ff2ee4798d48bc121070",
+    "post_run_changes": "Refined abstention detection and added finalization/resume handling; model calls and evidence were unchanged.",
+    "baseline_git_commit": "882118c1aaec5eeef9e043b54eb4ca48003f2f4f",
+    "git_commit_role": "base revision before the answer experiment commit",
+    "prompt_preflight": "Qwen tokenizer reconstructed locally from GGUF metadata; prompt token count compared with Ollama usage on each completed call",
+    "max_prompt_tokens_before_stop": 7680,
+    "review_abstention_note": "Phrase heuristic applied consistently to both conditions so blanks do not reveal the condition; not a human or AI judgment.",
+    "base_model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_model_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "num_ctx_verified_loaded": 8192,
+    "runner_git_blob_sha256": "76565505e60bcdaeabfa19930a01783a934c0aa6c734b8400d54137ca5fc96df"
+  }
+}

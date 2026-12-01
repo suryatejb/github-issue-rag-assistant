@@ -5,3 +5,8 @@ evaluation/textual_1000_v2_index_manifest.json -text
 evaluation/textual_1000_v2_pool.csv -text
 evaluation/textual_1000_v2_card_counts.csv -text
 evaluation/textual_1000_v2_review.html -text
+evaluation/results_v2/answers/answers.jsonl -text
+evaluation/results_v2/answers/review.csv -text
+evaluation/results_v2/answers/review_key.csv -text
+evaluation/results_v2/answers/provenance.json -text
+scripts/paired_answers_v2.py text eol=crlf
