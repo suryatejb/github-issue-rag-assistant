@@ -1,0 +1,2 @@
+source,measure,recorded,recomputed,recomputed_rounded_2dp,match_at_reported_precision
+evaluation/textual_1000_v2_answer_judge_agreement.md,answer_correct_kappa,0.77,0.764643,0.76,false

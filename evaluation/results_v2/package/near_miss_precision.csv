@@ -1,0 +1,7 @@
+judgment_set,mode,precision_at_5
+A,bm25,0.2000
+A,semantic,0.4200
+A,hybrid,0.4200
+B,bm25,0.2400
+B,semantic,0.4200
+B,hybrid,0.4600

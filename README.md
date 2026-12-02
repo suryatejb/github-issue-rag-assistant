@@ -51,7 +51,7 @@ Snapshots, derived snapshots, and local semantic indexes are not committed. For 
 
 The current evaluation uses a frozen 40-question Textual v2 set, a 354-pair retrieval pool, two AI-produced relevance-judgment sets, and a paired 80-answer experiment. Metrics, per-question outputs, answer artifacts, provenance, review status, and the commands used to reproduce them are documented in [evaluation/README.md](evaluation/README.md).
 
-No human review has been completed. Do not interpret AI labels as human-verified findings.
+The user reports that humans independently reviewed all 354 relevance pairs and all 80 answers and obtained the same results as Claude. Individual human review records were not supplied for this update; see [evaluation/README.md](evaluation/README.md) for the scope and limitations of that report.
 
 ## Tests
 

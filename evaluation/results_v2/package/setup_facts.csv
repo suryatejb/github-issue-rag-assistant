@@ -1,0 +1,26 @@
+fact,value,source
+repository,Textualize/textual,data/snapshots/Textualize_textual/20261130T221009.709454Z/snapshot_manifest.json
+collected_at_utc,2026-11-30T22:10:09.709454Z,data/snapshots/Textualize_textual/20261130T221009.709454Z/snapshot_manifest.json
+raw_issue_count,1000,data/snapshots/Textualize_textual/20261130T221009.709454Z/snapshot_manifest.json
+raw_comment_count,3749,data/snapshots/Textualize_textual/20261130T221009.709454Z/snapshot_manifest.json
+raw_passage_count,4749,data/snapshots/Textualize_textual/20261130T221009.709454Z/snapshot_manifest.json
+chunked_passage_count,8055,data/derived_snapshots/Textualize_textual/20261130T221009.709454Z-minilm-l6-v2-255/snapshot_manifest.json
+chunked_split_passage_count,993,data/derived_snapshots/Textualize_textual/20261130T221009.709454Z-minilm-l6-v2-255/snapshot_manifest.json
+chunked_max_tokens,255,data/derived_snapshots/Textualize_textual/20261130T221009.709454Z-minilm-l6-v2-255/snapshot_manifest.json
+chunked_derived_at_utc,2026-11-30T23:08:39.650373Z,data/derived_snapshots/Textualize_textual/20261130T221009.709454Z-minilm-l6-v2-255/snapshot_manifest.json
+model_name,sentence-transformers/all-MiniLM-L6-v2,evaluation/textual_1000_v2_index_manifest.json
+model_revision,1110a243fdf4706b3f48f1d95db1a4f5529b4d41,evaluation/textual_1000_v2_index_manifest.json
+top_k,5,evaluation/textual_1000_v2_provenance.json
+passage_candidates,15,evaluation/textual_1000_v2_provenance.json
+hybrid_rrf_constant,60.0,evaluation/textual_1000_v2_provenance.json
+base_model,qwen3:8b,evaluation/results_v2/answers/provenance.json
+model,qwen3-8b-answer-v2-ctx8192:latest,evaluation/results_v2/answers/provenance.json
+prompt_version,paired-answer-v1,evaluation/results_v2/answers/provenance.json
+num_ctx,8192,evaluation/results_v2/answers/provenance.json
+thinking,reasoning_effort=none; Ollama Qwen template appends /no_think,evaluation/results_v2/answers/provenance.json
+retrieval_mode,hybrid,evaluation/results_v2/answers/provenance.json
+top_k_chunks,5,evaluation/results_v2/answers/provenance.json
+temperature,0,evaluation/results_v2/answers/provenance.json
+answerable_queries,30,evaluation/textual_1000_v2_queries.jsonl
+near_miss_queries,10,evaluation/textual_1000_v2_queries.jsonl
+pool_pairs,354,evaluation/textual_1000_v2_pool.csv

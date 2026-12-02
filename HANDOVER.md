@@ -6,16 +6,16 @@
 - The frozen Textual v2 evaluation has 40 questions (30 intended answerable, 10 near-miss) and 354 pooled query–issue pairs.
 - Retrieval metrics were computed for BM25, semantic, and hybrid retrieval under two judgment sets. The answerable metrics, near-miss Precision@5, per-question grades, paired bootstrap comparisons, and provenance are under `evaluation/results_v2/`.
 - The paired answer experiment generated 80 answers using Qwen3 8B: 40 without retrieval and 40 with hybrid retrieval using five evidence chunks.
-- All relevance and answer-quality labels in this evaluation were produced by AI models; no human review has been completed. The first relevance and answer-review labels were produced by Claude. The independent second-judge labels were produced by GPT-6.1 Terra. Local aliases in some files map `Surya` to Claude and `Benny` to GPT-6.1 Terra.
+- The stored relevance and answer-quality labels were produced by AI models. The user reports that humans independently reviewed all 354 relevance pairs and all 80 answers and obtained the same results as Claude; individual human review records were not supplied for this update. The first relevance and answer-review labels were produced by Claude. The independent AI second-judge labels were produced by GPT-6.1 Terra. Local aliases in some files map `Surya` to Claude and `Benny` to GPT-6.1 Terra.
 - The frozen raw snapshot, chunked snapshot, and semantic index are local and gitignored. Their paths, manifest information, and archive availability are documented in `evaluation/FROZEN_DATA.md`.
 
 ## Pending work
 
-1. Optional human checks of the relevance and answer labels, including the blank calibration, review, and spot-check sheets.
-2. Optional paired answer run with a second baseline prompt, if a prompt-sensitivity comparison is desired.
-3. Final report that distinguishes AI-generated labels from any future human-verified analysis and documents the evaluation limits.
+1. Retain the independent human review records and methodology if available, so the reported agreement can be audited.
+2. Optionally run the paired answer experiment with a second baseline prompt for a prompt-sensitivity comparison.
+3. Write the final report, distinguishing the stored AI labels from the user-reported human review and documenting the evaluation limits.
 
-Do not describe the current labels as human-verified. Near-miss answerability is based on the frozen corpus and remains a claim to validate, not a guarantee about Textual documentation or other sources.
+The human agreement is user-reported; no row-level human judgment records were supplied for this documentation update. Near-miss answerability is based on the frozen corpus and is not a guarantee about Textual documentation or other sources.
 
 ## Useful commands
 
