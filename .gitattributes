@@ -1,6 +1,7 @@
 # These benchmark artifacts have SHA-256 values or frozen text that must survive checkout unchanged.
 evaluation/textual_1000_v2_queries.jsonl -text
 evaluation/textual_1000_v2_question_report.md -text
+evaluation/textual_1000_v2_provenance.json -text
 evaluation/textual_1000_v2_index_manifest.json -text
 evaluation/textual_1000_v2_pool.csv -text
 evaluation/textual_1000_v2_card_counts.csv -text
