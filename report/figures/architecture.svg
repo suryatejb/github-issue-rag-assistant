@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="340" viewBox="0 0 1000 340" role="img" aria-labelledby="title">
+  <title id="title">Issue retrieval and answer architecture</title>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#334155"/></marker></defs>
+  <rect width="1000" height="340" fill="white"/>
+  <g fill="#eaf2fa" stroke="#29618d" stroke-width="2">
+    <rect x="20" y="130" width="125" height="65" rx="8"/><rect x="180" y="130" width="125" height="65" rx="8"/>
+    <rect x="340" y="130" width="125" height="65" rx="8"/><rect x="500" y="45" width="145" height="65" rx="8"/>
+    <rect x="500" y="215" width="145" height="65" rx="8"/><rect x="680" y="130" width="125" height="65" rx="8"/>
+    <rect x="840" y="130" width="140" height="65" rx="8"/>
+  </g>
+  <g stroke="#334155" stroke-width="2" fill="none" marker-end="url(#arrow)">
+    <path d="M145 162 H180"/><path d="M305 162 H340"/><path d="M465 150 L500 78"/><path d="M465 175 L500 248"/>
+    <path d="M645 78 L680 150"/><path d="M645 248 L680 175"/><path d="M805 162 H840"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="17" text-anchor="middle" fill="#102a43">
+    <text x="82" y="158"><tspan x="82">GitHub API</tspan><tspan x="82" dy="21">issues/comments</tspan></text>
+    <text x="242" y="158"><tspan x="242">Frozen</tspan><tspan x="242" dy="21">snapshot</tspan></text>
+    <text x="402" y="158"><tspan x="402">Token-aware</tspan><tspan x="402" dy="21">chunking</tspan></text>
+    <text x="572" y="73"><tspan x="572">Lexical</tspan><tspan x="572" dy="21">index</tspan></text>
+    <text x="572" y="243"><tspan x="572">Semantic</tspan><tspan x="572" dy="21">index</tspan></text>
+    <text x="742" y="158"><tspan x="742">Hybrid</tspan><tspan x="742" dy="21">search</tspan></text>
+    <text x="910" y="150"><tspan x="910">Answer workflow</tspan><tspan x="910" dy="21">citation check</tspan><tspan x="910" dy="21">FastAPI UI</tspan></text>
+    <text x="500" y="318" font-size="14">Paired answer experiment calls the model directly rather than the workflow.</text>
+  </g>
+</svg>

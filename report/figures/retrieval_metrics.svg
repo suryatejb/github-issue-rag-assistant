@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<rect width="1600" height="620" fill="white"/>
+<text x="20" y="30" font-family="sans-serif" font-size="15" fill="#222222">Answerable retrieval metrics by mode (95% bootstrap intervals)</text>
+<text x="170" y="60" font-family="sans-serif" font-size="15" fill="#222222">precision@5</text>
+<line x1="170" y1="70" x2="170" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="160" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.0</text>
+<line x1="230" y1="70" x2="230" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="220" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.2</text>
+<line x1="290" y1="70" x2="290" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="280" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.4</text>
+<line x1="350" y1="70" x2="350" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="340" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.6</text>
+<line x1="410" y1="70" x2="410" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="400" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.8</text>
+<line x1="470" y1="70" x2="470" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="460" y="555" font-family="sans-serif" font-size="15" fill="#222222">1.0</text>
+<text x="25" y="111" font-family="sans-serif" font-size="15" fill="#222222">A bm25</text>
+<line x1="232" y1="106" x2="281" y2="106" stroke="#337ab7" stroke-width="3"/>
+<line x1="232" y1="101" x2="232" y2="111" stroke="#337ab7" stroke-width="2"/>
+<line x1="281" y1="101" x2="281" y2="111" stroke="#337ab7" stroke-width="2"/>
+<rect x="252" y="102" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="25" y="181" font-family="sans-serif" font-size="15" fill="#222222">A semantic</text>
+<line x1="262" y1="176" x2="293" y2="176" stroke="#d47b22" stroke-width="3"/>
+<line x1="262" y1="171" x2="262" y2="181" stroke="#d47b22" stroke-width="2"/>
+<line x1="293" y1="171" x2="293" y2="181" stroke="#d47b22" stroke-width="2"/>
+<rect x="274" y="172" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="25" y="251" font-family="sans-serif" font-size="15" fill="#222222">A hybrid</text>
+<line x1="262" y1="246" x2="296" y2="246" stroke="#3c8d55" stroke-width="3"/>
+<line x1="262" y1="241" x2="262" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<line x1="296" y1="241" x2="296" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<rect x="274" y="242" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="25" y="321" font-family="sans-serif" font-size="15" fill="#222222">B bm25</text>
+<line x1="233" y1="316" x2="287" y2="316" stroke="#337ab7" stroke-width="3"/>
+<line x1="233" y1="311" x2="233" y2="321" stroke="#337ab7" stroke-width="2"/>
+<line x1="287" y1="311" x2="287" y2="321" stroke="#337ab7" stroke-width="2"/>
+<rect x="256" y="312" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="25" y="391" font-family="sans-serif" font-size="15" fill="#222222">B semantic</text>
+<line x1="263" y1="386" x2="298" y2="386" stroke="#d47b22" stroke-width="3"/>
+<line x1="263" y1="381" x2="263" y2="391" stroke="#d47b22" stroke-width="2"/>
+<line x1="298" y1="381" x2="298" y2="391" stroke="#d47b22" stroke-width="2"/>
+<rect x="276" y="382" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="25" y="461" font-family="sans-serif" font-size="15" fill="#222222">B hybrid</text>
+<line x1="262" y1="456" x2="304" y2="456" stroke="#3c8d55" stroke-width="3"/>
+<line x1="262" y1="451" x2="262" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<line x1="304" y1="451" x2="304" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<rect x="277" y="452" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="660" y="60" font-family="sans-serif" font-size="15" fill="#222222">ndcg@5</text>
+<line x1="660" y1="70" x2="660" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="650" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.0</text>
+<line x1="720" y1="70" x2="720" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="710" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.2</text>
+<line x1="780" y1="70" x2="780" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="770" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.4</text>
+<line x1="840" y1="70" x2="840" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="830" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.6</text>
+<line x1="900" y1="70" x2="900" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="890" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.8</text>
+<line x1="960" y1="70" x2="960" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="950" y="555" font-family="sans-serif" font-size="15" fill="#222222">1.0</text>
+<text x="515" y="111" font-family="sans-serif" font-size="15" fill="#222222">A bm25</text>
+<line x1="805" y1="106" x2="890" y2="106" stroke="#337ab7" stroke-width="3"/>
+<line x1="805" y1="101" x2="805" y2="111" stroke="#337ab7" stroke-width="2"/>
+<line x1="890" y1="101" x2="890" y2="111" stroke="#337ab7" stroke-width="2"/>
+<rect x="845" y="102" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="515" y="181" font-family="sans-serif" font-size="15" fill="#222222">A semantic</text>
+<line x1="889" y1="176" x2="931" y2="176" stroke="#d47b22" stroke-width="3"/>
+<line x1="889" y1="171" x2="889" y2="181" stroke="#d47b22" stroke-width="2"/>
+<line x1="931" y1="171" x2="931" y2="181" stroke="#d47b22" stroke-width="2"/>
+<rect x="908" y="172" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="515" y="251" font-family="sans-serif" font-size="15" fill="#222222">A hybrid</text>
+<line x1="897" y1="246" x2="931" y2="246" stroke="#3c8d55" stroke-width="3"/>
+<line x1="897" y1="241" x2="897" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<line x1="931" y1="241" x2="931" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<rect x="911" y="242" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="515" y="321" font-family="sans-serif" font-size="15" fill="#222222">B bm25</text>
+<line x1="808" y1="316" x2="891" y2="316" stroke="#337ab7" stroke-width="3"/>
+<line x1="808" y1="311" x2="808" y2="321" stroke="#337ab7" stroke-width="2"/>
+<line x1="891" y1="311" x2="891" y2="321" stroke="#337ab7" stroke-width="2"/>
+<rect x="847" y="312" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="515" y="391" font-family="sans-serif" font-size="15" fill="#222222">B semantic</text>
+<line x1="889" y1="386" x2="929" y2="386" stroke="#d47b22" stroke-width="3"/>
+<line x1="889" y1="381" x2="889" y2="391" stroke="#d47b22" stroke-width="2"/>
+<line x1="929" y1="381" x2="929" y2="391" stroke="#d47b22" stroke-width="2"/>
+<rect x="906" y="382" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="515" y="461" font-family="sans-serif" font-size="15" fill="#222222">B hybrid</text>
+<line x1="897" y1="456" x2="932" y2="456" stroke="#3c8d55" stroke-width="3"/>
+<line x1="897" y1="451" x2="897" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<line x1="932" y1="451" x2="932" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<rect x="912" y="452" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="1150" y="60" font-family="sans-serif" font-size="15" fill="#222222">success@5</text>
+<line x1="1150" y1="70" x2="1150" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1140" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.0</text>
+<line x1="1210" y1="70" x2="1210" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1200" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.2</text>
+<line x1="1270" y1="70" x2="1270" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1260" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.4</text>
+<line x1="1330" y1="70" x2="1330" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1320" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.6</text>
+<line x1="1390" y1="70" x2="1390" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1380" y="555" font-family="sans-serif" font-size="15" fill="#222222">0.8</text>
+<line x1="1450" y1="70" x2="1450" y2="530" stroke="#dddddd" stroke-width="1"/>
+<text x="1440" y="555" font-family="sans-serif" font-size="15" fill="#222222">1.0</text>
+<text x="1005" y="111" font-family="sans-serif" font-size="15" fill="#222222">A bm25</text>
+<line x1="1320" y1="106" x2="1410" y2="106" stroke="#337ab7" stroke-width="3"/>
+<line x1="1320" y1="101" x2="1320" y2="111" stroke="#337ab7" stroke-width="2"/>
+<line x1="1410" y1="101" x2="1410" y2="111" stroke="#337ab7" stroke-width="2"/>
+<rect x="1365" y="102" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="1005" y="181" font-family="sans-serif" font-size="15" fill="#222222">A semantic</text>
+<line x1="1420" y1="176" x2="1450" y2="176" stroke="#d47b22" stroke-width="3"/>
+<line x1="1420" y1="171" x2="1420" y2="181" stroke="#d47b22" stroke-width="2"/>
+<line x1="1450" y1="171" x2="1450" y2="181" stroke="#d47b22" stroke-width="2"/>
+<rect x="1436" y="172" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="1005" y="251" font-family="sans-serif" font-size="15" fill="#222222">A hybrid</text>
+<line x1="1450" y1="246" x2="1450" y2="246" stroke="#3c8d55" stroke-width="3"/>
+<line x1="1450" y1="241" x2="1450" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<line x1="1450" y1="241" x2="1450" y2="251" stroke="#3c8d55" stroke-width="2"/>
+<rect x="1446" y="242" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="1005" y="321" font-family="sans-serif" font-size="15" fill="#222222">B bm25</text>
+<line x1="1320" y1="316" x2="1410" y2="316" stroke="#337ab7" stroke-width="3"/>
+<line x1="1320" y1="311" x2="1320" y2="321" stroke="#337ab7" stroke-width="2"/>
+<line x1="1410" y1="311" x2="1410" y2="321" stroke="#337ab7" stroke-width="2"/>
+<rect x="1365" y="312" width="8" height="8" fill="#337ab7" stroke="#337ab7"/>
+<text x="1005" y="391" font-family="sans-serif" font-size="15" fill="#222222">B semantic</text>
+<line x1="1399" y1="386" x2="1450" y2="386" stroke="#d47b22" stroke-width="3"/>
+<line x1="1399" y1="381" x2="1399" y2="391" stroke="#d47b22" stroke-width="2"/>
+<line x1="1450" y1="381" x2="1450" y2="391" stroke="#d47b22" stroke-width="2"/>
+<rect x="1425" y="382" width="8" height="8" fill="#d47b22" stroke="#d47b22"/>
+<text x="1005" y="461" font-family="sans-serif" font-size="15" fill="#222222">B hybrid</text>
+<line x1="1420" y1="456" x2="1450" y2="456" stroke="#3c8d55" stroke-width="3"/>
+<line x1="1420" y1="451" x2="1420" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<line x1="1450" y1="451" x2="1450" y2="461" stroke="#3c8d55" stroke-width="2"/>
+<rect x="1436" y="452" width="8" height="8" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="530" y="600" font-family="sans-serif" font-size="15" fill="#222222">Metric value (higher is better); points are means</text>
+</svg>
