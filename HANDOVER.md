@@ -39,4 +39,4 @@ python -m scripts.evaluate --snapshot-root "data\derived_snapshots\Textualize_te
 python scripts/paired_answers_v2.py
 ```
 
-The answer run invokes a local model and should not be run merely to inspect existing results. The relevance second-judge display/check script `scripts/second_judge_tool.py` is absent from this checkout; the answer second-judge tool is `scripts/second_judge_answers_tool.py`. See `evaluation/README.md` for the asset inventory and the full reproduction workflow.
+The answer run invokes a local model and should not be run merely to inspect existing results. The relevance and answer second-judge tools are `scripts/second_judge_tool.py` and `scripts/second_judge_answers_tool.py`; both display capped evidence. See `evaluation/README.md` for the asset inventory and the full reproduction workflow.

@@ -61,6 +61,8 @@ The v2 relevance set contains 40 questions (30 intended answerable, 10 near-miss
 | `textual_1000_v2_answer_review_claude_filled.csv` | AI-filled answer review rows | Claude | Result |
 | `textual_1000_v2_answer_per_question.csv` | Per-question answer-label summary | Pipeline; Claude labels | Result |
 | `textual_1000_v2_answer_results.md` | Paired answer results and limitations | Pipeline; Claude labels | Result documentation |
+| `textual_1000_v2_answer_judge_agreement.md` | Agreement summary for the 80 answer judgments | Team; Claude and GPT-6.1 Terra labels | Result documentation |
+| `../scripts/second_judge_tool.py` | Displays capped relevance evidence and checks second-judge files | Team-provided | Tool |
 | `results_v2/` | Retrieval metrics and paired answer artifacts | Pipeline | Results |
 | `results_v2/answerable_queries.jsonl`, `results_v2/near_miss_queries.jsonl` | Derived subsets of the frozen query set | Pipeline | Derived inputs |
 | `results_v2/answerable_metrics.csv` | Answerable-question metrics for judgment sets A and B | Pipeline | Result |
@@ -75,7 +77,7 @@ The v2 relevance set contains 40 questions (30 intended answerable, 10 near-miss
 | `results_v2/answers/review_key.csv` | Mapping from review rows to conditions | Pipeline | Tool output |
 | `results_v2/answers/provenance.json` | Model, prompt, retrieval, hashes, counts, and validation details | Pipeline | Provenance |
 
-`textual_1000_v2_answer_judge_agreement.md` and `scripts/second_judge_tool.py` were not present in the inventory and were not recreated. Consequently, the relevance second-judge display/check command is unavailable in this checkout. The answer second-judge utility is `scripts/second_judge_answers_tool.py`.
+The relevance second-judge utility is `scripts/second_judge_tool.py`; the answer second-judge utility is `scripts/second_judge_answers_tool.py`. Both show capped evidence rather than the complete issue and all comments.
 
 ## Regeneration commands
 
@@ -124,7 +126,16 @@ python scripts/paired_answers_v2.py
 
 For judgment set B, substitute `evaluation\textual_1000_v2_judgments_secondjudge_override.csv`. `evaluate.py` verifies the v2 query, frozen snapshot, index, and retrieval settings against provenance. Its output can be directed to separate files when preserving both judgment sets.
 
-The answer-review tool prints evidence for one 20-row part and checks completed labels:
+The relevance-review tool prints capped evidence for one part and checks completed labels:
+
+```powershell
+python scripts/second_judge_tool.py show --part 1 --snapshot $raw `
+  --queries evaluation\textual_1000_v2_queries.jsonl --subset evaluation\second_judge_subset.csv
+python scripts/second_judge_tool.py check --subset evaluation\second_judge_subset.csv `
+  --files evaluation\judge2_part1.csv evaluation\judge2_part2.csv
+```
+
+The answer-review tool prints capped evidence for one 20-row part and checks completed labels:
 
 ```powershell
 python scripts/second_judge_answers_tool.py show --part 1 `
@@ -137,4 +148,4 @@ python scripts/second_judge_answers_tool.py check `
           evaluation\judge2_answers_part3.csv evaluation\judge2_answers_part4.csv
 ```
 
-The paired-bootstrap CSV is a preserved result; there is no checked-in bootstrap-generation command. The first-party relevance second-judge script is also absent, as noted above. Do not treat either result as independently regenerated until its generator is available.
+The paired-bootstrap CSV is a preserved result; there is no checked-in bootstrap-generation command. Do not treat it as independently regenerated until its generator is available.
