@@ -1,12 +1,12 @@
 # Frozen evaluation data
 
-The following paths are local workspace assets and are intentionally not committed. Snapshot manifests record source/derived file hashes, counts, and dates; they do not record ZIP archive names or ZIP hashes. No snapshot ZIP was present in the repository workspace when this file was prepared, so no archive was created and a ZIP SHA-256 is unavailable.
+The following paths are local workspace assets and are intentionally not committed. The ZIP archives are stored outside the repository at **[WRITE THE LOCATION HERE]**. Their names and SHA-256 values were supplied by the user; the ZIPs were not available here for independent verification. Snapshot manifests record source/derived file hashes, counts, and dates, not ZIP hashes.
 
 | Asset | Local folder path | ZIP file / SHA-256 | Issues | Comments | Passages | Collection date (UTC) |
 |---|---|---|---:|---:|---:|---|
-| Raw snapshot | `data\snapshots\Textualize_textual\20261130T221009.709454Z` | Not present / unavailable | 1,000 | 3,749 | 4,749 | 2026-11-30T22:10:09.709454Z |
-| Chunked snapshot | `data\derived_snapshots\Textualize_textual\20261130T221009.709454Z-minilm-l6-v2-255` | Not present / unavailable | 1,000 | 3,749 | 8,055 | 2026-11-30T22:10:09.709454Z |
-| Sentence-transformers semantic index | `data\derived_snapshots\Textualize_textual\20261130T221009.709454Z-minilm-l6-v2-255\semantic_index.json` | Not present / unavailable | 1,000* | 3,749* | 8,055 | 2026-11-30T22:10:09.709454Z |
+| Raw snapshot | `data\snapshots\Textualize_textual\20261130T221009.709454Z` | `textual-snapshot-1000-20261130.zip` / `fbd17e9d43e2c9392aaddd97eb9486251fe87e621db5399add92d554f5989935` | 1,000 | 3,749 | 4,749 | 2026-11-30T22:10:09.709454Z |
+| Chunked snapshot | `data\derived_snapshots\Textualize_textual\20261130T221009.709454Z-minilm-l6-v2-255` | `textual-chunked-20261130-minilm.zip` / `26b10d708d234a7b54a832e6bf0703081e72e6b16817130923b8ca82973afe4c` | 1,000 | 3,749 | 8,055 | 2026-11-30T22:10:09.709454Z |
+| Sentence-transformers semantic index | `data\derived_snapshots\Textualize_textual\20261130T221009.709454Z-minilm-l6-v2-255\semantic_index.json` | `textual-1000-semantic-index-20261130.zip` / `ca1adf689e1b2f978856dfd1bdfb0063c5a1ef601ddb77fb21d2b6e974dafb98` | 1,000* | 3,749* | 8,055 | 2026-11-30T22:10:09.709454Z |
 
 The index is stored inside the chunked snapshot directory. Its manifest identifies `sentence-transformers/all-MiniLM-L6-v2`, revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, and 8,055 indexed passages. Asterisked issue/comment counts are inherited from the chunked snapshot manifest; the index manifest itself records only its passage count.
 
