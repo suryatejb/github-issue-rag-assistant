@@ -1,0 +1,67 @@
+query_id,issue_number,relevance,supports_answer,judge,notes
+tq28,6262,0,false,AI:Benny,Loading state before mount raises NoScreen; not character wrapping in a text editor.
+tq32,4325,0,false,AI:Benny,Discusses exception exit codes rather than directory tree loading or timeouts.
+tq02,5385,0,false,AI:Benny,VS Code intercepts the quit key; the issue does not concern a folder-loading hang.
+tq04,6794,2,true,AI:Benny,StreamLayout measures at a wider width than placement after margins, underestimating wrapped height.
+tq06,4111,0,false,AI:Benny,Concerns default command palette results, not mounted widget events.
+tq30,4823,1,false,AI:Benny,Input cursor jumps when focused; it does not discuss replacing the value.
+tq06,6797,0,false,AI:Benny,Describes a scrollbar repaint after terminal resize, not missing events on a mounted widget.
+tq17,6357,2,true,AI:Benny,Double-width Chinese characters disappear where a toast overlaps a border; ASCII remains visible and resizing reproduces it.
+tq37,5601,1,false,AI:Benny,A comment uses App.run inline mode for terminal rendering differences; it does not discuss inline_clear_cursor.
+tq12,6797,1,false,AI:Benny,Anchored scrolling and a related failure to re-engage are mentioned, but no cause involving scroll_to is given.
+tq20,5019,1,false,AI:Benny,inline_no_clear clears output on exit instead of preserving it; garbling from a text field is not discussed.
+tq16,6370,2,true,AI:Benny,A commenter found netext calling set_timer with zero, causing the timer division error.
+tq20,6671,1,false,AI:Benny,Inline resize produces stacked frames and possible cursor drift, but does not explain garbled output on exit.
+tq15,4816,0,false,AI:Benny,Escape sequences are misread under heavy load while hovering; dead-key input in iTerm is not discussed.
+tq37,6064,1,false,AI:Benny,Discusses inline output and cursor position, but not an inline_clear_cursor argument or default.
+tq15,6563,0,false,AI:Benny,The issue body is an unfilled template; its only comments are automated and sponsor messages.
+tq15,6721,1,false,AI:Benny,Describes garbled IME commits and distinguishes them from iTerm dead keys; it does not explain the reported dead-key behavior.
+tq37,5019,1,false,AI:Benny,inline_no_clear output clearing is discussed; inline_clear_cursor and its default are not.
+tq39,6337,1,false,AI:Benny,RichLog.write expand behavior changed with Rich; no strict_styles option or dim 8-bit colors are discussed.
+tq26,5894,2,true,AI:Benny,A commenter identified an extraneous Windows driver line enabling mouse support despite mouse=False.
+tq22,5946,2,true,AI:Benny,Style with dim=True and an 8-bit color lacking a triplet triggers a crash when written to RichLog.
+tq38,4586,1,false,AI:Benny,The example uses work(thread=True) for file loading; no description_limit behavior is discussed.
+tq16,5646,0,false,AI:Benny,Reports a toast component-style KeyError while closing notifications; no timer division error or graph widget.
+tq24,5596,1,false,AI:Benny,Awaiting screen removal in a handler deadlocks; it does not explain a modal returning None immediately.
+tq18,4118,0,false,AI:Benny,RichLog renders Rich tables incorrectly while hidden; this is not Markdown separator-row alignment.
+tq33,6757,1,false,AI:Benny,Kitty reports a separate Shift event and the environment variable disables it; no kitty_keys run argument is discussed.
+tq30,5811,2,true,AI:Benny,Changing to a shorter value leaves the old cursor position beyond the new value and the cursor appears to disappear.
+tq34,5671,1,false,AI:Benny,A custom scroll-to-bottom workaround uses a 20-unit threshold; no anchor_tolerance property is described.
+tq18,6239,2,false,AI:Benny,Right justification is reported broken; the issue does not establish whether left and centre alignment work before the proposed repair.
+tq03,5895,0,false,AI:Benny,Concerns horizontal scrollbar thickness and terminal cell dimensions rather than anchored scrollbar position after resize.
+tq16,5385,0,false,AI:Benny,Discusses quit keybindings intercepted by VS Code; there is no timer division error or graph widget.
+tq36,4683,0,false,AI:Benny,Markdown table links fail to emit click events; column alignment and table_align are not discussed.
+tq11,5716,1,false,AI:Benny,Compares Rich and Textual markup parsing for notification styles but does not identify a click-action closing tag.
+tq09,4928,1,false,AI:Benny,Repopulated DataTable rows and column widths display incorrectly; the described early-row clipping and its remedy are not established.
+tq18,6252,1,false,AI:Benny,Reports strange Markdown table column widths but does not examine separator-colon alignment.
+tq20,5040,1,false,AI:Benny,Inline no-clear exit during mount raises a rendering exception; it does not explain text-field output garbling.
+tq31,5114,1,false,AI:Benny,ListView.pop fails to update highlighting after removal; no recursive argument or nested-item behavior is discussed.
+tq09,6763,0,false,AI:Benny,Enter on a DataTable without columns raises CellDoesNotExist; it is not a row rendering issue.
+tq20,4418,1,false,AI:Benny,Mouse control sequences leak on shutdown; the issue does not address inline text-field cursor rendering.
+tq31,6804,1,false,AI:Benny,ListView.pop can remove a nested item; the issue does not describe a recursive argument.
+tq36,6252,1,false,AI:Benny,Markdown table columns have strange widths; no table_align option is addressed.
+tq08,6639,1,false,AI:Benny,Cross-widget selection collapses during auto-scroll due to a wrong-sign delta; replacing the initial container is not discussed.
+tq21,5895,0,false,AI:Benny,Discusses horizontal scrollbar thickness rather than screenshot text disappearing.
+tq09,6740,2,true,AI:Benny,An early frame caches header-width cells before deferred measurement; resize or other cache invalidation restores the display.
+tq18,6235,0,false,AI:Benny,Dynamic Markdown background styling fails to propagate; table alignment is not discussed.
+tq13,6663,2,true,AI:Benny,A commenter traces Alt+Enter to the tuple branch returning without consulting alt; named-key fallthrough has a separate modifier loss.
+tq03,6613,0,false,AI:Benny,An apparently extra scrollbar strip comes from iTerm window-edge padding; anchored resize behavior is not discussed.
+tq24,5908,2,true,AI:Benny,A maintainer says immediate None from awaiting push_screen is expected and points to the screen-result guide.
+tq15,4805,0,false,AI:Benny,Tree nodes overflow a TabbedContent container; dead-key input is not discussed.
+tq05,6789,2,true,AI:Benny,The contents rebuild uses the new heading level numeral for intermediate nodes created for skipped levels.
+tq25,5284,0,false,AI:Benny,A table scrollbar is hidden by nested scrolling and focus behavior; code-block scrollbar thickness is not discussed.
+tq25,5895,2,true,AI:Benny,The horizontal bar is already one terminal cell high and cannot be made thinner than one cell.
+tq40,5024,1,false,AI:Benny,Discusses missing Resize events when a widget becomes visible but does not mention App.eager_resize.
+tq26,6713,1,false,AI:Benny,WebDriver ignores mouse=False and enables reporting; the Windows-specific cause is not addressed.
+tq34,6797,1,false,AI:Benny,Discusses anchored scrolling and scrollbar repaint after resize but not an anchor_tolerance property.
+tq14,4552,1,false,AI:Benny,Modal dismissal can freeze with Footer callbacks pending; the report does not describe the Ctrl-C symptom.
+tq11,5422,1,false,AI:Benny,Shows click-action markup and a namespace issue but does not compare explicit closing tags in the parsers.
+tq01,5391,0,false,AI:Benny,Input focus is lost inside a ListItem; nested ListView deletion is not discussed.
+tq11,6155,1,false,AI:Benny,Escaped incomplete closing markup raises an error; no click-action closing tag or Rich comparison is given.
+tq05,6112,1,false,AI:Benny,Markdown contents becomes out of sync after rapid updates; skipped heading levels and numerals are not discussed.
+tq26,4418,1,false,AI:Benny,Mouse sequences leak during shutdown including on Windows; it does not address the mouse-disabled driver cause.
+tq06,6783,2,true,AI:Benny,Reading the new region rebuilds the invalidated full map before reflow, making the widget appear neither newly shown nor resized.
+tq23,4413,1,false,AI:Benny,Empty Integer input fails validation but its failure description is missing; the report is not about an unflagged invalid state.
+tq38,5836,1,false,AI:Benny,Large worker arguments inflate logged descriptions; no description_limit decorator option is described.
+tq01,4735,1,false,AI:Benny,ListView.remove_items removes all items instead of selected indices; nested ListView.pop behavior is not explained.
+tq20,5016,1,false,AI:Benny,Inline single-line updates repeat a Tree line; the issue does not address a text field or output left on exit.

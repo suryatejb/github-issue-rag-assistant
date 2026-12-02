@@ -1,0 +1,355 @@
+query_id,issue_number,relevance,supports_answer,judge,notes
+tq01,6804,2,true,AI:Surya,"Explains pop() looks up self.query(""ListItem"")[index], which includes nested items"
+tq01,4364,0,false,AI:Surya,Not related to the question
+tq01,5114,1,false,AI:Surya,"pop/remove_items on ListView, but about index/highlight update, not wrong row"
+tq01,5391,0,false,AI:Surya,Not related to the question
+tq01,6770,1,false,AI:Surya,"ListView.remove_items bug, different problem"
+tq01,5416,0,false,AI:Surya,Not related to the question
+tq01,4260,0,false,AI:Surya,Not related to the question
+tq01,4735,1,false,AI:Surya,ListView.remove_items removes all items; different problem
+tq01,6300,0,false,AI:Surya,Not related to the question
+tq02,4412,0,false,AI:Surya,Not related to the question
+tq02,6083,0,false,AI:Surya,Not related to the question
+tq02,4294,0,false,AI:Surya,Not related to the question
+tq02,5385,0,false,AI:Surya,Not related to the question
+tq02,4270,0,false,AI:Surya,Not related to the question
+tq02,6340,0,false,AI:Surya,Not related to the question
+tq02,5894,0,false,AI:Surya,Not related to the question
+tq02,6799,2,true,AI:Surya,"join() never finishes once the _loader worker is cancelled, so handler never returns and app cannot exit"
+tq02,4325,0,false,AI:Surya,Not related to the question
+tq02,6737,1,false,AI:Surya,"Another app-never-exits hang (stdin EOF busy loop), different cause"
+tq02,4696,0,false,AI:Surya,Not related to the question
+tq03,6797,2,true,AI:Surya,"Anchored container scrolled to new bottom but scrollbar not repainted, thumb stays at old position"
+tq03,6613,1,false,AI:Surya,"Scrollbar thumb rendering artifact, different trigger"
+tq03,6761,0,false,AI:Surya,Not related to the question
+tq03,6194,1,false,AI:Surya,"Anchored Log/RichLog scrolling problem, not scrollbar thumb"
+tq03,5895,0,false,AI:Surya,Not related to the question
+tq03,5918,0,false,AI:Surya,Not related to the question
+tq03,4274,0,false,AI:Surya,Not related to the question
+tq03,4914,0,false,AI:Surya,Not related to the question
+tq04,6794,2,true,AI:Surya,"Stream layout measures height at width minus gutter but places at narrower width, so text wraps wider than drawn"
+tq04,4301,0,false,AI:Surya,Not related to the question
+tq04,6250,0,false,AI:Surya,Not related to the question
+tq04,6755,1,false,AI:Surya,"Margin-related sizing bug in vertical layout, different cause"
+tq04,5147,0,false,AI:Surya,Not related to the question
+tq04,6030,0,false,AI:Surya,Not related to the question
+tq04,5116,0,false,AI:Surya,Not related to the question
+tq04,4017,0,false,AI:Surya,Not related to the question
+tq04,5601,0,false,AI:Surya,Not related to the question
+tq05,6789,2,true,AI:Surya,"Node for skipped level is labelled with the numeral of the heading being added, not its own level"
+tq05,6786,1,false,AI:Surya,"MarkdownViewer table of contents bug, different problem"
+tq05,6112,1,false,AI:Surya,"Markdown table of contents bug (out of sync), different problem"
+tq05,5714,0,false,AI:Surya,Not related to the question
+tq05,4586,0,false,AI:Surya,Not related to the question
+tq05,6750,0,false,AI:Surya,Not related to the question
+tq05,5998,0,false,AI:Surya,Not related to the question
+tq05,5868,0,false,AI:Surya,Not related to the question
+tq05,4049,0,false,AI:Surya,Not related to the question
+tq06,6783,2,true,AI:Surya,"Rebuilt full map already contains new widget before layout, so it is not counted as shown and gets no Resize/Show"
+tq06,6797,0,false,AI:Surya,Not related to the question
+tq06,5284,0,false,AI:Surya,Not related to the question
+tq06,4111,0,false,AI:Surya,Not related to the question
+tq06,5024,1,false,AI:Surya,"Widgets missing Resize/Show events but trigger is a sibling, not scrolling"
+tq06,4914,0,false,AI:Surya,Not related to the question
+tq06,4141,0,false,AI:Surya,Not related to the question
+tq07,5768,0,false,AI:Surya,Not related to the question
+tq07,6442,0,false,AI:Surya,Not related to the question
+tq07,6428,0,false,AI:Surya,Not related to the question
+tq07,6292,0,false,AI:Surya,Not related to the question
+tq07,4447,0,false,AI:Surya,Not related to the question
+tq07,6782,2,true,AI:Surya,"line-pad takes whole content width so width minus line_pad*2 is 0, used as range step in nowrap+fold branch"
+tq07,6758,0,false,AI:Surya,Not related to the question
+tq07,6404,0,false,AI:Surya,Not related to the question
+tq07,5646,0,false,AI:Surya,Not related to the question
+tq07,5747,0,false,AI:Surya,Not related to the question
+tq08,6778,2,true,AI:Surya,"Guard checks is_attached_to_dom which is a method, always truthy, so it never fires"
+tq08,5149,0,false,AI:Surya,Not related to the question
+tq08,4301,0,false,AI:Surya,Not related to the question
+tq08,5559,0,false,AI:Surya,Not related to the question
+tq08,5637,0,false,AI:Surya,Not related to the question
+tq08,5161,0,false,AI:Surya,Not related to the question
+tq08,4648,0,false,AI:Surya,Not related to the question
+tq08,6639,1,false,AI:Surya,"Cross-widget drag selection bug, different problem"
+tq09,6759,2,true,AI:Surya,Rows painted before widths measured stay truncated (caches not invalidated); resizing the terminal fixes it
+tq09,6762,0,false,AI:Surya,Not related to the question
+tq09,6736,1,false,AI:Surya,"DataTable render-cache issue but about cursor keys, not truncation"
+tq09,6763,0,false,AI:Surya,Not related to the question
+tq09,6740,2,true,AI:Surya,"Same mechanism: frame drawn before next Idle leaves rows truncated until caches are invalidated (keypress, resize, hover)"
+tq09,4286,0,false,AI:Surya,Not related to the question
+tq09,5407,0,false,AI:Surya,Not related to the question
+tq09,4933,0,false,AI:Surya,Not related to the question
+tq09,4928,1,false,AI:Surya,"DataTable not displaying content after clear/add, older and different cause"
+tq10,5689,0,false,AI:Surya,Not related to the question
+tq10,6757,2,true,AI:Surya,Kitty flag since #6544 reports left_shift as its own key event; skip modifier keys in handler or set TEXTUAL_DISABLE_KITTY_KEY=1
+tq10,5385,0,false,AI:Surya,Not related to the question
+tq10,5635,0,false,AI:Surya,Not related to the question
+tq10,4534,0,false,AI:Surya,Not related to the question
+tq10,5902,0,false,AI:Surya,Not related to the question
+tq10,6378,0,false,AI:Surya,Not related to the question
+tq10,6612,1,false,AI:Surya,Kitty-protocol separate modifier events cause a different Shift problem
+tq10,5667,0,false,AI:Surya,Not related to the question
+tq11,6733,2,true,AI:Surya,Explicit [/@click] closing tag accepted by Rich raises MarkupError in Textual
+tq11,6155,1,false,AI:Surya,"Markup closing-tag error, different problem"
+tq11,5635,0,false,AI:Surya,Not related to the question
+tq11,4544,0,false,AI:Surya,Not related to the question
+tq11,5422,0,false,AI:Surya,Not related to the question
+tq11,4738,0,false,AI:Surya,Not related to the question
+tq11,5716,1,false,AI:Surya,"Markup closing-tag error in notify, different problem"
+tq11,4248,1,false,AI:Surya,"Malformed @click markup crashes, different problem"
+tq11,4328,0,false,AI:Surya,Not related to the question
+tq12,6677,2,true,AI:Surya,"scroll_to/by/relative release the anchor by default; only restore path needs scroll_y >= max_scroll_y, unreachable while content grows"
+tq12,6652,1,false,AI:Surya,Another anchored-container bug
+tq12,4071,0,false,AI:Surya,Not related to the question
+tq12,6797,1,false,AI:Surya,Another anchored-container bug (scrollbar repaint)
+tq12,5049,0,false,AI:Surya,Not related to the question
+tq12,5886,0,false,AI:Surya,Not related to the question
+tq12,6200,0,false,AI:Surya,Not related to the question
+tq13,6663,2,true,AI:Surya,alt only applied when resolved key name is a single character; tuple branch also drops alt for ESC+CR
+tq13,6378,2,true,AI:Surya,Same bug: alt modifier dropped in the tuple branch of ANSI_SEQUENCES_KEYS for enter/space/backspace/tab
+tq13,6612,0,false,AI:Surya,Not related to the question
+tq13,6074,0,false,AI:Surya,Not related to the question
+tq13,6408,0,false,AI:Surya,Not related to the question
+tq13,6192,1,false,AI:Surya,"Older Alt+key problem, Kitty-protocol focused, different problem"
+tq13,5491,0,false,AI:Surya,Not related to the question
+tq14,5839,0,false,AI:Surya,Not related to the question
+tq14,6578,2,true,AI:Surya,do_pop/screen.remove waits forever on dialog child widgets; event loop idle so input unread; raw mode makes Ctrl-C an unread keystroke
+tq14,6612,0,false,AI:Surya,Not related to the question
+tq14,4648,0,false,AI:Surya,Not related to the question
+tq14,5474,0,false,AI:Surya,Not related to the question
+tq14,5466,0,false,AI:Surya,Not related to the question
+tq14,4656,0,false,AI:Surya,Not related to the question
+tq14,4552,1,false,AI:Surya,"UI freeze on screen dismissal, older and different cause"
+tq14,6381,0,false,AI:Surya,Not related to the question
+tq15,6561,2,true,AI:Surya,"Same report with detail: French azerty keyboard, ^ then space shows whitespace, also other dead keys such as ~"
+tq15,4816,0,false,AI:Surya,Not related to the question
+tq15,4930,0,false,AI:Surya,Not related to the question
+tq15,4403,0,false,AI:Surya,Not related to the question
+tq15,4805,0,false,AI:Surya,Not related to the question
+tq15,6563,2,true,AI:Surya,"Dead keys swallowed in iTerm: ^ then space shows a blank; title states the symptom, body is the empty template"
+tq15,5251,0,false,AI:Surya,Not related to the question
+tq15,5386,0,false,AI:Surya,Not related to the question
+tq15,6721,0,false,AI:Surya,Not related to the question
+tq15,6565,1,false,AI:Surya,Another iTerm dead-key/option-key typing problem (~/ in TextArea)
+tq16,4696,0,false,AI:Surya,Not related to the question
+tq16,5349,0,false,AI:Surya,Not related to the question
+tq16,4607,0,false,AI:Surya,Not related to the question
+tq16,5385,0,false,AI:Surya,Not related to the question
+tq16,5049,0,false,AI:Surya,Not related to the question
+tq16,6370,2,true,AI:Surya,set_timer is called with 0 by the netext library; maintainer suggests reporting upstream
+tq16,5161,0,false,AI:Surya,Not related to the question
+tq16,4827,0,false,AI:Surya,Not related to the question
+tq16,5646,0,false,AI:Surya,Not related to the question
+tq17,6357,2,true,AI:Surya,CJK characters in toast vanish where it overlaps an underlying widget border; ASCII unaffected; resize reproduces
+tq17,5085,0,false,AI:Surya,Not related to the question
+tq17,5646,0,false,AI:Surya,Not related to the question
+tq17,5438,0,false,AI:Surya,Not related to the question
+tq17,4018,0,false,AI:Surya,Not related to the question
+tq17,5024,0,false,AI:Surya,Not related to the question
+tq17,4489,0,false,AI:Surya,Not related to the question
+tq17,6735,1,false,AI:Surya,"Wide CJK characters lost by outline trimming, different component"
+tq17,5457,0,false,AI:Surya,Not related to the question
+tq17,4382,0,false,AI:Surya,Not related to the question
+tq18,6239,2,true,AI:Surya,Reported that colon alignment markers in the separator row are not applied (left/centre/right not honoured)
+tq18,6761,0,false,AI:Surya,Not related to the question
+tq18,4118,0,false,AI:Surya,Not related to the question
+tq18,4683,0,false,AI:Surya,Not related to the question
+tq18,4404,0,false,AI:Surya,Not related to the question
+tq18,6252,1,false,AI:Surya,Markdown table column widths issue found while investigating #6239
+tq18,6235,0,false,AI:Surya,Not related to the question
+tq19,6165,2,true,AI:Surya,Circular dependency via markdown-it-py[plugins] breaks Bazel; PR #6163 proposed to remove the cycle
+tq19,6749,0,false,AI:Surya,Not related to the question
+tq19,5101,0,false,AI:Surya,Not related to the question
+tq19,6448,0,false,AI:Surya,Not related to the question
+tq19,5596,0,false,AI:Surya,Not related to the question
+tq19,5251,0,false,AI:Surya,Not related to the question
+tq19,4500,0,false,AI:Surya,Not related to the question
+tq19,5716,0,false,AI:Surya,Not related to the question
+tq19,5744,0,false,AI:Surya,Not related to the question
+tq20,6064,2,true,AI:Surya,inline_no_clear + Input garbles output; commenters suspect terminal cursor is moved before screen contents are printed; regression bisected to 3b27d5a
+tq20,5016,0,false,AI:Surya,Not related to the question
+tq20,5040,1,false,AI:Surya,"Inline mode with inline_no_clear and exit(), different problem"
+tq20,4418,0,false,AI:Surya,Not related to the question
+tq20,5019,1,false,AI:Surya,"inline_no_clear regression in an older version, different problem"
+tq20,4779,0,false,AI:Surya,Not related to the question
+tq20,5559,0,false,AI:Surya,Not related to the question
+tq20,6671,0,false,AI:Surya,Not related to the question
+tq21,5955,2,true,AI:Surya,Screenshot/app.screen_stack omit Footer text but keep bar background; confirmed by another user
+tq21,6190,0,false,AI:Surya,Not related to the question
+tq21,5771,0,false,AI:Surya,Not related to the question
+tq21,4404,0,false,AI:Surya,Not related to the question
+tq21,5895,0,false,AI:Surya,Not related to the question
+tq21,4955,0,false,AI:Surya,Not related to the question
+tq21,5964,0,false,AI:Surya,Not related to the question
+tq21,4852,0,false,AI:Surya,Not related to the question
+tq21,4389,0,false,AI:Surya,Not related to the question
+tq22,5920,0,false,AI:Surya,Not related to the question
+tq22,6194,0,false,AI:Surya,Not related to the question
+tq22,5099,0,false,AI:Surya,Not related to the question
+tq22,4094,0,false,AI:Surya,Not related to the question
+tq22,5333,0,false,AI:Surya,Not related to the question
+tq22,4914,0,false,AI:Surya,Not related to the question
+tq22,5646,0,false,AI:Surya,Not related to the question
+tq22,5453,0,false,AI:Surya,Not related to the question
+tq22,5946,2,true,AI:Surya,RichLog crashes on Style(dim=True) with an 8-bit Color that has no triplet
+tq23,5149,0,false,AI:Surya,Not related to the question
+tq23,5134,0,false,AI:Surya,Not related to the question
+tq23,6408,0,false,AI:Surya,Not related to the question
+tq23,5468,0,false,AI:Surya,Not related to the question
+tq23,5568,0,false,AI:Surya,Not related to the question
+tq23,5917,2,true,AI:Surya,Input with valid_empty=False is valid with content but not invalidated when content is deleted; closed after discussion in #5909
+tq23,5493,0,false,AI:Surya,Not related to the question
+tq23,4413,1,false,AI:Surya,"Validator behaviour on empty Input, different problem"
+tq23,6761,0,false,AI:Surya,Not related to the question
+tq23,5651,0,false,AI:Surya,Not related to the question
+tq24,5908,2,true,AI:Surya,Maintainer: expected behaviour; the screens guide explains returning data from screens
+tq24,5596,0,false,AI:Surya,Not related to the question
+tq24,6792,0,false,AI:Surya,Not related to the question
+tq24,5474,0,false,AI:Surya,Not related to the question
+tq24,5007,0,false,AI:Surya,Not related to the question
+tq24,6600,0,false,AI:Surya,Not related to the question
+tq24,4884,0,false,AI:Surya,Not related to the question
+tq24,5010,0,false,AI:Surya,Not related to the question
+tq24,5143,0,false,AI:Surya,Not related to the question
+tq25,5954,0,false,AI:Surya,Not related to the question
+tq25,6443,0,false,AI:Surya,Not related to the question
+tq25,6150,0,false,AI:Surya,Not related to the question
+tq25,4778,0,false,AI:Surya,Not related to the question
+tq25,6783,0,false,AI:Surya,Not related to the question
+tq25,5895,2,true,AI:Surya,"A terminal cell is about twice as tall as wide; horizontal scrollbar is already 1 cell tall, vertical defaults to 2 wide"
+tq25,5284,0,false,AI:Surya,Not related to the question
+tq25,5255,0,false,AI:Surya,Not related to the question
+tq25,5407,0,false,AI:Surya,Not related to the question
+tq26,5894,2,true,AI:Surya,Extraneous line in the Windows driver enables mouse support when it should not; PR #6018 removes it
+tq26,4418,1,false,AI:Surya,"Mouse-movement sequences leaking to the terminal at shutdown, different cause"
+tq26,5918,0,false,AI:Surya,Not related to the question
+tq26,6295,1,false,AI:Surya,"Windows mouse input stops working, different problem"
+tq26,6713,1,false,AI:Surya,"WebDriver ignores mouse=False, a different driver with the same contract"
+tq26,5149,0,false,AI:Surya,Not related to the question
+tq26,5380,0,false,AI:Surya,Not related to the question
+tq27,4263,0,false,AI:Surya,Not related to the question
+tq27,6780,0,false,AI:Surya,Not related to the question
+tq27,4696,1,false,AI:Surya,"Quickly pushing/popping screens crashes, different problem"
+tq27,6772,0,false,AI:Surya,Not related to the question
+tq27,5049,0,false,AI:Surya,Not related to the question
+tq27,5892,2,true,AI:Surya,"App gets stuck after pushing a screen from a DescendantFocus handler; seen on 3.5.0 and 3.2.0, worked on 2.1.2"
+tq27,5899,2,true,AI:Surya,Same report carried over from the discussion (same versions); title names the diagnosis: Input should release the mouse when the screen changes
+tq27,4630,0,false,AI:Surya,Not related to the question
+tq28,6783,0,false,AI:Surya,Not related to the question
+tq28,6262,0,false,AI:Surya,Not related to the question
+tq28,6250,0,false,AI:Surya,Not related to the question
+tq28,4134,0,false,AI:Surya,Not related to the question
+tq28,5422,0,false,AI:Surya,Not related to the question
+tq28,5841,2,false,AI:Surya,"Reports the flicker (each character on its own line before collapsing) and a commenter confirms it, but gives no cause"
+tq28,6064,0,false,AI:Surya,Not related to the question
+tq28,5559,0,false,AI:Surya,Not related to the question
+tq28,5149,0,false,AI:Surya,Not related to the question
+tq28,4213,0,false,AI:Surya,Not related to the question
+tq29,6749,2,true,AI:Surya,"Default worker description builds a full repr() of arguments (cost); Worker later truncates to 1,000 chars, fixing the devtools crash (#5836)"
+tq29,4586,0,false,AI:Surya,Not related to the question
+tq29,4060,1,false,AI:Surya,"Devtools stuck because of very large print statements, related but different"
+tq29,5008,0,false,AI:Surya,Not related to the question
+tq29,4204,0,false,AI:Surya,Not related to the question
+tq29,5836,2,true,AI:Surya,"Logger uses the function signature as the worker description, causing a message-size error, freeze and websocket crash of the devtools connection"
+tq29,6737,0,false,AI:Surya,Not related to the question
+tq29,6578,0,false,AI:Surya,Not related to the question
+tq30,5811,2,true,AI:Surya,Changing Input value does not update cursor position; with a shorter value the cursor can be invalid and seem to disappear
+tq30,5457,0,false,AI:Surya,Not related to the question
+tq30,5559,0,false,AI:Surya,Not related to the question
+tq30,6234,0,false,AI:Surya,Not related to the question
+tq30,6761,0,false,AI:Surya,Not related to the question
+tq30,5149,0,false,AI:Surya,Not related to the question
+tq30,4823,0,false,AI:Surya,Not related to the question
+tq30,4145,0,false,AI:Surya,Not related to the question
+tq30,6064,0,false,AI:Surya,Not related to the question
+tq31,6804,1,false,AI:Surya,Anchor: shows pop(index) only; no recursive argument is mentioned
+tq31,5163,0,false,AI:Surya,Not related to the question
+tq31,5353,0,false,AI:Surya,Not related to the question
+tq31,4260,0,false,AI:Surya,Not related to the question
+tq31,6300,0,false,AI:Surya,Not related to the question
+tq31,5416,0,false,AI:Surya,Not related to the question
+tq31,5114,1,false,AI:Surya,pop/remove_items on ListView; no such argument
+tq31,4454,0,false,AI:Surya,Not related to the question
+tq32,6792,0,false,AI:Surya,Not related to the question
+tq32,4056,0,false,AI:Surya,Not related to the question
+tq32,6799,1,false,AI:Surya,Anchor: describes the exit hang; no timeout setting exists in the text
+tq32,4325,0,false,AI:Surya,Not related to the question
+tq32,4208,0,false,AI:Surya,Not related to the question
+tq32,5523,0,false,AI:Surya,Not related to the question
+tq32,4122,0,false,AI:Surya,Not related to the question
+tq32,4899,0,false,AI:Surya,Not related to the question
+tq32,5969,0,false,AI:Surya,Not related to the question
+tq33,5395,0,false,AI:Surya,Not related to the question
+tq33,4382,0,false,AI:Surya,Not related to the question
+tq33,6417,1,false,AI:Surya,"Kitty keyboard protocol support, no such argument"
+tq33,6757,1,false,AI:Surya,Anchor: Kitty Shift handling and TEXTUAL_DISABLE_KITTY_KEY; no kitty_keys argument mentioned
+tq33,6753,0,false,AI:Surya,Not related to the question
+tq33,6074,1,false,AI:Surya,"Kitty keyboard protocol enhancement flags, no such argument"
+tq33,6192,0,false,AI:Surya,Not related to the question
+tq33,6242,0,false,AI:Surya,Not related to the question
+tq33,5412,0,false,AI:Surya,Not related to the question
+tq34,6382,0,false,AI:Surya,Not related to the question
+tq34,4310,0,false,AI:Surya,Not related to the question
+tq34,6155,0,false,AI:Surya,Not related to the question
+tq34,6779,0,false,AI:Surya,Not related to the question
+tq34,5523,0,false,AI:Surya,Not related to the question
+tq34,6677,1,false,AI:Surya,Anchor: anchor release/restore behaviour; no tolerance property mentioned
+tq34,6797,1,false,AI:Surya,Another anchored-container bug; no such property
+tq34,6652,1,false,AI:Surya,Another anchored-container bug; no such property
+tq34,5671,1,false,AI:Surya,Pinning a VerticalScroll to the bottom; no tolerance property
+tq34,6639,0,false,AI:Surya,Not related to the question
+tq35,6578,1,false,AI:Surya,Anchor: pop_screen hang waiting for child widgets; no force_dismiss argument exists in the text
+tq35,6799,0,false,AI:Surya,Not related to the question
+tq35,4258,0,false,AI:Surya,Not related to the question
+tq35,6642,0,false,AI:Surya,Not related to the question
+tq35,5009,0,false,AI:Surya,Not related to the question
+tq35,4884,0,false,AI:Surya,Not related to the question
+tq35,6600,1,false,AI:Surya,dismiss() hang with pop_screen; no force_dismiss argument
+tq35,5512,0,false,AI:Surya,Not related to the question
+tq35,4656,0,false,AI:Surya,Not related to the question
+tq35,5908,0,false,AI:Surya,Not related to the question
+tq35,5596,1,false,AI:Surya,Awaiting screen management deadlock; no force_dismiss argument
+tq35,4668,1,false,AI:Surya,"Closing dialogs fast times out waiting for widgets; mentions CLOSE_TIMEOUT, not force_dismiss"
+tq36,6252,1,false,AI:Surya,"Markdown table column widths, no table_align option"
+tq36,6083,0,false,AI:Surya,Not related to the question
+tq36,4683,0,false,AI:Surya,Not related to the question
+tq36,6239,1,false,AI:Surya,Anchor: alignment markers not honoured; no table_align option mentioned
+tq36,4404,0,false,AI:Surya,Not related to the question
+tq36,5366,0,false,AI:Surya,Not related to the question
+tq36,6597,0,false,AI:Surya,Not related to the question
+tq36,4566,0,false,AI:Surya,Not related to the question
+tq37,5452,0,false,AI:Surya,Not related to the question
+tq37,5601,0,false,AI:Surya,Not related to the question
+tq37,4883,0,false,AI:Surya,Not related to the question
+tq37,5818,0,false,AI:Surya,Not related to the question
+tq37,5385,0,false,AI:Surya,Not related to the question
+tq37,5019,1,false,AI:Surya,"Mentions the real inline_no_clear option, not inline_clear_cursor"
+tq37,6064,1,false,AI:Surya,Anchor: inline_no_clear with Input; no inline_clear_cursor argument in the text
+tq37,5017,0,false,AI:Surya,Not related to the question
+tq37,6642,0,false,AI:Surya,Not related to the question
+tq37,6085,0,false,AI:Surya,Not related to the question
+tq38,6749,1,false,AI:Surya,"Closest real behaviour: description built from repr, Worker truncates to 1,000 chars, description= parameter; no description_limit option"
+tq38,5262,0,false,AI:Surya,Not related to the question
+tq38,5746,0,false,AI:Surya,Not related to the question
+tq38,4586,0,false,AI:Surya,Not related to the question
+tq38,4734,0,false,AI:Surya,Not related to the question
+tq38,5836,1,false,AI:Surya,Anchor: large worker arguments in description; no description_limit option mentioned
+tq38,4431,0,false,AI:Surya,Not related to the question
+tq38,6731,0,false,AI:Surya,Not related to the question
+tq39,4119,0,false,AI:Surya,Not related to the question
+tq39,6417,0,false,AI:Surya,Not related to the question
+tq39,6337,1,false,AI:Surya,"RichLog.write argument bug, no strict_styles flag"
+tq39,6713,0,false,AI:Surya,Not related to the question
+tq39,4382,0,false,AI:Surya,Not related to the question
+tq39,5946,1,false,AI:Surya,Anchor: RichLog crash with dim 8-bit colour; no strict_styles flag mentioned
+tq39,4981,1,false,AI:Surya,"RichLog.write width argument not respected, no strict_styles flag"
+tq39,5870,0,false,AI:Surya,Not related to the question
+tq39,4447,0,false,AI:Surya,Not related to the question
+tq40,6783,1,false,AI:Surya,Anchor: Resize/Show events missing for new widgets; no eager_resize attribute mentioned
+tq40,4096,0,false,AI:Surya,Not related to the question
+tq40,6775,0,false,AI:Surya,Not related to the question
+tq40,5870,0,false,AI:Surya,Not related to the question
+tq40,6803,0,false,AI:Surya,Not related to the question
+tq40,5024,1,false,AI:Surya,"New widgets not receiving Show/Resize events, no eager_resize attribute"
+tq40,4835,0,false,AI:Surya,Not related to the question
+tq40,5147,0,false,AI:Surya,Not related to the question
+tq40,5284,0,false,AI:Surya,Not related to the question
