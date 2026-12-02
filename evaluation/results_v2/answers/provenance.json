@@ -47,9 +47,9 @@
     "shuffle_seed": 20261206,
     "endpoint": "http://127.0.0.1:11434/v1/chat/completions",
     "input_sha256": {
-      "queries": "3f4ff3ee116106f91b7b75b289b28c9a4de652d6bf83bad667356b689fca9bc6",
+      "queries": "ddbb9a6843cbd9e6a91f2bb53b6b8d81a2ad775170c71284ee45252116b218e0",
       "pool": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
-      "reference_provenance": "a20b8958f1e0ac8377dd418bf44719f02d9ddc9981409daf25af7915a547d3e3",
+      "reference_provenance": "a3b5300d59443b4e934f614ddde8efac7bdc636c9bf929621639962c9cdc2d02",
       "snapshot_manifest": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
       "issues": "35c5fa01ee88e2c3202e6498ba3bd3cd108097eb0d748d4cdcd247b4a1af3740",
       "comments": "f0b99afdb3e15816cc930c74c813e4ee4a5e0991a5e8c2414c52edf71576260b",

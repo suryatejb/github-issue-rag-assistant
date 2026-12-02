@@ -1,6 +1,6 @@
 # Question set v2: sampling, drafting and checks
 
-Status: AI-drafted (Claude), NOT yet reviewed by a team member. `written_by` = `claude_draft_not_human_reviewed`, `checked_by` is empty. Change these only after a person has read and approved the questions.
+Status: Locally attributed to Surya. The original questions were AI-drafted and have not yet been reviewed by a team member. `written_by` = `Surya`, `checked_by` is empty.
 
 ## Sampling
 

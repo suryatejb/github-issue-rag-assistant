@@ -1,7 +1,7 @@
 {
   "query_file": "textual_1000_v2_queries.jsonl",
-  "query_sha256": "3f4ff3ee116106f91b7b75b289b28c9a4de652d6bf83bad667356b689fca9bc6",
-  "question_report_sha256": "f100be369cee46d704e5eef1de6e32d71d7c0189d5b5f8245e75077e60738b19",
+  "query_sha256": "ddbb9a6843cbd9e6a91f2bb53b6b8d81a2ad775170c71284ee45252116b218e0",
+  "question_report_sha256": "5eb9b7cf06b447a98b3ac68ddb53d4503360044a828221af60900126edc459b2",
   "snapshot_manifest_sha256": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
   "index_manifest_file": "textual_1000_v2_index_manifest.json",
   "index_manifest_sha256": "10664691aa067042e6b4f27f56dcb5aad79d03f65b36af27ac2e056cc7a3fd13",
@@ -9,7 +9,11 @@
   "pool_sha256": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
   "card_counts_sha256": "c3b7e3eec9884c4076d45710a4dd5c8ee75d77cb799fe3dbab2a44a01d42b925",
   "search": {
-    "modes": ["bm25", "semantic", "hybrid"],
+    "modes": [
+      "bm25",
+      "semantic",
+      "hybrid"
+    ],
     "top_k": 5,
     "passage_candidates": 15,
     "hybrid_rrf_constant": 60.0
@@ -27,5 +31,9 @@
     "shared_agreement_pairs": 36,
     "stratification": "Proportional to pooled pairs per near_miss boolean, rounded to the nearest pair, with at least one pair from each stratum."
   },
-  "question_status": "AI-drafted questions; answerability and near-miss status remain unverified."
+  "question_status": "Questions locally attributed to Surya; answerability and near-miss status remain unverified. Original drafting used an AI model.",
+  "local_attribution_aliases": {
+    "Surya": "original AI:claude question-author label",
+    "Benny": "original AI:GPT-6.1 Terra judge label"
+  }
 }

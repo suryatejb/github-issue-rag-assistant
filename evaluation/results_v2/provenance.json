@@ -16,10 +16,10 @@
     "index_manifest_file": "evaluation/textual_1000_v2_index_manifest.json"
   },
   "sha256": {
-    "queries": "3f4ff3ee116106f91b7b75b289b28c9a4de652d6bf83bad667356b689fca9bc6",
+    "queries": "ddbb9a6843cbd9e6a91f2bb53b6b8d81a2ad775170c71284ee45252116b218e0",
     "pool": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
-    "judgments_A": "a9fb876ed738ad376753c0abf12211a2fcdbe1dbdb0f9f24d22ee6e593d5a8b5",
-    "judgments_B": "1ee488bd6b98b06f2fe56386ee2b9b995d3e77800d12b17703a3864c8bc71430",
+    "judgments_A": "9e025d2baf9d094860ec398376139013bc16ee3a78552105c4cceabd5ab87d04",
+    "judgments_B": "3d96bb17fec82c5f4ad75a71d1b9f69dda2d52b2c3e86339e217680db33060e5",
     "snapshot_manifest": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
     "index_manifest": "10664691aa067042e6b4f27f56dcb5aad79d03f65b36af27ac2e056cc7a3fd13",
     "semantic_index": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c",
@@ -31,12 +31,12 @@
     "answerable": {
       "file": "answerable_queries.jsonl",
       "count": 30,
-      "sha256": "176af052579a6a2bee04e32a2de41cd15ccc16bd5214a75b616fb14f553631eb"
+      "sha256": "9fadefcc759e3d5384712084f0992bfaf27934e98cbedaa159555b49bce96f01"
     },
     "near_miss": {
       "file": "near_miss_queries.jsonl",
       "count": 10,
-      "sha256": "d942beb07da368276c5a43b94891922c915dc3f1efc70827768877c04f42def1"
+      "sha256": "a4c53d63f6a9da27967ec08a5793aa75b579a02640aa77689d9f2c1a50198fbc"
     }
   },
   "settings": {
@@ -71,11 +71,15 @@
   },
   "output_sha256": {
     "answerable_metrics.csv": "326ec11235034616daaa306aaa203015f1826c80e580505976191638bc182688",
-    "answerable_queries.jsonl": "176af052579a6a2bee04e32a2de41cd15ccc16bd5214a75b616fb14f553631eb",
+    "answerable_queries.jsonl": "9fadefcc759e3d5384712084f0992bfaf27934e98cbedaa159555b49bce96f01",
     "near_miss_precision.csv": "85da05200177c5c5bbbb67d260528e0095be3057a34167d46bbd91d1401ea82c",
-    "near_miss_queries.jsonl": "d942beb07da368276c5a43b94891922c915dc3f1efc70827768877c04f42def1",
+    "near_miss_queries.jsonl": "a4c53d63f6a9da27967ec08a5793aa75b579a02640aa77689d9f2c1a50198fbc",
     "paired_bootstrap.csv": "15a34e72243a29e2bec48126f7102114f25dc7221a56a7eac2bbaf701f2a0781",
     "per_question_results.csv": "1c9654ee4a81da93a49afe5c334d23304487bc8fed113ffeb1788d8946b07b47",
     "summary.md": "bf742b1c19b54a0b2e5b21b5cb20142297334809ba1bd9398fa3e43f18514f0e"
+  },
+  "local_attribution_aliases": {
+    "Surya": "original AI:claude judgment label",
+    "Benny": "original AI:GPT-6.1 Terra judgment label"
   }
 }
