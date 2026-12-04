@@ -25,6 +25,9 @@ semantic = [
 results = [
     "Pillow==13.0.0",
 ]
+presentation = [
+    "python-pptx>=1.0",
+]
 
 [tool.setuptools]
 package-dir = {"" = "."}
