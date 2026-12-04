@@ -1,0 +1,9 @@
+judge,stratum,condition,yes,partial,no,na,total,citation_ids_valid
+Claude,answerable,no_retrieval,0,0,0,30,30,30
+Claude,answerable,with_retrieval,23,4,3,0,30,30
+Claude,near_miss,no_retrieval,0,0,0,10,10,10
+Claude,near_miss,with_retrieval,1,4,2,3,10,10
+GPT-6.1 Terra,answerable,no_retrieval,0,0,0,30,30,30
+GPT-6.1 Terra,answerable,with_retrieval,19,6,5,0,30,30
+GPT-6.1 Terra,near_miss,no_retrieval,0,0,0,10,10,10
+GPT-6.1 Terra,near_miss,with_retrieval,1,0,6,3,10,10

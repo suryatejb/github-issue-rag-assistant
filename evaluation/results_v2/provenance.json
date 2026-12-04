@@ -1,0 +1,85 @@
+{
+  "task": "Textual v2 retrieval metrics under two judgment sets",
+  "git_commit": "fd8faf73890f4728e697d2bd53306c797935346e",
+  "git_commit_role": "base revision before the evaluator CLI/test additions and results commit",
+  "modified_code_sha256": {
+    "scripts/evaluate.py": "05cb21cfd0bc66001dd9ed7c17ee0e84187197973d6c42ca34286c712834b82e",
+    "tests/test_evaluate.py": "7715798b81cfb0cc77eb6a174f843516fd91b10d60ab7f2d7ef45bb1bd9cce55"
+  },
+  "input_files": {
+    "queries": "evaluation/textual_1000_v2_queries.jsonl",
+    "pool": "evaluation/textual_1000_v2_pool.csv",
+    "judgments_A": "evaluation/textual_1000_v2_ai_judgments.csv",
+    "judgments_B": "evaluation/textual_1000_v2_judgments_secondjudge_override.csv",
+    "snapshot_root": "data/derived_snapshots/Textualize_textual/20261130T221009.709454Z-minilm-l6-v2-255",
+    "snapshot_manifest_sha256_expected": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
+    "index_manifest_file": "evaluation/textual_1000_v2_index_manifest.json"
+  },
+  "sha256": {
+    "queries": "ddbb9a6843cbd9e6a91f2bb53b6b8d81a2ad775170c71284ee45252116b218e0",
+    "pool": "d10cf0fdb7c76816b392523a540e35ef24e9304a6728f3d71105f393e5cee176",
+    "judgments_A": "9e025d2baf9d094860ec398376139013bc16ee3a78552105c4cceabd5ab87d04",
+    "judgments_B": "3d96bb17fec82c5f4ad75a71d1b9f69dda2d52b2c3e86339e217680db33060e5",
+    "snapshot_manifest": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
+    "index_manifest": "10664691aa067042e6b4f27f56dcb5aad79d03f65b36af27ac2e056cc7a3fd13",
+    "semantic_index": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c",
+    "snapshot_issues": "35c5fa01ee88e2c3202e6498ba3bd3cd108097eb0d748d4cdcd247b4a1af3740",
+    "snapshot_comments": "f0b99afdb3e15816cc930c74c813e4ee4a5e0991a5e8c2414c52edf71576260b",
+    "snapshot_passages": "c766d0dfdd87d43f6a1b9103c6aca0bc37e533d0cf3b1ce00ad7081ea921ab54"
+  },
+  "derived_query_files": {
+    "answerable": {
+      "file": "answerable_queries.jsonl",
+      "count": 30,
+      "sha256": "9fadefcc759e3d5384712084f0992bfaf27934e98cbedaa159555b49bce96f01"
+    },
+    "near_miss": {
+      "file": "near_miss_queries.jsonl",
+      "count": 10,
+      "sha256": "a4c53d63f6a9da27967ec08a5793aa75b579a02640aa77689d9f2c1a50198fbc"
+    }
+  },
+  "settings": {
+    "modes": [
+      "bm25",
+      "semantic",
+      "hybrid"
+    ],
+    "top_k": 5,
+    "passage_candidates": 15,
+    "hybrid_rrf_constant": 60.0,
+    "answerable_queries": 30,
+    "near_miss_queries": 10,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261206,
+    "bootstrap_interval": "paired percentile 2.5%-97.5% with linear interpolation"
+  },
+  "validation": {
+    "pool_pairs": 354,
+    "judgments_A_exact_pool_coverage": true,
+    "judgments_B_exact_pool_coverage": true,
+    "near_miss_has_no_grade_2": true,
+    "answerable_unjudged_items": 0,
+    "near_miss_unjudged_items": 0,
+    "retrieved_results_per_query_mode": 5,
+    "per_query_aggregate_crosscheck": "nDCG@5 and Success@5 reproduce aggregate metrics within 0.000051"
+  },
+  "test_results": {
+    "focused_evaluator_tests": "12 passed",
+    "full_test_suite_project_virtual_environment": "63 passed in 4.61s",
+    "system_python_attempt": "55 passed, 1 skipped, 7 failed because langgraph was unavailable; superseded by project virtual-environment run"
+  },
+  "output_sha256": {
+    "answerable_metrics.csv": "326ec11235034616daaa306aaa203015f1826c80e580505976191638bc182688",
+    "answerable_queries.jsonl": "9fadefcc759e3d5384712084f0992bfaf27934e98cbedaa159555b49bce96f01",
+    "near_miss_precision.csv": "85da05200177c5c5bbbb67d260528e0095be3057a34167d46bbd91d1401ea82c",
+    "near_miss_queries.jsonl": "a4c53d63f6a9da27967ec08a5793aa75b579a02640aa77689d9f2c1a50198fbc",
+    "paired_bootstrap.csv": "15a34e72243a29e2bec48126f7102114f25dc7221a56a7eac2bbaf701f2a0781",
+    "per_question_results.csv": "1c9654ee4a81da93a49afe5c334d23304487bc8fed113ffeb1788d8946b07b47",
+    "summary.md": "bf742b1c19b54a0b2e5b21b5cb20142297334809ba1bd9398fa3e43f18514f0e"
+  },
+  "local_attribution_aliases": {
+    "Surya": "original AI:claude judgment label",
+    "Benny": "original AI:GPT-6.1 Terra judgment label"
+  }
+}

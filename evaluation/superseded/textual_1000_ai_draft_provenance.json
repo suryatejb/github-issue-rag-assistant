@@ -1,0 +1,305 @@
+{
+  "pool_sha256": "ebebecc3c72369493ca8e8b49c6b9831c66dbe7078ef23094522164f5c2e42b3",
+  "queries_sha256": "ab517b00abdb380f279c4aa66e549f33d74967db402cdc1b9b596750e900c5fa",
+  "passages_sha256": "c766d0dfdd87d43f6a1b9103c6aca0bc37e533d0cf3b1ce00ad7081ea921ab54",
+  "model": "qwen3:8b",
+  "model_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "prompt_version": "excerpt-relevance-v1",
+  "num_ctx": 4096,
+  "temperature": 0,
+  "max_excerpt_characters": 500,
+  "snapshot_manifest_sha256": "c020b05ad33e66d24dec6b6f335d17266e47b0ba733bc56d36e9a2a554391373",
+  "semantic_index_sha256": "431065724d478e532710c357ad7e69d3b8ee3b995644b62a60eb104a2c1cf08c",
+  "judgments_sha256": "170fcae388661df32c4dd70e641f76c97858e2d451cefa9992c87bded75249a5",
+  "query_count": 40,
+  "pool_pair_count": 343,
+  "prompt_instruction": "Assess ONLY the given excerpts against the question, not outside knowledge. Each item is an excerpt from one issue; other issue text is unavailable. Use relevance 0 for unrelated or misleading, 1 for related but no useful answer evidence, 2 for useful evidence addressing the question. supports_answer must be true only for grade 2. Do not assume a proposed feature exists just because a related bug is discussed. Return each issue_number exactly once. Explain each grade in at most 12 words. Do not assume that missing information in an excerpt is absent from the whole issue.\n",
+  "prompt_input": "Append 'Question: ' and the question, then 'Items: ' and JSON array of issue_number, title and first 500 passage characters.",
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "issue_number": {
+              "type": "integer"
+            },
+            "relevance": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "supports_answer": {
+              "type": "boolean"
+            },
+            "rationale": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "issue_number",
+            "relevance",
+            "supports_answer",
+            "rationale"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "additionalProperties": false
+  },
+  "max_output_tokens": 1400,
+  "think": false,
+  "usage_note": "Per-query token totals cover successful batches; rejected batches are not included.",
+  "per_query_usage": [
+    {
+      "query_id": "td01",
+      "prompt_tokens": 1671,
+      "output_tokens": 439,
+      "completed_at_utc": "2026-12-01T03:08:45.623515+00:00"
+    },
+    {
+      "query_id": "td02",
+      "prompt_tokens": 1451,
+      "output_tokens": 382,
+      "completed_at_utc": "2026-12-01T03:10:13.717908+00:00"
+    },
+    {
+      "query_id": "td03",
+      "prompt_tokens": 1817,
+      "output_tokens": 386,
+      "completed_at_utc": "2026-12-01T03:10:40.356518+00:00"
+    },
+    {
+      "query_id": "td04",
+      "prompt_tokens": 1260,
+      "output_tokens": 361,
+      "completed_at_utc": "2026-12-01T03:11:02.816176+00:00"
+    },
+    {
+      "query_id": "td05",
+      "prompt_tokens": 1344,
+      "output_tokens": 345,
+      "completed_at_utc": "2026-12-01T03:11:24.181743+00:00"
+    },
+    {
+      "query_id": "td06",
+      "prompt_tokens": 1393,
+      "output_tokens": 459,
+      "completed_at_utc": "2026-12-01T03:11:52.678996+00:00"
+    },
+    {
+      "query_id": "td07",
+      "prompt_tokens": 1407,
+      "output_tokens": 382,
+      "completed_at_utc": "2026-12-01T03:12:16.492055+00:00"
+    },
+    {
+      "query_id": "td08",
+      "prompt_tokens": 1327,
+      "output_tokens": 325,
+      "completed_at_utc": "2026-12-01T03:12:36.690688+00:00"
+    },
+    {
+      "query_id": "td09",
+      "prompt_tokens": 1508,
+      "output_tokens": 372,
+      "completed_at_utc": "2026-12-01T03:13:00.426971+00:00"
+    },
+    {
+      "query_id": "td10",
+      "prompt_tokens": 1227,
+      "output_tokens": 351,
+      "completed_at_utc": "2026-12-01T03:13:22.321190+00:00"
+    },
+    {
+      "query_id": "td11",
+      "prompt_tokens": 1488,
+      "output_tokens": 385,
+      "completed_at_utc": "2026-12-01T03:13:46.985613+00:00"
+    },
+    {
+      "query_id": "td12",
+      "prompt_tokens": 1479,
+      "output_tokens": 384,
+      "completed_at_utc": "2026-12-01T03:14:11.354190+00:00"
+    },
+    {
+      "query_id": "td13",
+      "prompt_tokens": 1605,
+      "output_tokens": 387,
+      "completed_at_utc": "2026-12-01T03:16:50.030000+00:00"
+    },
+    {
+      "query_id": "td14",
+      "prompt_tokens": 1390,
+      "output_tokens": 402,
+      "completed_at_utc": "2026-12-01T03:17:15.049582+00:00"
+    },
+    {
+      "query_id": "td15",
+      "prompt_tokens": 1248,
+      "output_tokens": 374,
+      "completed_at_utc": "2026-12-01T03:17:37.897299+00:00"
+    },
+    {
+      "query_id": "td16",
+      "prompt_tokens": 1260,
+      "output_tokens": 323,
+      "completed_at_utc": "2026-12-01T03:17:58.511510+00:00"
+    },
+    {
+      "query_id": "td17",
+      "prompt_tokens": 1308,
+      "output_tokens": 330,
+      "completed_at_utc": "2026-12-01T03:18:19.515759+00:00"
+    },
+    {
+      "query_id": "td18",
+      "prompt_tokens": 1128,
+      "output_tokens": 298,
+      "completed_at_utc": "2026-12-01T03:18:37.308649+00:00"
+    },
+    {
+      "query_id": "td19",
+      "prompt_tokens": 1539,
+      "output_tokens": 373,
+      "completed_at_utc": "2026-12-01T03:19:00.142942+00:00"
+    },
+    {
+      "query_id": "td20",
+      "prompt_tokens": 1266,
+      "output_tokens": 362,
+      "completed_at_utc": "2026-12-01T03:19:21.361255+00:00"
+    },
+    {
+      "query_id": "td21",
+      "prompt_tokens": 1086,
+      "output_tokens": 265,
+      "completed_at_utc": "2026-12-01T03:19:37.160883+00:00"
+    },
+    {
+      "query_id": "td22",
+      "prompt_tokens": 1312,
+      "output_tokens": 378,
+      "completed_at_utc": "2026-12-01T03:19:59.592001+00:00"
+    },
+    {
+      "query_id": "td23",
+      "prompt_tokens": 1368,
+      "output_tokens": 280,
+      "completed_at_utc": "2026-12-01T03:20:17.190191+00:00"
+    },
+    {
+      "query_id": "td24",
+      "prompt_tokens": 1278,
+      "output_tokens": 358,
+      "completed_at_utc": "2026-12-01T03:20:38.362551+00:00"
+    },
+    {
+      "query_id": "td25",
+      "prompt_tokens": 1538,
+      "output_tokens": 392,
+      "completed_at_utc": "2026-12-01T03:21:03.299505+00:00"
+    },
+    {
+      "query_id": "td26",
+      "prompt_tokens": 1514,
+      "output_tokens": 399,
+      "completed_at_utc": "2026-12-01T03:21:27.645718+00:00"
+    },
+    {
+      "query_id": "td27",
+      "prompt_tokens": 1590,
+      "output_tokens": 376,
+      "completed_at_utc": "2026-12-01T03:21:51.121888+00:00"
+    },
+    {
+      "query_id": "td28",
+      "prompt_tokens": 1495,
+      "output_tokens": 432,
+      "completed_at_utc": "2026-12-01T03:22:17.394970+00:00"
+    },
+    {
+      "query_id": "td29",
+      "prompt_tokens": 1088,
+      "output_tokens": 315,
+      "completed_at_utc": "2026-12-01T03:22:36.203898+00:00"
+    },
+    {
+      "query_id": "td30",
+      "prompt_tokens": 1541,
+      "output_tokens": 431,
+      "completed_at_utc": "2026-12-01T03:23:02.566032+00:00"
+    },
+    {
+      "query_id": "td31",
+      "prompt_tokens": 1223,
+      "output_tokens": 367,
+      "completed_at_utc": "2026-12-01T03:23:23.989957+00:00"
+    },
+    {
+      "query_id": "td32",
+      "prompt_tokens": 1319,
+      "output_tokens": 342,
+      "completed_at_utc": "2026-12-01T03:23:44.283131+00:00"
+    },
+    {
+      "query_id": "td33",
+      "prompt_tokens": 1333,
+      "output_tokens": 360,
+      "completed_at_utc": "2026-12-01T03:24:05.582469+00:00"
+    },
+    {
+      "query_id": "td34",
+      "prompt_tokens": 1271,
+      "output_tokens": 401,
+      "completed_at_utc": "2026-12-01T03:24:29.030152+00:00"
+    },
+    {
+      "query_id": "td35",
+      "prompt_tokens": 1488,
+      "output_tokens": 414,
+      "completed_at_utc": "2026-12-01T03:24:54.098858+00:00"
+    },
+    {
+      "query_id": "td36",
+      "prompt_tokens": 1384,
+      "output_tokens": 345,
+      "completed_at_utc": "2026-12-01T03:57:23.099518+00:00"
+    },
+    {
+      "query_id": "td37",
+      "prompt_tokens": 1691,
+      "output_tokens": 447,
+      "completed_at_utc": "2026-12-01T03:59:22.660701+00:00"
+    },
+    {
+      "query_id": "td38",
+      "prompt_tokens": 1166,
+      "output_tokens": 363,
+      "completed_at_utc": "2026-12-01T04:00:10.976105+00:00"
+    },
+    {
+      "query_id": "td39",
+      "prompt_tokens": 1305,
+      "output_tokens": 318,
+      "completed_at_utc": "2026-12-01T04:00:57.212491+00:00"
+    },
+    {
+      "query_id": "td40",
+      "prompt_tokens": 1127,
+      "output_tokens": 351,
+      "completed_at_utc": "2026-12-01T04:01:43.137414+00:00"
+    }
+  ],
+  "warning": "AI-generated excerpt-only drafts, not independent human judgments; never treat as final metrics."
+}

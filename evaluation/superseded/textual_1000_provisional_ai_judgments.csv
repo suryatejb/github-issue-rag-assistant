@@ -1,0 +1,344 @@
+query_id,issue_number,relevance,supports_answer,judge,notes,matched_passage_id,excerpt_characters,excerpt_truncated
+td01,6804,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains the bug where `ListView.pop(index)` removes nested items instead of direct children.,issue-6804-body#c1,500,true
+td01,6363,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-6363-body#c2,500,true
+td01,4825,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-4825-body#c1,500,true
+td01,4738,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-4738-body#c1,500,true
+td01,6614,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-6614-body#c1,500,true
+td01,5114,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Related to `pop` on `ListView` but does not address nested list removal specifically.,issue-5114-body#c1,500,true
+td01,5416,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-5416-body#c3,106,false
+td01,4735,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-4735-body,416,false
+td01,4260,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,issue-4260-body,272,false
+td01,4364,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to nested list removal or `pop` behavior.,comment-2027989932#c1,500,true
+td02,6797,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly discusses scrollbar thumb not repainted when terminal gets shorter.,issue-6797-body#c1,500,true
+td02,6613,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about scrollbars in ModalScreen, not anchored containers.",comment-4885139688#c1,500,true
+td02,6652,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Describes negative scroll offset when content is shorter than viewport.,issue-6652-body#c3,500,true
+td02,6677,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses anchored scroll not restoring, not directly about scrollbar thumb behavior.",issue-6677-body#c1,500,true
+td02,6547,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about horizontal scrollbar thickness, not thumb behavior.",comment-4486974133#c1,500,true
+td02,4459,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to scrollbar thumb behavior in anchored containers.,issue-4459-body,500,true
+td02,5886,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about scrolling to end, not thumb behavior.",issue-5886-body,312,false
+td02,5895,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses scrollbar size, not thumb behavior in anchored containers.",comment-3006624096,478,false
+td02,4286,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to scrollbar thumb behavior in anchored containers.,issue-4286-body#c1,500,true
+td03,6792,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains tasks start in different order due to eager task factory not being installed in run_test(),issue-6792-body#c1,500,true
+td03,6766,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,issue-6766-body#c2,500,true
+td03,6692,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,comment-6535284606#c1,500,true
+td03,6600,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,issue-6600-body#c1,500,true
+td03,6793,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Related to message order but not specifically to run vs run_test,issue-6793-body#c4,500,true
+td03,4924,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,issue-4924-body#c7,252,false
+td03,4643,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,issue-4643-body#c3,500,true
+td03,4668,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,comment-2186463224#c6,500,true
+td03,4629,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to task order differences between run and run_test,issue-4629-body#c4,500,true
+td04,6788,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions ToastHolder being left behind by clear_notifications(),issue-6788-body#c1,500,true
+td04,6665,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,comment-6270996751#c3,360,false
+td04,5325,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,issue-5325-body,447,false
+td04,4447,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,comment-2077193164,122,false
+td04,4734,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,comment-2231074020,128,false
+td04,4899,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,issue-4899-body#c1,500,true
+td04,4607,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,comment-2150747777,234,false
+td04,4552,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,comment-2131284849#c1,500,true
+td04,6666,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to notifications or objects being left behind,issue-6666-body#c1,500,true
+td05,6784,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly describes the issue of scrolling off screen when expanding Collapsible and pressing Tab.,issue-6784-body#c1,500,true
+td05,6140,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Related to focusability but not the scrolling off screen issue.,issue-6140-body#c1,500,true
+td05,6791,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,issue-6791-body#c3,500,true
+td05,5284,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,comment-2498805037#c2,500,true
+td05,4885,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,issue-4885-body,500,true
+td05,4593,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,issue-4593-body,193,false
+td05,4459,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,issue-4459-body,500,true
+td05,4955,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Collapsible or Tab behavior causing off-screen focus.,comment-2346468740,335,false
+td06,6780,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the issue of a failed `go()` leaving the history out of step with the document shown.,issue-6780-body#c1,500,true
+td06,4257,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses replacing text and history, not directly related to MarkdownViewer navigation history with missing documents.",comment-1979530988,194,false
+td06,6789,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns table of contents numerals, not navigation history with missing documents.",issue-6789-body#c1,500,true
+td06,5491,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns number pad navigation, not MarkdownViewer history with missing documents.",comment-2610051659,212,false
+td06,4207,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns newline styles, not MarkdownViewer history with missing documents.",issue-4207-body,500,true
+td06,5421,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns finding ""active_app"", not MarkdownViewer history with missing documents.",comment-2558247873,101,false
+td06,5169,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns link behavior, not MarkdownViewer history with missing documents.",comment-2436160187,333,false
+td06,6786,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns anchor positioning, not MarkdownViewer history with missing documents.",issue-6786-body#c1,500,true
+td06,4301,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns TextArea undo behavior, not MarkdownViewer history with missing documents.",comment-2003612905,359,false
+td06,6039,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Concerns FileNotFoundError on markdown links, not MarkdownViewer history with missing documents.",issue-6039-body#c2,500,true
+td07,6776,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the ValueError for empty query in Matcher.,issue-6776-body#c1,500,true
+td07,4241,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses ValueError for empty 'active' tab, unrelated to fuzzy Matcher.",comment-1971438548#c2,500,true
+td07,5756,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses fuzzy finder functionality, not ValueError for empty query.",issue-5756-body,257,false
+td07,6775,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses Matcher case sensitivity, not empty query ValueError.",issue-6775-body#c1,500,true
+td07,5526,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses fuzzy matcher behavior, not ValueError for empty query.",issue-5526-body#c1,500,true
+td07,6774,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses highlight issues, not ValueError for empty query.",issue-6774-body#c1,500,true
+td07,4668,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses crash, unrelated to fuzzy Matcher or empty query.",comment-2185103392#c10,119,false
+td07,6445,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses DOMQuery behavior, unrelated to fuzzy Matcher.",issue-6445-body#c1,500,true
+td07,4927,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses matcher scoring, not ValueError for empty query.",comment-2307517117,295,false
+td08,6772,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains HelpPanel retains old help after app regains focus.,issue-6772-body#c1,500,true
+td08,4263,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Focus mechanism described but not directly related to HelpPanel issue.,comment-1981127501,379,false
+td08,6665,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Memory leak unrelated to HelpPanel behavior.,comment-6270996751#c3,360,false
+td08,5085,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Flicker issue unrelated to HelpPanel behavior.,comment-2392316585,500,true
+td08,6666,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Memory leak unrelated to HelpPanel behavior.,issue-6666-body#c3,500,true
+td08,5438,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unused Label issue unrelated to HelpPanel behavior.,issue-5438-body#c2,311,false
+td08,5436,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; HelpPanel layout issue unrelated to focus behavior.,issue-5436-body,500,true
+td08,5892,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; App focus issue unrelated to HelpPanel behavior.,issue-5892-body#c1,500,true
+td09,6768,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly describes the condition causing the AttributeError with disabled DataTable and empty row label.,issue-6768-body#c1,500,true
+td09,5028,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Related to DataTable but discusses a different AttributeError.,comment-2366524519#c1,500,true
+td09,6765,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Describes an AttributeError related to DataTable row label absence.,issue-6765-body#c1,500,true
+td09,4386,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,issue-4386-body#c1,500,true
+td09,4570,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,comment-2144386505#c10,500,true
+td09,4900,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,issue-4900-body,336,false
+td09,4410,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,issue-4410-body#c1,500,true
+td09,6189,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,comment-3453804790,500,true
+td09,6762,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the specific error or conditions described.,issue-6762-body#c1,500,true
+td10,6764,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly describes KeyError on Page Down with no space.,issue-6764-body#c1,500,true
+td10,5193,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses wrapping, not Page Down behavior.",issue-5193-body,329,false
+td10,4242,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to OptionList or Page Down.,comment-2002115645,159,false
+td10,4274,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to OptionList or Page Down.,comment-2002115822,159,false
+td10,4233,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to OptionList or Page Down.,issue-4233-body#c2,500,true
+td10,4021,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses scrolling but not Page Down behavior.,comment-1899172353,273,false
+td10,5418,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses wrapping, not Page Down behavior.",issue-5418-body,500,true
+td10,5161,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses content display, not Page Down behavior.",comment-2439992918,261,false
+td10,4531,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses scrolling, not Page Down behavior.",comment-2222683345,236,false
+td11,6759,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains rows stay truncated due to cache not being invalidated.,issue-6759-body#c1,500,true
+td11,6740,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Explains rows stay truncated to header width after reloading data.,issue-6740-body#c1,500,true
+td11,6777,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses column width issues but not related to row truncation after rebuilding.,issue-6777-body#c1,500,true
+td11,5354,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to row truncation or table rebuilding.,issue-5354-body,481,false
+td11,4470,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses column width issues but not related to row truncation after rebuilding.,issue-4470-body#c1,500,true
+td11,4286,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to row truncation or table rebuilding.,comment-1998006605,188,false
+td11,5093,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to row truncation or table rebuilding.,comment-2394976811#c1,500,true
+td11,5407,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to row truncation or table rebuilding.,comment-2574899559,436,false
+td11,6247,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses column resizing but not related to row truncation after rebuilding.,issue-6247-body#c1,500,true
+td12,6749,2,true,AI:qwen3:8b,"PROVISIONAL excerpt-only; Explains that full `repr()` is built before truncation, which may cause pauses.",issue-6749-body#c1,500,true
+td12,5503,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses shortcut issues unrelated to worker arguments.,comment-2648127624#c2,270,false
+td12,6381,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses Python GC gen2 pause but not related to worker arguments.,issue-6381-body#c1,500,true
+td12,6731,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses prevent() leaks unrelated to worker arguments.,issue-6731-body#c1,500,true
+td12,4928,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses DataTable issues unrelated to worker arguments.,issue-4928-body#c1,500,true
+td12,5759,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses test pause unrelated to worker arguments.,issue-5759-body,495,false
+td12,4060,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions large objects slowing things down but not directly related to worker arguments.,comment-1906971103#c1,500,true
+td12,5836,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions that large inputs cause message size errors and freeze the application.,issue-5836-body#c1,500,true
+td12,4404,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses table width issues unrelated to worker arguments.,comment-2053992538,254,false
+td13,6736,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains cache misses due to absolute cursor coordinate in keys.,issue-6736-body#c1,500,true
+td13,4597,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions cursor scrolling but no cache miss details.,issue-4597-body,148,false
+td13,5100,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to row-render or line-render cache misses.,issue-5100-body,423,false
+td13,6586,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache misses or cursor movement impact.,issue-6586-body#c1,500,true
+td13,5354,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Excerpt discusses outdated cursor documentation, not cache misses.",issue-5354-body,481,false
+td13,6740,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Excerpt discusses row truncation, not cache misses.",issue-6740-body#c1,500,true
+td13,4524,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Excerpt discusses cursor visibility, not cache misses.",issue-4524-body#c1,500,true
+td13,4470,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Excerpt discusses column width behavior, not cache misses.",comment-2116042162#c1,500,true
+td13,6759,2,true,AI:qwen3:8b,"PROVISIONAL excerpt-only; Excerpt directly mentions row/line caches not being invalidated, which relates to cache misses.",issue-6759-body#c1,500,true
+td14,6732,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; The bug describes LinuxDriver enabling SGR pixel mouse mode (1016) but not disabling it on exit.,issue-6732-body#c1,500,true
+td14,6250,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses keyboard protocol issues but not mouse modes.,comment-3578773325,321,false
+td14,4755,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses keybindings and actions but not mouse modes.,comment-2253117161,282,false
+td14,6074,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses Kitty keyboard protocol enhancements but not mouse modes.,issue-6074-body,500,true
+td14,4242,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses disabled widgets and mouse scrolling but not mouse modes.,issue-4242-body#c1,500,true
+td14,6713,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; WebDriver enables mouse reporting despite `mouse=False` in `App.run()`.,issue-6713-body#c7,500,true
+td14,5380,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions mouse support being disabled but no specific mode or timing.,comment-2539163117,230,false
+td14,6295,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses mouse input issues on Windows but not specific modes or timing.,comment-3688872255#c2,500,true
+td14,6192,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions Alt+<key> not working but no specific mode or timing.,comment-3481568934,203,false
+td15,6723,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions the display problem with Screen.refresh() and another widget's repaint.,issue-6723-body#c1,500,true
+td15,5854,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,comment-3953653951,203,false
+td15,4214,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,issue-4214-body#c1,500,true
+td15,6597,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,issue-6597-body,424,false
+td15,4586,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,issue-4586-body#c1,500,true
+td15,4630,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,comment-2185633347,500,true
+td15,4086,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Related to refresh but not specifically to the described display problem.,issue-4086-body,259,false
+td15,4835,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,comment-2267491260,154,false
+td15,5024,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to display problems or Screen.refresh().,comment-2371851325,80,false
+td16,6715,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the issue with clear_panes() and DuplicateIds when not awaited.,issue-6715-body#c1,500,true
+td16,5572,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about hidden panes, not DuplicateIds or clear_panes() behavior.",issue-5572-body#c1,500,true
+td16,4461,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Unrelated to tab panes, clear_panes(), or DuplicateIds.",issue-4461-body#c2,500,true
+td16,4332,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Unrelated to tab panes, clear_panes(), or DuplicateIds.",comment-2017777008,187,false
+td16,5215,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Explains DuplicateIds exception when adding new tabs after removing others.,issue-5215-body#c1,500,true
+td16,4959,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses memory leak with clear_panes(), not the DuplicateIds issue.",issue-4959-body#c1,500,true
+td16,4233,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Unrelated to tab panes, clear_panes(), or DuplicateIds.",issue-4233-body#c2,500,true
+td17,6428,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions IndexError from Selection.extract() when end_line not clamped.,issue-6428-body#c1,500,true
+td17,6708,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions IndexError from Selection.extract() when start row equals line count.,issue-6708-body#c2,500,true
+td17,4101,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Selection.extract() and IndexError.,issue-4101-body#c4,500,true
+td17,6774,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions IndexError but not related to Selection.extract().,issue-6774-body#c1,500,true
+td17,5134,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Selection.extract() and IndexError.,comment-2417298147,486,false
+td17,4301,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Selection.extract() and IndexError.,comment-2004134784#c2,187,false
+td17,5568,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Selection.extract() and IndexError.,issue-5568-body#c3,500,true
+td17,5327,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Selection.extract() and IndexError.,comment-2517127425#c1,500,true
+td18,6692,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly discusses exception in App.suspend() causing deadlock.,comment-5233190518,500,true
+td18,4696,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions possible deadlock but not App.suspend() exception.,issue-4696-body#c6,355,false
+td18,6356,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to App.suspend() or exceptions causing deadlock.,comment-3864143893#c1,500,true
+td18,5215,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to App.suspend() or exceptions causing deadlock.,issue-5215-body#c1,500,true
+td18,4677,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses deadlock related to App closing and focus events.,issue-4677-body#c1,500,true
+td18,4325,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to App.suspend() or exceptions causing deadlock.,comment-2018834748,318,false
+td18,5528,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to App.suspend() exception causing deadlock.,issue-5528-body#c2,314,false
+td19,6738,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses cache cycles but not StylesCache.get_inner_outer.,comment-6396787315#c3,500,true
+td19,6665,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses StylesCache.get_inner_outer retaining objects via lru_cache.,issue-6665-body#c1,500,true
+td19,4525,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache retention or widget rebuilding.,issue-4525-body#c15,500,true
+td19,6150,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache retention or widget rebuilding.,comment-3358166052,29,false
+td19,6540,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache retention or widget rebuilding.,issue-6540-body#c3,500,true
+td19,6744,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses cache invalidation but not StylesCache.get_inner_outer.,comment-6395799932#c7,500,true
+td19,6524,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache retention or widget rebuilding.,issue-6524-body#c1,500,true
+td19,5040,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to cache retention or widget rebuilding.,issue-5040-body#c2,500,true
+td19,6803,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to StylesCache.get_inner_outer or widget rebuilding.,issue-6803-body#c8,500,true
+td20,6643,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains that a mouse-down event can crash during Markdown widget update.,issue-6643-body#c1,500,true
+td20,4586,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses performance issues, not crash during mouse-down event.",issue-4586-body#c1,500,true
+td20,6083,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about a hard crash related to DEFAULT_CSS, not mouse-down event during update.",issue-6083-body#c1,500,true
+td20,4274,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses scrollbars and mouse trapping, not Markdown widget update crash.",comment-1994590464#c2,198,false
+td20,4376,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about escape sequences and Unicode errors, not mouse-down event crash.",comment-2030460166,214,false
+td20,4364,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses visual glitches and focus, not mouse-down event crash.",issue-4364-body#c1,500,true
+td20,5669,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about recursion errors and network data, not mouse-down event crash.",comment-2750302073,500,true
+td20,6112,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses table of contents sync issues, not mouse-down event crash.",issue-6112-body#c2,500,true
+td21,6634,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Shows text-opacity causes fallback palette use for ANSI colors.,issue-6634-body#c3,500,true
+td21,6490,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses ANSI themes but no direct link to opacity issue.,issue-6490-body,161,false
+td21,4119,2,true,AI:qwen3:8b,"PROVISIONAL excerpt-only; Explains ANSI colors differ from CSS colors, suggesting fallback palette use.",comment-1946679980,500,true
+td21,5907,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses Linux framebuffer console, unrelated to text opacity and ANSI themes.",comment-3014461115,500,true
+td21,4705,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses command palette issues, unrelated to text opacity and ANSI themes.",comment-4882054085#c1,500,true
+td21,5862,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses theme defaults, not directly related to opacity and fallback palette.",issue-5862-body,500,true
+td22,6614,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly explains the issue with escaping outer brackets when nested brackets exist.,issue-6614-body#c1,500,true
+td22,5581,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses escaping brackets for styles, not the specific issue in question.",comment-2685206793,257,false
+td22,6804,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to markup escaping or bracket handling.,comment-7287345254,500,true
+td22,4613,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to markup escaping or bracket handling.,comment-2154339584,168,false
+td22,6083,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to markup escaping or bracket handling.,comment-3239101276,166,false
+td22,6525,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses markup tag recognition, not the specific issue in question.",comment-4416120714,327,false
+td22,5547,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to markup escaping or bracket handling.,comment-2662762657,54,false
+td22,5768,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses escape() not working properly, but not the specific issue in question.",comment-2934778155#c1,500,true
+td22,5559,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to markup escaping or bracket handling.,issue-5559-body#c1,500,true
+td23,6573,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly describes handling of non-numeric coordinates as keystrokes,issue-6573-body#c1,500,true
+td23,6668,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses SGR mouse mode but not non-numeric coordinates,issue-6668-body#c4,330,false
+td23,5559,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions negative coordinates but not non-numeric,comment-2932317654,334,false
+td23,5547,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to non-numeric coordinates,issue-5547-body#c1,500,true
+td23,4678,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to mouse reports or coordinates,issue-4678-body#c1,500,true
+td23,6706,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses parsing errors but not non-numeric coordinates,issue-6706-body#c2,500,true
+td23,6732,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to non-numeric coordinates,issue-6732-body#c1,500,true
+td24,6259,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the issue of hover effects during scrollbar dragging.,comment-3923581709,152,false
+td24,4454,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about ListItem documentation, not the hover issue.",issue-4454-body#c1,500,true
+td24,4260,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,issue-4260-body,272,false
+td24,6804,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,issue-6804-body#c2,500,true
+td24,5391,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about focus loss, not hover during scrolling.",issue-5391-body#c1,500,true
+td24,5163,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,issue-5163-body#c1,500,true
+td24,5954,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,issue-5954-body#c3,139,false
+td24,4914,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,comment-2301980131,139,false
+td24,5632,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to hover or scrollbar dragging.,issue-5632-body#c3,500,true
+td25,6451,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions removed `Markdown.code_*` attrs still being used.,issue-6451-body#c1,500,true
+td25,4614,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,issue-4614-body,500,true
+td25,4871,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,comment-2283767297#c8,480,false
+td25,6643,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,issue-6643-body#c1,500,true
+td25,4094,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,comment-1921477267,500,true
+td25,5169,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,comment-2436160187,333,false
+td25,6518,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,issue-6518-body#c1,500,true
+td25,4455,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,comment-2083850464,333,false
+td25,5421,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,comment-2558247873,101,false
+td25,6235,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Markdown attributes being set.,issue-6235-body#c1,500,true
+td26,6403,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly describes double mount when using super().on_mount() in derived class.,issue-6403-body#c4,500,true
+td26,6793,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,issue-6793-body#c1,500,true
+td26,6799,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,issue-6799-body#c1,500,true
+td26,5596,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,comment-2697796010#c1,500,true
+td26,5136,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,issue-5136-body#c1,500,true
+td26,4112,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Describes on_mount called in both parent and child, but not the specific case of awaiting super().on_mount().",issue-4112-body,420,false
+td26,5421,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,comment-2558508731,176,false
+td26,6754,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,issue-6754-body#c3,500,true
+td26,4022,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to on_mount and awaiting super().on_mount().,issue-4022-body#c1,500,true
+td27,6381,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions Python GC gen2 pause as the cause of periodic pauses.,issue-6381-body#c1,500,true
+td27,4071,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Related to scrolling but discusses animation cancellation, not pauses.",issue-4071-body,320,false
+td27,4816,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses escape key handling, unrelated to scrolling pauses.",comment-2270937516,500,true
+td27,5011,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses cosmetics and scrollbar appearance, not pauses.",comment-2423804537#c2,500,true
+td27,4375,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Mentions periodic refresh breaking scrollbar, but not directly related to MarkdownViewer pauses.",issue-4375-body#c1,500,true
+td27,6786,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses navigation issues, not scrolling pauses.",issue-6786-body#c4,500,true
+td27,4455,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses scroll_end timing, not periodic pauses.",issue-4455-body#c3,500,true
+td27,5099,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses rendering glitches, not periodic pauses.",issue-5099-body#c1,500,true
+td27,4586,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses loading lag, not periodic pauses.",issue-4586-body#c1,500,true
+td28,6356,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the issue of click events failing in tmux with Ghostty due to widget identity check failure.,issue-6356-body#c1,500,true
+td28,4683,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses link events in Markdown widget, unrelated to mouse click events in tmux.",issue-4683-body#c1,500,true
+td28,5339,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses click event types, not specific to tmux or Ghostty.",comment-2521032708,500,true
+td28,6710,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses bindings and type annotations, unrelated to mouse click events in tmux.",comment-5665932370#c5,500,true
+td28,5395,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses testing and event simulation, not specific to tmux or Ghostty.",issue-5395-body#c6,500,true
+td28,5380,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses mouse issues in VSCode, not directly related to tmux or Ghostty.",comment-2539337043,500,true
+td28,6046,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses home/end keys in tmux, not directly related to mouse click events.",issue-6046-body#c1,500,true
+td28,5371,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses key bindings in tmux, not directly related to mouse click events.",comment-2532371142,145,false
+td28,5559,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses mouse coordinates in urxvt, not directly related to tmux or Ghostty.",comment-2932317654,334,false
+td29,5907,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions ANSI bright colors not rendering on Linux framebuffer console.,issue-5907-body#c1,500,true
+td29,5011,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Talks about cosmetics but not specifically bright ANSI colors rendering.,issue-5011-body#c1,500,true
+td29,5452,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses default colors but not rendering issues for bright ANSI colors.,comment-2568201153,276,false
+td29,4119,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Talks about ANSI colors and CSS colors but not rendering issues on Linux framebuffer console.,comment-1946679980,500,true
+td29,6634,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses ANSI color rendering but not specifically on Linux framebuffer console.,comment-5395430754#c3,500,true
+td29,5870,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions ANSI colors but not specifically rendering issues on Linux framebuffer console.,comment-2974769272,162,false
+td29,5601,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Talks about terminal differences but not specifically bright ANSI colors rendering on Linux framebuffer console.,comment-2692646731,383,false
+td30,6555,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Reports errors in ANSI 256-color gnuplot output when curves cross in Static widget.,issue-6555-body#c1,500,true
+td30,5101,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses widget border issue, not ANSI 256-color gnuplot output.",issue-5101-body,500,true
+td30,4018,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses widget creation, not ANSI 256-color gnuplot output.",comment-1898703820,451,false
+td30,5491,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses number pad navigation, not ANSI 256-color gnuplot output.",comment-2610051659,212,false
+td30,5500,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses input widget issues, not ANSI 256-color gnuplot output.",issue-5500-body#c2,500,true
+td30,5870,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses footer ANSI colors, not gnuplot output in Static widget.",comment-2974769272,162,false
+td30,6634,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses ANSI themes and color rendering, not gnuplot output in Static widget.",issue-6634-body#c1,500,true
+td30,5907,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses ANSI color support on TTY, not gnuplot output in Static widget.",issue-5907-body#c1,500,true
+td30,4119,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses ANSI themes, not gnuplot output in Static widget.",comment-1946579373,374,false
+td31,6804,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly addresses the issue with `ListView.pop` and nested lists.,issue-6804-body#c1,500,true
+td31,6261,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-3615899054,500,true
+td31,5231,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-2475752420,177,false
+td31,6150,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-3357894665,178,false
+td31,5206,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-2455912483,94,false
+td31,4454,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions `ListView` and `ListItem` but no configuration flag.,comment-2088732147,158,false
+td31,4449,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-2080672026,481,false
+td31,4735,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,issue-4735-body,416,false
+td31,5391,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to the question about configuration flags.,comment-2543060622,321,false
+td32,6792,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions `run_test()` not installing eager task factory on Python 3.12+,issue-6792-body#c1,500,true
+td32,5262,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Textual settings or eager task factory,issue-5262-body#c11,500,true
+td32,6766,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Textual settings or eager task factory,issue-6766-body#c2,500,true
+td32,4998,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions Python 3.11 but not the Textual setting,comment-2382886447,368,false
+td32,5137,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions Python 3.11 and task creation issues,issue-5137-body#c12,500,true
+td32,4095,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Textual settings or eager task factory,comment-1921468004,300,false
+td32,4924,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Textual settings or eager task factory,issue-4924-body#c7,252,false
+td32,4525,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to Textual settings or eager task factory,issue-4525-body#c10,500,true
+td33,6788,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly discusses `App.clear_notifications()` and empty `ToastHolder` objects.,issue-6788-body#c1,500,true
+td33,4607,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,issue-4607-body#c5,500,true
+td33,4241,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,issue-4241-body,500,true
+td33,5794,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,issue-5794-body,312,false
+td33,5721,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,comment-2787493750#c1,500,true
+td33,6382,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,issue-6382-body#c1,500,true
+td33,5129,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,issue-5129-body,473,false
+td33,4156,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to `App.clear_notifications()` or `ToastHolder`.,comment-1943486337#c6,357,false
+td34,6780,2,true,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses failed `go()` and `back()` behavior, relevant to callback after rollback.",issue-6780-body#c3,500,true
+td34,6123,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,comment-3306391504,170,false
+td34,6786,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to callback after failed `go()` or navigation rollback.,issue-6786-body#c1,500,true
+td34,4871,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,issue-4871-body#c31,500,true
+td34,6039,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Mentions `go()` and `FileNotFoundError`, but no callback after rollback.",issue-6039-body#c2,500,true
+td34,5421,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,comment-2558247873,101,false
+td34,4790,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,comment-2247309747,484,false
+td34,5512,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,comment-2651974271,261,false
+td34,5325,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to MarkdownViewer or callback after failed `go()`.,issue-5325-body,447,false
+td35,6736,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of configuration settings or row-render cache limits.,comment-6176092850#c1,500,true
+td35,6744,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Focuses on cache entries and DOM nodes, not configuration settings.",comment-6395799932#c9,500,true
+td35,4200,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Asks about development features, not configuration settings.",issue-4200-body,404,false
+td35,5385,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses keybindings and VS Code, not configuration settings.",comment-2555932914,349,false
+td35,5951,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about performance and packages, not configuration settings.",issue-5951-body#c1,500,true
+td35,6665,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Focuses on memory leaks and caching, not configuration settings.",comment-6381880981#c2,365,false
+td35,5014,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses DataTable features, not configuration settings.",comment-2356927876,500,true
+td35,6759,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about rendering issues, not configuration settings.",issue-6759-body#c1,500,true
+td35,4470,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Focuses on column width behavior, not configuration settings.",comment-2116042162#c1,500,true
+td35,4637,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses key bindings, not configuration settings.",comment-2160980699,48,false
+td36,6732,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses SGR pixel mouse mode but not a named screen.,issue-6732-body#c1,500,true
+td36,6706,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of screen names or configuration options.,issue-6706-body#c2,500,true
+td36,6668,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions SGR mouse mode but not a named screen.,issue-6668-body#c4,330,false
+td36,6573,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of screen names or configuration options.,issue-6573-body#c1,500,true
+td36,5660,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Irrelevant to resetting SGR pixel mouse mode for a named screen.,comment-2731767375,163,false
+td36,6713,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses SGR_EXT_MODE_MOUSE and mouse=False configuration.,issue-6713-body#c7,500,true
+td36,5596,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Irrelevant to resetting SGR pixel mouse mode for a named screen.,comment-2693887306#c6,123,false
+td36,5380,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions mouse support but not named screen configuration.,comment-2539163117,230,false
+td37,6781,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of TabbedContent.clear_panes() or event reporting.,issue-6781-body#c3,500,true
+td37,4670,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of TabbedContent.clear_panes() or event reporting.,comment-2185011891,245,false
+td37,5091,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of TabbedContent.clear_panes() or event reporting.,comment-2453470018#c3,500,true
+td37,5629,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of TabbedContent.clear_panes() or event reporting.,issue-5629-body#c1,500,true
+td37,6242,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of TabbedContent.clear_panes() or event reporting.,comment-3563227552,150,false
+td37,6715,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses clear_panes() and await, but no event mentioned.",issue-6715-body#c1,500,true
+td37,5215,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses DuplicateIds, but no event mentioned.",comment-2462150195,136,false
+td37,4233,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to clear_panes() or events.,issue-4233-body#c4,300,false
+td37,4959,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses clear_panes() and memory leak, but no event mentioned.",issue-4959-body#c1,500,true
+td37,5572,1,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses clear_panes() and add_pane, but no event mentioned.",issue-5572-body#c2,500,true
+td38,6665,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Directly mentions `StylesCache` and `get_inner_outer` in the context of memory retention.,issue-6665-body#c1,500,true
+td38,5946,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions `StylesCache` but not `get_inner_outer` or public API for counting orphaned objects.,issue-5946-body#c8,500,true
+td38,4477,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about `Text` and `Theme`, unrelated to `StylesCache` or `get_inner_outer`.",comment-2098592510,268,false
+td38,4500,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses scrollbars and API, unrelated to `StylesCache` or `get_inner_outer`.",comment-2104585462,250,false
+td38,6261,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Talks about widget imports, unrelated to `StylesCache` or `get_inner_outer`.",comment-3615899054,500,true
+td38,6803,0,false,AI:qwen3:8b,"PROVISIONAL excerpt-only; Discusses memory leaks in `DOMNode`, unrelated to `StylesCache` or `get_inner_outer`.",issue-6803-body#c8,500,true
+td38,5040,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Mentions `StylesCache` but not `get_inner_outer` or public API for counting orphaned objects.,issue-5040-body#c2,500,true
+td39,6634,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,issue-6634-body#c1,500,true
+td39,6490,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,comment-4257187327#c1,500,true
+td39,6717,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,issue-6717-body#c3,500,true
+td39,4856,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,issue-4856-body,354,false
+td39,4418,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,comment-2059562664,246,false
+td39,4119,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,comment-1946679980,500,true
+td39,5907,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,comment-3014461115,500,true
+td39,5011,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; No mention of CSS property or palette file.,comment-2357871384,436,false
+td40,6381,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to scheduling garbage collection based on app idle state.,comment-3970191632,148,false
+td40,4899,2,true,AI:qwen3:8b,PROVISIONAL excerpt-only; Introduces app-idle state/callback which is relevant to scheduling tasks when idle.,issue-4899-body#c1,500,true
+td40,6292,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to garbage collection scheduling based on app idle state.,comment-3677637392,170,false
+td40,6665,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses garbage collection pauses but not scheduling based on app idle state.,comment-6270996751#c2,500,true
+td40,4969,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to garbage collection scheduling based on app idle state.,comment-2333870495,336,false
+td40,5421,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to garbage collection scheduling based on app idle state.,comment-2558247873,101,false
+td40,6666,0,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Unrelated to garbage collection scheduling based on app idle state.,comment-6631749769,389,false
+td40,6738,1,false,AI:qwen3:8b,PROVISIONAL excerpt-only; Discusses garbage collection issues but not scheduling based on app idle state.,issue-6738-body#c2,500,true

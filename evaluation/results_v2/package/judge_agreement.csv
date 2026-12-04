@@ -1,0 +1,7 @@
+measure,count,exact_matches,agreement,kappa
+relevance,132,115,0.871212,0.800409
+relevant_vs_not,132,117,0.886364,0.721127
+answer_correct,80,69,0.862500,0.764643
+answer_supported,80,60,0.750000,0.638500
+citations_supported,80,71,0.887500,0.818548
+appropriate_abstention,80,78,0.975000,0.948603

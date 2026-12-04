@@ -1,0 +1,30 @@
+{"query_id":"q01","question":"Why does a background task seem to stop right after the response is sent?"}
+{"query_id":"q02","question":"My task only fails when it reads data from the active request. What kind of issue is this?"}
+{"query_id":"q03","question":"Has anyone discussed work that depends on request-local values after the endpoint returns?"}
+{"query_id":"q04","question":"What are common reasons a deferred job appears to lose context once the request finishes?"}
+{"query_id":"q05","question":"How should I structure work that uses information from the request after the handler is done?"}
+{"query_id":"q06","question":"Is there a discussion about a background callback that behaves differently once the response is already out?"}
+{"query_id":"q07","question":"Why would a task that reads per-request state act inconsistently outside the request lifecycle?"}
+{"query_id":"q08","question":"I need to compare approaches for work that outlives the HTTP request. Which related discussion should I look at?"}
+{"query_id":"q09","question":"What does the project say about a job that seems tied to request scope?"}
+{"query_id":"q10","question":"Are there comments about avoiding request-bound state in delayed work?"}
+{"query_id":"q11","question":"What happens when asynchronous work depends on objects that only exist during a request?"}
+{"query_id":"q12","question":"Where can I find a discussion of a task losing access to the request context after it starts later?"}
+{"query_id":"q13","question":"What is the best way to validate a query parameter when the name includes dots?"}
+{"query_id":"q14","question":"Has anyone talked about parsing a parameter whose key uses dotted notation?"}
+{"query_id":"q15","question":"Why might a dotted query argument not be interpreted the way I expected?"}
+{"query_id":"q16","question":"Is there a thread about a validation problem with a nested-style request argument?"}
+{"query_id":"q17","question":"What workaround is discussed for a parameter that fails validation because of its naming style?"}
+{"query_id":"q18","question":"How do I deal with a field name in the query string that contains periods?"}
+{"query_id":"q19","question":"Are there notes on casting a request value before checking it?"}
+{"query_id":"q20","question":"Which issue mentions a workaround for parameter validation by converting the value first?"}
+{"query_id":"q21","question":"How can I keep a query string value from being rejected when the API expects a specific type?"}
+{"query_id":"q22","question":"What should I read if a request argument with a dot in the name behaves strangely during parsing?"}
+{"query_id":"q23","question":"Is there a discussion of validation logic for a query parameter that looks like a nested path?"}
+{"query_id":"q24","question":"How do I troubleshoot a request parameter that is accepted in one place but not another?"}
+{"query_id":"q25","question":"What are the known fixes for a parameter coercion issue in the URL query string?"}
+{"query_id":"q26","question":"How should a streaming upload be handled when there is no related GitHub discussion in the snapshot?"}
+{"query_id":"q27","question":"What does the snapshot say about caching strategies for large files?"}
+{"query_id":"q28","question":"Has anyone in this corpus discussed OAuth token rotation?"}
+{"query_id":"q29","question":"What issue covers WebSocket reconnect backoff?"}
+{"query_id":"q30","question":"Is there a thread about database migration locking under concurrent load?"}

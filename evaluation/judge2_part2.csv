@@ -1,0 +1,67 @@
+query_id,issue_number,relevance,supports_answer,judge,notes
+tq38,6749,1,false,AI:Benny,Worker descriptions are truncated after building a full repr; no description_limit decorator option is discussed.
+tq15,6565,1,false,AI:Benny,iTerm TextArea input produces slashes instead of tilde-slash; the caret-then-space behavior is not described.
+tq27,5892,2,true,AI:Benny,Pushing a screen from DescendantFocus leaves the app stuck in 3.2.0 and 3.5.0; the reporter says 2.1.2 worked.
+tq18,4683,0,false,AI:Benny,Markdown table links do not emit click events; separator-colon alignment is not discussed.
+tq08,6778,2,true,AI:Benny,"The guard checks the bound is_attached_to_dom method instead of calling it, so it remains truthy after removal."
+tq35,4668,1,false,AI:Benny,Rapid modal dismissal leads to mounting errors and shutdown deadlock; no force_dismiss argument is addressed.
+tq05,6786,1,false,AI:Benny,Markdown contents tree sizing affects anchor scrolling; skipped-level numerals are not discussed.
+tq02,6799,2,true,AI:Benny,"The expansion handler waits on queue.join after the loader is cancelled, preventing the tree and its ancestors from exiting."
+tq06,5024,1,false,AI:Benny,"An auto-refresh race can suppress Show and Resize during reflow, but the after-scroll region-read trigger is not discussed."
+tq28,6783,0,false,AI:Benny,Missing Resize and Show events leave a Placeholder or RichLog blank; no character-per-line editing behavior is described.
+tq35,5596,1,false,AI:Benny,Awaiting pop_screen in a screen handler deadlocks; the issue does not address a force_dismiss argument.
+tq17,6735,1,false,AI:Benny,Wide characters disappear during outline trimming; the report distinguishes this from toast overlap.
+tq29,5836,2,true,AI:Benny,"The generated worker description includes the huge argument, exceeding the devtools message limit and causing a WebSocket error."
+tq10,6757,2,true,AI:Benny,Kitty reports an extra Shift event; skip modifier events or disable Kitty key reporting.
+tq19,6165,2,false,AI:Benny,The plugins extra causes a dependency cycle; a no-cycle change is linked but its implementation is not described in the issue text.
+tq39,4981,1,false,AI:Benny,RichLog.write ignores the requested width; strict_styles and dim colors are not addressed.
+tq07,4447,1,false,AI:Benny,Static width calculation includes ANSI styling characters; no no-wrap range-step crash is described.
+tq18,4404,0,false,AI:Benny,"DataTable header widths and rapid Markdown updates are discussed, not Markdown table separator alignment."
+tq28,5841,1,false,AI:Benny,The report reproduces the initial TextArea character-per-line flicker but does not explain its cause.
+tq35,6600,1,false,AI:Benny,Modal dismissal scheduled after refresh hangs tests; no force_dismiss parameter is discussed.
+tq14,6578,2,true,AI:Benny,The report says do_pop waits on child shutdown; input stops dispatching and raw-mode Ctrl-C remains unread.
+tq36,6239,1,false,AI:Benny,Markdown table alignment is broken but no table_align option is discussed.
+tq27,5899,2,true,AI:Benny,Focusing an Input pushes a screen and leaves the app stuck in 3.5.0 and 3.2.0; 2.1.2 previously worked.
+tq12,6677,2,true,AI:Benny,Scrolling releases the anchor by default; re-engagement requires reaching the moving bottom edge.
+tq12,6652,1,false,AI:Benny,Short anchored content produces a persistent negative scroll offset; it does not explain re-anchoring after scroll_to.
+tq26,6295,1,false,AI:Benny,Windows console mode handling and mouse input are discussed but not disabled-mouse movement or messy terminal cleanup.
+tq03,6797,2,true,AI:Benny,Direct reactive position updates move the anchored scroll position but do not repaint the scrollbar thumb after resizing.
+tq03,6194,1,false,AI:Benny,Log anchoring unexpectedly returns to the beginning; no stale scrollbar thumb after shrinking is described.
+tq39,5946,1,false,AI:Benny,Dim 8-bit colors lacking a triplet crash RichLog rendering; no strict_styles flag is addressed.
+tq01,5114,1,false,AI:Benny,ListView pop fails to update highlighting or index; the report does not discuss removing the wrong nested row.
+tq07,6782,2,true,AI:Benny,With nowrap and line-pad filling the content width get_height passes zero as the range step.
+tq11,4248,1,false,AI:Benny,Malformed click-action openings crash on click; the issue does not identify an explicit closing-tag incompatibility.
+tq09,6762,0,false,AI:Benny,Too many fixed rows cause a DataTable KeyError; the report does not discuss clipped rows after rebuilding.
+tq32,6799,1,false,AI:Benny,A cancelled DirectoryTree loader can block exit; the issue offers no directory-tree timeout setting.
+tq35,6578,1,false,AI:Benny,The report describes pop_screen waiting forever for dialog children but does not mention force_dismiss.
+tq27,6772,0,false,AI:Benny,HelpPanel retains stale help after focus changes or modal dismissal; it does not report a focus-handler lockup.
+tq21,5955,2,true,AI:Benny,The reporter and a commenter describe screenshots omitting Footer text while retaining the bar background.
+tq10,6612,1,false,AI:Benny,Kitty-protocol Shift combinations fail widget bindings but the report does not explain the two-step shortcut failure.
+tq34,6652,1,false,AI:Benny,Anchored short content gets a negative scroll offset; no anchor_tolerance property or re-anchoring threshold is discussed.
+tq28,4134,0,false,AI:Benny,The issue proposes an asyncio lock for widgets and does not discuss text editing or rendering flicker.
+tq13,6378,2,true,AI:Benny,The tuple-mapped key branch ignores the detected alt flag and emits enter without its modifier.
+tq22,5920,0,false,AI:Benny,The issue discusses seven-segment digit rendering rather than a scrolling log crash.
+tq04,6755,0,false,AI:Benny,Sibling margins shrink fractional widths in vertical layout; stream layout and missing wrapped lines are not discussed.
+tq14,6381,0,false,AI:Benny,Garbage collection causes periodic MarkdownViewer scrolling stutters rather than a dialog teardown deadlock.
+tq40,6783,1,false,AI:Benny,New widgets can miss Resize events after a region lookup; App.eager_resize and its default are not discussed.
+tq34,6677,1,false,AI:Benny,Re-anchoring requires reaching max_scroll_y but the issue does not address an anchor_tolerance property.
+tq02,6737,0,false,AI:Benny,Lost terminal stdin causes a Linux input-thread EOF spin rather than a directory-loading shutdown hang.
+tq29,6749,2,true,AI:Benny,Full synchronous argument repr slows worker creation; the issue says truncating descriptions fixed the earlier devtools crash.
+tq09,6736,0,false,AI:Benny,DataTable render-cache keys cause cache churn on cursor moves rather than chopped rows after rebuilding.
+tq11,4328,0,false,AI:Benny,Button color markup rendering is discussed but not click-action closing tags or parsing.
+tq13,6192,1,false,AI:Benny,Alt key handling and escape prefixes are discussed but not why Alt+Enter loses its modifier.
+tq29,4204,0,false,AI:Benny,The WORKER log group is missing from documentation; no worker slowdown or devtools disconnect is discussed.
+tq15,6561,2,true,AI:Benny,The report says French dead keys produce spaces in iTerm; a commenter attributes it to iTerm's Kitty-key handling.
+tq33,6074,1,false,AI:Benny,Kitty protocol enhancement affects Shift combinations but the issue does not address an App.run kitty_keys argument.
+tq01,6804,2,true,AI:Benny,pop indexes a descendant ListItem query while bookkeeping counts direct children; the nested item is selected instead.
+tq11,6733,2,true,AI:Benny,Rich accepts the explicit [/@click] closing tag but Content.from_markup raises MarkupError.
+tq23,5917,2,true,AI:Benny,An Input with valid_empty=False remains valid after its initially nonempty value is deleted.
+tq34,6639,0,false,AI:Benny,A selection pointer anchor uses the wrong scroll-delta sign; scroll re-anchoring is unrelated.
+tq33,6417,1,false,AI:Benny,Kitty flag 8 reports standalone Shift events but the issue does not discuss an App.run kitty_keys argument.
+tq29,4060,2,false,AI:Benny,Large worker data can trigger expensive repr and devtools hangs; a broken connection is not explained.
+tq27,4696,1,false,AI:Benny,Rapid screen push and pop can produce a shutdown deadlock timeout; no focus-handler lockup is reported.
+tq01,6770,1,false,AI:Benny,ListView removal with generator indices leaves incorrect highlighting; nested-item deletion is not discussed.
+tq05,5868,0,false,AI:Benny,Tree-sitter Markdown grammar compatibility breaks language tests; the contents tree and heading numbering are unrelated.
+tq20,6064,2,true,AI:Benny,Commenters suspect Input cursor positioning interferes with final output; disabling cursor updates fixes the example but the precise mechanism remains uncertain.
+tq05,6750,0,false,AI:Benny,Duplicate Markdown heading slugs collide during navigation; the report does not discuss tree levels or Roman numerals.
+tq09,6759,2,true,AI:Benny,Early rows cache label-only widths before idle measurement; later width changes leave caches stale and terminal resizing corrects the display.

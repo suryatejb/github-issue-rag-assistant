@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live issue answer comparison</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fb;--paper:#fff;--ink:#172641;--muted:#52647c;--line:#d7e0ed;--accent:#2456ae;--green:#d8f4e3;--greenink:#175e37;--amber:#fff0c7;--amberink:#704900;--grey:#e9edf3;--greyink:#45546a}
+@media(prefers-color-scheme:dark){:root{--bg:#111a2b;--paper:#1c293d;--ink:#edf3ff;--muted:#bac9dc;--line:#40516a;--accent:#9abfff;--green:#204d38;--greenink:#d3f5df;--amber:#5a491f;--amberink:#ffe8a6;--grey:#39465a;--greyink:#ecf0f8}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1250px;margin:auto;padding:2rem 1.5rem 5rem}header{border-bottom:1px solid var(--line);background:var(--paper)}header div{max-width:1250px;margin:auto;padding:.9rem 1.5rem;font-weight:800;letter-spacing:-.03em}.eyebrow{color:var(--accent);font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:.13em}h1{font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;letter-spacing:-.05em;margin:.5rem 0}h2{font-size:1.35rem;margin:0 0 .6rem}h3{margin:.5rem 0}.intro,.muted{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.25rem;margin:1rem 0}.notice{border-left:4px solid #d47b22;padding:.5rem 1rem;background:var(--grey);color:var(--ink)}label{display:block;font-weight:700;margin:.5rem 0}select,button{font:inherit;color:var(--ink)}select{width:100%;padding:.7rem;border:1px solid var(--line);border-radius:9px;background:var(--paper)}button{border:0;border-radius:10px;padding:.7rem 1rem;background:#2456ae;color:white;font-weight:750;cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ee9d20;outline-offset:3px}fieldset{border:0;padding:0;margin:0}.controls{display:grid;grid-template-columns:1fr 250px;gap:1rem}.question{font-size:1.25rem;font-weight:700}.answers{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.answers .panel{margin:0}.answer-text{white-space:pre-wrap}.small{font-size:.87rem;color:var(--muted)}.error{color:#b42318;font-weight:700;white-space:pre-wrap}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.7rem}.card{padding:.8rem;border-radius:10px;overflow-wrap:anywhere}.card a{color:inherit}.grade-2{background:var(--green);color:var(--greenink)}.grade-1{background:var(--amber);color:var(--amberink)}.grade-0,.grade-unjudged{background:var(--grey);color:var(--greyink)}.card strong{display:block}.evidence pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.82rem/1.5 ui-monospace,Consolas,monospace}.evidence details{border-top:1px solid var(--line);padding:.6rem 0}.saved p{white-space:pre-wrap}a{color:var(--accent)}@media(max-width:700px){.controls,.answers{grid-template-columns:1fr}main{padding:1.2rem}}
+</style>
+</head>
+<body>
+<header><div>ISSUE / INSIGHT · LIVE COMPARISON</div></header>
+<main>
+<p class="eyebrow">Local Qwen · frozen Textual snapshot</p>
+<h1>One question. Two live answers.</h1>
+<p class="intro">Choose a prepared question and a search mode. Qwen answers once without evidence and once using retrieved passages. The calls run locally and may take a little while.</p>
+<p class="notice">Issue relevance labels are the saved Claude AI judgments. The user reported human agreement, but individual review records were not supplied. Labels describe <strong>issues</strong>, not the correctness of these new answers. Unlabeled issues are shown as unjudged.</p>
+<section class="panel">
+  <fieldset id="controls" disabled>
+    <div class="controls">
+      <div><label for="question">Prepared question</label><select id="question"></select></div>
+      <div><label for="mode">Retrieval mode</label><select id="mode"><option value="hybrid">Hybrid</option><option value="semantic">Semantic</option><option value="bm25">BM25</option></select></div>
+    </div>
+    <p id="question-text" class="question"></p>
+    <p id="question-note" class="small"></p>
+    <button id="ask" type="button">Ask Qwen</button>
+  </fieldset>
+  <p id="status" role="status" aria-live="polite">Loading prepared questions…</p>
+</section>
+<section class="answers" aria-label="Live answers">
+  <article class="panel"><h2>Without retrieval</h2><div id="baseline"><p class="muted">Choose a question and select Ask Qwen.</p></div></article>
+  <article class="panel"><h2>With retrieval</h2><div id="retrieval"><p class="muted">The selected mode supplies evidence to Qwen.</p></div></article>
+</section>
+<section class="panel"><h2>Retrieved issues and relevance</h2><p class="small">Green: answer-bearing (grade 2); amber: related (grade 1); grey: unrelated (grade 0) or unjudged. A relevance label is not an answer-quality grade.</p><div id="cards" class="cards"><p class="muted">Issues appear when retrieval completes.</p></div></section>
+<section class="panel evidence"><h2>Retrieved passages</h2><p class="small">Expand a passage to inspect the text supplied to Qwen. A valid citation ID does not guarantee that the passage supports the answer.</p><div id="evidence"><p class="muted">Evidence appears when retrieval completes.</p></div></section>
+<details class="panel saved"><summary><strong>Previously saved Qwen answers</strong> (not a verified reference answer)</summary><div class="answers"><div><h3>Without retrieval</h3><p id="saved-baseline"></p></div><div><h3>With hybrid retrieval</h3><p id="saved-retrieval"></p></div></div></details>
+<p class="small">The saved scoreboard and offline results are unchanged. Live answers are not added to the experiment or automatically graded.</p>
+</main>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const make = (tag, text, className) => {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+};
+let questions = [];
+function selectedQuestion() { return questions.find(item => item.id === $("#question").value); }
+function showQuestion() {
+  const item = selectedQuestion();
+  $("#question-text").textContent = item.question;
+  $("#question-note").textContent = item.stratum === "near_miss"
+    ? "This question has a potentially unsupported premise; the original checks cover only the frozen snapshot."
+    : "This question was designed to be answerable from the frozen issue snapshot.";
+  $("#saved-baseline").textContent = item.saved_no_retrieval;
+  $("#saved-retrieval").textContent = item.saved_with_retrieval;
+}
+function showAnswer(container, data) {
+  container.replaceChildren(make("p", data.answer, "answer-text"));
+  const ids = data.citation_ids.length ? data.citation_ids.join(", ") : "None";
+  container.append(make("p", "Citation IDs: " + ids, "small"));
+  if (data.invalid_citations.length) container.append(make("p", "Invalid citation IDs (not in supplied evidence): " + data.invalid_citations.join(", "), "error"));
+  else if (data.condition === "with_retrieval" && !data.citation_ids.length) container.append(make("p", "No citations were provided; the answer is not citation-validated.", "error"));
+  else if (data.citation_ids.length) container.append(make("p", "Citation IDs exist in the supplied evidence; support for the claims has not been graded.", "small"));
+  container.append(make("p", "Prompt tokens: " + data.prompt_tokens + " · completion tokens: " + data.completion_tokens + " · time: " + data.seconds + " seconds", "small"));
+}
+function showEvidence(data) {
+  const cards = $("#cards"); cards.replaceChildren();
+  if (!data.cards.length) cards.append(make("p", "No issue cards returned.", "muted"));
+  for (const card of data.cards) {
+    const grade = card.relevance === null ? "unjudged" : String(card.relevance);
+    const item = make("article", undefined, "card grade-" + grade);
+    const link = make("a", "#" + card.issue_number + " · " + card.title);
+    link.href = card.url; link.target = "_blank"; link.rel = "noopener noreferrer";
+    item.append(link, make("strong", card.state + " · " + (grade === "unjudged" ? "unjudged" : "relevance " + grade)));
+    cards.append(item);
+  }
+  const evidence = $("#evidence"); evidence.replaceChildren();
+  for (const passage of data.evidence) {
+    const details = make("details");
+    const cited = data.citation_ids.includes(passage.passage_id) ? " · cited" : "";
+    details.append(make("summary", passage.passage_id + cited), make("pre", passage.text));
+    evidence.append(details);
+  }
+}
+async function requestAnswer(condition, container, questionId, mode) {
+  container.replaceChildren(make("p", "Qwen is generating this answer…", "muted"));
+  try {
+    const response = await fetch("/api/answer", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question_id: questionId, condition, mode})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Request failed with HTTP " + response.status);
+    showAnswer(container, data);
+    if (condition === "with_retrieval") showEvidence(data);
+  } catch (error) {
+    container.replaceChildren(make("p", error.message, "error"));
+  }
+}
+async function retrieveThenAnswer(id, mode) {
+  try {
+    const response = await fetch("/api/retrieve", {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question_id: id, condition: "with_retrieval", mode})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Retrieval failed.");
+    showEvidence(data);
+    await requestAnswer("with_retrieval", $("#retrieval"), id, mode);
+  } catch (error) {
+    $("#retrieval").replaceChildren(make("p", error.message, "error"));
+    $("#cards").replaceChildren(make("p", "Retrieval failed: " + error.message, "error"));
+    $("#evidence").replaceChildren(make("p", "No passages available.", "error"));
+  }
+}
+function clearResults() {
+  $("#baseline").replaceChildren(make("p", "Select Ask Qwen to generate a new answer.", "muted"));
+  $("#retrieval").replaceChildren(make("p", "Select Ask Qwen to generate a new answer.", "muted"));
+  $("#cards").replaceChildren(make("p", "Issues appear when retrieval completes.", "muted"));
+  $("#evidence").replaceChildren(make("p", "Evidence appears when retrieval completes.", "muted"));
+  $("#status").textContent = "Selection changed. Select Ask Qwen to run the comparison.";
+}
+$("#question").addEventListener("change", () => { showQuestion(); clearResults(); });
+$("#mode").addEventListener("change", clearResults);
+$("#ask").addEventListener("click", async () => {
+  const id = $("#question").value, mode = $("#mode").value;
+  $("#controls").disabled = true;
+  $("#status").textContent = "Generating both answers locally. Each result will appear when it is ready.";
+  $("#retrieval").replaceChildren(make("p", "Retrieving passages before generating an answer…", "muted"));
+  $("#cards").replaceChildren(make("p", "Retrieving issues…", "muted"));
+  $("#evidence").replaceChildren(make("p", "Retrieving passages…", "muted"));
+  await Promise.all([
+    requestAnswer("no_retrieval", $("#baseline"), id, mode),
+    retrieveThenAnswer(id, mode)
+  ]);
+  $("#controls").disabled = false;
+  $("#status").textContent = "Both requests finished. Check each panel for its answer or error.";
+});
+async function initialize() {
+  try {
+    const response = await fetch("/api/questions");
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.detail || "Could not load questions.");
+    questions = data;
+    for (const item of questions) {
+      const option = make("option", item.id.toUpperCase() + " · " + item.question);
+      option.value = item.id; $("#question").append(option);
+    }
+    if (!questions.length) throw new Error("No prepared questions are available.");
+    showQuestion();
+    $("#controls").disabled = false;
+    $("#status").textContent = "Ready. Qwen calls run only when you select Ask Qwen.";
+  } catch (error) {
+    $("#status").textContent = "Could not load the demo: " + error.message;
+    $("#status").className = "error";
+  }
+}
+initialize();
+</script>
+</body>
+</html>

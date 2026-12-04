@@ -1,0 +1,30 @@
+# These benchmark artifacts have SHA-256 values or frozen text that must survive checkout unchanged.
+evaluation/textual_1000_v2_queries.jsonl -text
+evaluation/textual_1000_v2_question_report.md -text
+evaluation/textual_1000_v2_provenance.json -text
+evaluation/textual_1000_v2_index_manifest.json -text
+evaluation/textual_1000_v2_pool.csv -text
+evaluation/textual_1000_v2_card_counts.csv -text
+evaluation/textual_1000_v2_review.html -text
+evaluation/results_v2/answerable_queries.jsonl -text
+evaluation/results_v2/near_miss_queries.jsonl -text
+evaluation/results_v2/package/** -text
+evaluation/results_v2/provenance.json -text
+evaluation/results_v2/answerable_metrics.csv text eol=crlf
+evaluation/results_v2/near_miss_precision.csv text eol=crlf
+evaluation/results_v2/paired_bootstrap.csv text eol=crlf
+evaluation/results_v2/per_question_results.csv text eol=crlf
+evaluation/textual_1000_v2_ai_judgments.csv text eol=crlf
+evaluation/textual_1000_v2_judgments_secondjudge_override.csv text eol=crlf
+evaluation/textual_1000_v2_judge_agreement.md -text
+evaluation/textual_1000_v2_answer_judge_agreement.md -text
+evaluation/judge2_part1.csv text eol=crlf
+evaluation/judge2_part2.csv text eol=crlf
+evaluation/judge2_answers_part1.csv text eol=crlf
+evaluation/judge2_answers_part3.csv text eol=crlf
+evaluation/judge2_answers_part4.csv text eol=crlf
+evaluation/results_v2/answers/answers.jsonl -text
+evaluation/results_v2/answers/review.csv -text
+evaluation/results_v2/answers/review_key.csv -text
+evaluation/results_v2/answers/provenance.json -text
+scripts/paired_answers_v2.py text eol=crlf

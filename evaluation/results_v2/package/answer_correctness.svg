@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="450" viewBox="0 0 1000 450">
+<rect width="1000" height="450" fill="white"/>
+<text x="20" y="30" font-family="sans-serif" font-size="15" fill="#222222">Answerable questions: correctness labels by condition and judge</text>
+<text x="20" y="60" font-family="sans-serif" font-size="15" fill="#222222">Questions</text>
+<text x="105" y="410" font-family="sans-serif" font-size="15" fill="#222222">Claude / no retrieval</text>
+<rect x="130" y="351" width="110" height="9" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="245" y="363" font-family="sans-serif" font-size="15" fill="#3c8d55">1</text>
+<rect x="130" y="315" width="110" height="36" fill="#d47b22" stroke="#d47b22"/>
+<text x="175" y="340" font-family="sans-serif" font-size="15" fill="#ffffff">4</text>
+<rect x="130" y="90" width="110" height="225" fill="#b94a48" stroke="#b94a48"/>
+<text x="175" y="209" font-family="sans-serif" font-size="15" fill="#ffffff">25</text>
+<text x="315" y="410" font-family="sans-serif" font-size="15" fill="#222222">Claude / retrieval</text>
+<rect x="340" y="171" width="110" height="189" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="385" y="272" font-family="sans-serif" font-size="15" fill="#ffffff">21</text>
+<rect x="340" y="135" width="110" height="36" fill="#d47b22" stroke="#d47b22"/>
+<text x="385" y="160" font-family="sans-serif" font-size="15" fill="#ffffff">4</text>
+<rect x="340" y="90" width="110" height="45" fill="#b94a48" stroke="#b94a48"/>
+<text x="385" y="119" font-family="sans-serif" font-size="15" fill="#ffffff">5</text>
+<text x="525" y="410" font-family="sans-serif" font-size="15" fill="#222222">GPT / no retrieval</text>
+<rect x="550" y="288" width="110" height="72" fill="#d47b22" stroke="#d47b22"/>
+<text x="595" y="331" font-family="sans-serif" font-size="15" fill="#ffffff">8</text>
+<rect x="550" y="90" width="110" height="198" fill="#b94a48" stroke="#b94a48"/>
+<text x="595" y="196" font-family="sans-serif" font-size="15" fill="#ffffff">22</text>
+<text x="735" y="410" font-family="sans-serif" font-size="15" fill="#222222">GPT / retrieval</text>
+<rect x="760" y="198" width="110" height="162" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="805" y="286" font-family="sans-serif" font-size="15" fill="#ffffff">18</text>
+<rect x="760" y="153" width="110" height="45" fill="#d47b22" stroke="#d47b22"/>
+<text x="805" y="182" font-family="sans-serif" font-size="15" fill="#ffffff">5</text>
+<rect x="760" y="90" width="110" height="63" fill="#b94a48" stroke="#b94a48"/>
+<text x="805" y="128" font-family="sans-serif" font-size="15" fill="#ffffff">7</text>
+<text x="45" y="367" font-family="sans-serif" font-size="15" fill="#222222">0</text>
+<line x1="85" y1="360" x2="95" y2="360" stroke="#333333" stroke-width="1"/>
+<text x="45" y="313" font-family="sans-serif" font-size="15" fill="#222222">6</text>
+<line x1="85" y1="306" x2="95" y2="306" stroke="#333333" stroke-width="1"/>
+<text x="45" y="259" font-family="sans-serif" font-size="15" fill="#222222">12</text>
+<line x1="85" y1="252" x2="95" y2="252" stroke="#333333" stroke-width="1"/>
+<text x="45" y="205" font-family="sans-serif" font-size="15" fill="#222222">18</text>
+<line x1="85" y1="198" x2="95" y2="198" stroke="#333333" stroke-width="1"/>
+<text x="45" y="151" font-family="sans-serif" font-size="15" fill="#222222">24</text>
+<line x1="85" y1="144" x2="95" y2="144" stroke="#333333" stroke-width="1"/>
+<text x="45" y="97" font-family="sans-serif" font-size="15" fill="#222222">30</text>
+<line x1="85" y1="90" x2="95" y2="90" stroke="#333333" stroke-width="1"/>
+<rect x="680" y="50" width="16" height="16" fill="#3c8d55" stroke="#3c8d55"/>
+<text x="700" y="64" font-family="sans-serif" font-size="15" fill="#222222">yes</text>
+<rect x="780" y="50" width="16" height="16" fill="#d47b22" stroke="#d47b22"/>
+<text x="800" y="64" font-family="sans-serif" font-size="15" fill="#222222">partial</text>
+<rect x="880" y="50" width="16" height="16" fill="#b94a48" stroke="#b94a48"/>
+<text x="900" y="64" font-family="sans-serif" font-size="15" fill="#222222">no</text>
+</svg>
